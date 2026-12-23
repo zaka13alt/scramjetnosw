@@ -24,7 +24,7 @@ c("script.innerHTML", await tryImp("sih"));
 c("script.text", await tryImp("stext"));
 c("append-after", await tryImp("sapp"));
 `,
-			`<script>document.write('<script type="importmap">{"imports":{"dw":"/a1.js"}}<\\/script>')</script>`
+			`<script>document.write('<script type="importmap">{"imports":{"dw":"/a1.js"}}<\\/script>')</script>`,
 		),
 	}),
 ];

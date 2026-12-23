@@ -46,11 +46,13 @@ function downgradeRedirectTo(partialPath) {
 function RunCommonRedirectTests(
 	testNamePrefix,
 	urlHelperMethod,
-	expectedResults
+	expectedResults,
 ) {
 	async_test((t) => {
 		let testWindow = window.open(
-			urlHelperMethod("resources/post-to-owner.py?top-level-navigation" + nonce)
+			urlHelperMethod(
+				"resources/post-to-owner.py?top-level-navigation" + nonce,
+			),
 		);
 		t.add_cleanup((_) => testWindow.close());
 		window.addEventListener(
@@ -66,10 +68,10 @@ function RunCommonRedirectTests(
 				assert_header_equals(
 					e.data,
 					expectation,
-					testNamePrefix + " top level navigation"
+					testNamePrefix + " top level navigation",
 				);
 				t.done();
-			})
+			}),
 		);
 	}, testNamePrefix + " top level navigation");
 
@@ -83,13 +85,18 @@ function RunCommonRedirectTests(
 				if (expectation["mode"] != "") expectation["mode"] = "navigate";
 				if (expectation["dest"] == "font") expectation["dest"] = "embed";
 				fetch(
-					"/fetch/metadata/resources/record-header.py?retrieve=true&file=" + key
+					"/fetch/metadata/resources/record-header.py?retrieve=true&file=" +
+						key,
 				)
 					.then((response) => response.text())
 					.then(
 						t.step_func((text) =>
-							assert_header_equals(text, expectation, testNamePrefix + " embed")
-						)
+							assert_header_equals(
+								text,
+								expectation,
+								testNamePrefix + " embed",
+							),
+						),
 					)
 					.then(resolve)
 					.catch((e) => reject(e));
@@ -108,7 +115,8 @@ function RunCommonRedirectTests(
 				if (expectation["mode"] != "") expectation["mode"] = "navigate";
 				if (expectation["dest"] == "font") expectation["dest"] = "object";
 				fetch(
-					"/fetch/metadata/resources/record-header.py?retrieve=true&file=" + key
+					"/fetch/metadata/resources/record-header.py?retrieve=true&file=" +
+						key,
 				)
 					.then((response) => response.text())
 					.then(
@@ -116,9 +124,9 @@ function RunCommonRedirectTests(
 							assert_header_equals(
 								text,
 								expectation,
-								testNamePrefix + " object"
-							)
-						)
+								testNamePrefix + " object",
+							),
+						),
 					)
 					.then(resolve)
 					.catch((e) => reject(e));
@@ -138,7 +146,8 @@ function RunCommonRedirectTests(
 				let expectation = { ...expectedResults };
 				if (expectation["mode"] != "") expectation["mode"] = "cors";
 				fetch(
-					"/fetch/metadata/resources/record-header.py?retrieve=true&file=" + key
+					"/fetch/metadata/resources/record-header.py?retrieve=true&file=" +
+						key,
 				)
 					.then(t.step_func((response) => response.text()))
 					.then(
@@ -146,9 +155,9 @@ function RunCommonRedirectTests(
 							assert_header_equals(
 								text,
 								expectation,
-								testNamePrefix + " preload"
-							)
-						)
+								testNamePrefix + " preload",
+							),
+						),
 					)
 					.catch(t.unreached_func());
 			});
@@ -167,7 +176,8 @@ function RunCommonRedirectTests(
 				if (expectation["mode"] != "") expectation["mode"] = "no-cors";
 				if (expectation["dest"] == "font") expectation["dest"] = "style";
 				fetch(
-					"/fetch/metadata/resources/record-header.py?retrieve=true&file=" + key
+					"/fetch/metadata/resources/record-header.py?retrieve=true&file=" +
+						key,
 				)
 					.then((response) => response.text())
 					.then(
@@ -175,9 +185,9 @@ function RunCommonRedirectTests(
 							assert_header_equals(
 								text,
 								expectation,
-								testNamePrefix + " stylesheet"
-							)
-						)
+								testNamePrefix + " stylesheet",
+							),
+						),
 					)
 					.then(resolve)
 					.catch((e) => reject(e));
@@ -197,13 +207,18 @@ function RunCommonRedirectTests(
 				if (expectation["mode"] != "") expectation["mode"] = "cors";
 				if (expectation["dest"] == "font") expectation["dest"] = "track";
 				fetch(
-					"/fetch/metadata/resources/record-header.py?retrieve=true&file=" + key
+					"/fetch/metadata/resources/record-header.py?retrieve=true&file=" +
+						key,
 				)
 					.then((response) => response.text())
 					.then(
 						t.step_func((text) =>
-							assert_header_equals(text, expectation, testNamePrefix + " track")
-						)
+							assert_header_equals(
+								text,
+								expectation,
+								testNamePrefix + " track",
+							),
+						),
 					)
 					.then(resolve);
 			});

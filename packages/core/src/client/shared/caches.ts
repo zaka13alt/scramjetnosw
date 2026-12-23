@@ -37,7 +37,7 @@ export default function (client: ScramjetClient, self: Self) {
 	 */
 	const variesOnEverything = (response: Response): boolean => {
 		const vary = new client.native.Headers(
-			new client.native.Response(response).headers
+			new client.native.Response(response).headers,
 		).get("vary") as string | null;
 		if (vary === null) return false;
 
@@ -95,7 +95,7 @@ export default function (client: ScramjetClient, self: Self) {
 
 		const networkProvenance = String_startsWith(
 			new client.native.Response(response).url,
-			client.context.prefix.href
+			client.context.prefix.href,
 		);
 		if (networkProvenance) {
 			client.box.taggedResponses.add(response as Response);
@@ -118,7 +118,7 @@ export default function (client: ScramjetClient, self: Self) {
 
 		return new nGlobal.Request(
 			client.rewriteUrl(nRequest.url, { mode: "cors" }),
-			{ method: nRequest.method, headers: nRequest.headers }
+			{ method: nRequest.method, headers: nRequest.headers },
 		);
 	};
 
@@ -136,7 +136,7 @@ export default function (client: ScramjetClient, self: Self) {
 	const runAddAll = async (
 		requests: RequestInfo[],
 		method: "add" | "addAll",
-		put: (key: RequestInfo, response: Response) => Promise<void>
+		put: (key: RequestInfo, response: Response) => Promise<void>,
 	): Promise<void> => {
 		for (const request of drain(requests)) {
 			const url = realUrl(request);
@@ -228,205 +228,218 @@ export default function (client: ScramjetClient, self: Self) {
 	// cheapest member that brand-checks - inline rather than through a helper,
 	// because `scramjet-core/intercept-brand-check` only recognises a literal
 	// `this`.
-	client.Intercept(class extends Cache {
-		@Returns("Promise<(Response or undefined)>")
-		@Arguments("(Request or USVString)", "optional CacheQueryOptions")
-		async match(
-			request: RequestInfo,
-			options: CacheQueryOptions = {}
-		): Promise<Response | undefined> {
-			return tag(await super.match(cacheKey(request), options));
-		}
-
-		@Returns("Promise<sequence<Response>>")
-		@Arguments("optional (Request or USVString)", "optional CacheQueryOptions")
-		async matchAll(
-			request?: RequestInfo,
-			options: CacheQueryOptions = {}
-		): Promise<readonly Response[]> {
-			const matches = await super.matchAll(
-				request === undefined ? undefined : cacheKey(request),
-				options
-			);
-			for (const match of drain(matches)) tag(match);
-
-			return matches;
-		}
-
-		@Returns("Promise<undefined>")
-		@Arguments("(Request or USVString)")
-		async add(request: RequestInfo): Promise<void> {
-			await new client.native.Cache(this).match("about:blank");
-
-			return runAddAll([request], "add", (key, response) =>
-				super.put(key, response)
-			);
-		}
-
-		@Returns("Promise<undefined>")
-		@Arguments("sequence<(Request or USVString)>")
-		async addAll(requests: RequestInfo[]): Promise<void> {
-			await new client.native.Cache(this).match("about:blank");
-
-			return runAddAll(requests, "addAll", (key, response) =>
-				super.put(key, response)
-			);
-		}
-
-		@Returns("Promise<undefined>")
-		@Arguments("(Request or USVString)", "Response")
-		put(request: RequestInfo, response: Response): Promise<void> {
-			return super.put(cacheKey(request), response);
-		}
-
-		@Returns("Promise<boolean>")
-		@Arguments("(Request or USVString)", "optional CacheQueryOptions")
-		delete(
-			request: RequestInfo,
-			options: CacheQueryOptions = {}
-		): Promise<boolean> {
-			return super.delete(cacheKey(request), options);
-		}
-
-		@Returns("Promise<sequence<Request>>")
-		@Arguments("optional (Request or USVString)", "optional CacheQueryOptions")
-		async keys(
-			request?: RequestInfo,
-			options: CacheQueryOptions = {}
-		): Promise<readonly Request[]> {
-			const stored = await (request === undefined
-				? super.keys(undefined, options)
-				: super.keys(cacheKey(request), options));
-			const visible: Request[] = [];
-
-			for (const key of drain(stored)) {
-				visible[visible.length] = pageKey(key);
+	client.Intercept(
+		class extends Cache {
+			@Returns("Promise<(Response or undefined)>")
+			@Arguments("(Request or USVString)", "optional CacheQueryOptions")
+			async match(
+				request: RequestInfo,
+				options: CacheQueryOptions = {},
+			): Promise<Response | undefined> {
+				return tag(await super.match(cacheKey(request), options));
 			}
 
-			return visible;
-		}
-	});
-
-	client.Intercept(class extends CacheStorage {
-		@Returns("Promise<Cache>")
-		@Arguments("DOMString")
-		open(cacheName: string): Promise<Cache> {
-			return super.open(scopedName(cacheName));
-		}
-
-		@Returns("Promise<boolean>")
-		@Arguments("DOMString")
-		has(cacheName: string): Promise<boolean> {
-			return super.has(scopedName(cacheName));
-		}
-
-		@Returns("Promise<(Response or undefined)>")
-		@Arguments("(Request or USVString)", "optional MultiCacheQueryOptions")
-		async match(
-			request: RequestInfo,
-			options: MultiCacheQueryOptions = {}
-		): Promise<Response | undefined> {
-			// https://webidl.spec.whatwg.org/#es-dictionary - a dictionary
-			// converts from undefined, null or an Object and throws for
-			// anything else. This member reads the options itself rather than
-			// handing them to the native, so the rejection is owed here too:
-			// without it `caches.match(req, 5)` resolved undefined whenever
-			// this origin happened to have no caches to walk
-			if (
-				options !== undefined &&
-				options !== null &&
-				typeof options !== "object" &&
-				typeof options !== "function"
-			) {
-				throw client.errors.typeError({
-					execute: "match",
-					on: "CacheStorage",
-					// verbatim, trailing stop included: the message is
-					// observable and `cachekey-caches-match-options-not-a-
-					// dictionary` compares it against the browser's
-					detail: "The provided value is not of type 'MultiCacheQueryOptions'.",
-				});
-			}
-
-			const key = cacheKey(request);
-			let cacheName: string | undefined;
-
-			if (options !== undefined && options !== null) {
-				const ignoreMethod = options.ignoreMethod;
-				const ignoreSearch = options.ignoreSearch;
-				const ignoreVary = options.ignoreVary;
-				const rawCacheName = options.cacheName;
-				cacheName =
-					rawCacheName === undefined ? undefined : scopedName(rawCacheName);
-				options = {
-					ignoreMethod: ignoreMethod === undefined ? undefined : !!ignoreMethod,
-					ignoreSearch: ignoreSearch === undefined ? undefined : !!ignoreSearch,
-					ignoreVary: ignoreVary === undefined ? undefined : !!ignoreVary,
-				};
-			}
-
-			// named: the search is one cache, and `scopedName` has already
-			// confined that name to this origin
-			if (cacheName !== undefined) {
-				return tag(await super.match(key, { ...options, cacheName }));
-			}
-
-			// https://w3c.github.io/ServiceWorker/#cache-storage-match
-			//
-			// Unnamed, the spec walks *every* cache in the storage in insertion
-			// order and answers with the first match. Every proxied site shares
-			// one real storage, so delegating that walk searched every other
-			// site's caches too - and the key is the site's own URL, so a site
-			// that could guess a URL another had cached read the response back,
-			// body and all. Scoping the name at `open()` never entered into it,
-			// because this walk does not look at names.
-			//
-			// So walk ours, in the same order: `keys()` answers in insertion
-			// order, and the prefix filter is the whole of the fix.
-			const names = await super.keys();
-			const prefix = scopePrefix();
-
-			for (const name of drain(names)) {
-				if (!String_startsWith(name, prefix)) continue;
-
-				// sequential on purpose - the spec's answer is the first match
-				// in insertion order, so a later cache must not be able to win
-				// eslint-disable-next-line no-await-in-loop
-				const cache = await super.open(name);
-				// through the native rather than the page-visible
-				// `Cache.prototype.match`, which would run `cacheKey` a second
-				// time over a key that has already been through it
-				// eslint-disable-next-line no-await-in-loop
-				const response = await new client.native.Cache(cache).match(
-					key,
-					options
+			@Returns("Promise<sequence<Response>>")
+			@Arguments(
+				"optional (Request or USVString)",
+				"optional CacheQueryOptions",
+			)
+			async matchAll(
+				request?: RequestInfo,
+				options: CacheQueryOptions = {},
+			): Promise<readonly Response[]> {
+				const matches = await super.matchAll(
+					request === undefined ? undefined : cacheKey(request),
+					options,
 				);
-				if (response) return tag(response);
+				for (const match of drain(matches)) tag(match);
+
+				return matches;
 			}
 
-			return undefined;
-		}
+			@Returns("Promise<undefined>")
+			@Arguments("(Request or USVString)")
+			async add(request: RequestInfo): Promise<void> {
+				await new client.native.Cache(this).match("about:blank");
 
-		@Returns("Promise<boolean>")
-		@Arguments("DOMString")
-		delete(cacheName: string): Promise<boolean> {
-			return super.delete(scopedName(cacheName));
-		}
+				return runAddAll([request], "add", (key, response) =>
+					super.put(key, response),
+				);
+			}
 
-		@Returns("Promise<sequence<DOMString>>")
-		@Arguments()
-		async keys(): Promise<string[]> {
-			const names = await super.keys();
-			const prefix = scopePrefix();
-			const visible: string[] = [];
+			@Returns("Promise<undefined>")
+			@Arguments("sequence<(Request or USVString)>")
+			async addAll(requests: RequestInfo[]): Promise<void> {
+				await new client.native.Cache(this).match("about:blank");
 
-			for (const name of drain(names)) {
-				if (String_startsWith(name, prefix)) {
-					visible[visible.length] = String_substring(name, prefix.length);
+				return runAddAll(requests, "addAll", (key, response) =>
+					super.put(key, response),
+				);
+			}
+
+			@Returns("Promise<undefined>")
+			@Arguments("(Request or USVString)", "Response")
+			put(request: RequestInfo, response: Response): Promise<void> {
+				return super.put(cacheKey(request), response);
+			}
+
+			@Returns("Promise<boolean>")
+			@Arguments("(Request or USVString)", "optional CacheQueryOptions")
+			delete(
+				request: RequestInfo,
+				options: CacheQueryOptions = {},
+			): Promise<boolean> {
+				return super.delete(cacheKey(request), options);
+			}
+
+			@Returns("Promise<sequence<Request>>")
+			@Arguments(
+				"optional (Request or USVString)",
+				"optional CacheQueryOptions",
+			)
+			async keys(
+				request?: RequestInfo,
+				options: CacheQueryOptions = {},
+			): Promise<readonly Request[]> {
+				const stored = await (request === undefined
+					? super.keys(undefined, options)
+					: super.keys(cacheKey(request), options));
+				const visible: Request[] = [];
+
+				for (const key of drain(stored)) {
+					visible[visible.length] = pageKey(key);
 				}
+
+				return visible;
+			}
+		},
+	);
+
+	client.Intercept(
+		class extends CacheStorage {
+			@Returns("Promise<Cache>")
+			@Arguments("DOMString")
+			open(cacheName: string): Promise<Cache> {
+				return super.open(scopedName(cacheName));
 			}
 
-			return visible;
-		}
-	});
+			@Returns("Promise<boolean>")
+			@Arguments("DOMString")
+			has(cacheName: string): Promise<boolean> {
+				return super.has(scopedName(cacheName));
+			}
+
+			@Returns("Promise<(Response or undefined)>")
+			@Arguments("(Request or USVString)", "optional MultiCacheQueryOptions")
+			async match(
+				request: RequestInfo,
+				options: MultiCacheQueryOptions = {},
+			): Promise<Response | undefined> {
+				// https://webidl.spec.whatwg.org/#es-dictionary - a dictionary
+				// converts from undefined, null or an Object and throws for
+				// anything else. This member reads the options itself rather than
+				// handing them to the native, so the rejection is owed here too:
+				// without it `caches.match(req, 5)` resolved undefined whenever
+				// this origin happened to have no caches to walk
+				if (
+					options !== undefined &&
+					options !== null &&
+					typeof options !== "object" &&
+					typeof options !== "function"
+				) {
+					throw client.errors.typeError({
+						execute: "match",
+						on: "CacheStorage",
+						// verbatim, trailing stop included: the message is
+						// observable and `cachekey-caches-match-options-not-a-
+						// dictionary` compares it against the browser's
+						detail:
+							"The provided value is not of type 'MultiCacheQueryOptions'.",
+					});
+				}
+
+				const key = cacheKey(request);
+				let cacheName: string | undefined;
+
+				if (options !== undefined && options !== null) {
+					const ignoreMethod = options.ignoreMethod;
+					const ignoreSearch = options.ignoreSearch;
+					const ignoreVary = options.ignoreVary;
+					const rawCacheName = options.cacheName;
+					cacheName =
+						rawCacheName === undefined ? undefined : scopedName(rawCacheName);
+					options = {
+						ignoreMethod:
+							ignoreMethod === undefined ? undefined : !!ignoreMethod,
+						ignoreSearch:
+							ignoreSearch === undefined ? undefined : !!ignoreSearch,
+						ignoreVary: ignoreVary === undefined ? undefined : !!ignoreVary,
+					};
+				}
+
+				// named: the search is one cache, and `scopedName` has already
+				// confined that name to this origin
+				if (cacheName !== undefined) {
+					return tag(await super.match(key, { ...options, cacheName }));
+				}
+
+				// https://w3c.github.io/ServiceWorker/#cache-storage-match
+				//
+				// Unnamed, the spec walks *every* cache in the storage in insertion
+				// order and answers with the first match. Every proxied site shares
+				// one real storage, so delegating that walk searched every other
+				// site's caches too - and the key is the site's own URL, so a site
+				// that could guess a URL another had cached read the response back,
+				// body and all. Scoping the name at `open()` never entered into it,
+				// because this walk does not look at names.
+				//
+				// So walk ours, in the same order: `keys()` answers in insertion
+				// order, and the prefix filter is the whole of the fix.
+				const names = await super.keys();
+				const prefix = scopePrefix();
+
+				for (const name of drain(names)) {
+					if (!String_startsWith(name, prefix)) continue;
+
+					// sequential on purpose - the spec's answer is the first match
+					// in insertion order, so a later cache must not be able to win
+					// eslint-disable-next-line no-await-in-loop
+					const cache = await super.open(name);
+					// through the native rather than the page-visible
+					// `Cache.prototype.match`, which would run `cacheKey` a second
+					// time over a key that has already been through it
+					// eslint-disable-next-line no-await-in-loop
+					const response = await new client.native.Cache(cache).match(
+						key,
+						options,
+					);
+					if (response) return tag(response);
+				}
+
+				return undefined;
+			}
+
+			@Returns("Promise<boolean>")
+			@Arguments("DOMString")
+			delete(cacheName: string): Promise<boolean> {
+				return super.delete(scopedName(cacheName));
+			}
+
+			@Returns("Promise<sequence<DOMString>>")
+			@Arguments()
+			async keys(): Promise<string[]> {
+				const names = await super.keys();
+				const prefix = scopePrefix();
+				const visible: string[] = [];
+
+				for (const name of drain(names)) {
+					if (String_startsWith(name, prefix)) {
+						visible[visible.length] = String_substring(name, prefix.length);
+					}
+				}
+
+				return visible;
+			}
+		},
+	);
 }

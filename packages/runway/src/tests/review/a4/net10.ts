@@ -26,6 +26,6 @@ export default [
 		await Promise.all(ps);
 		const par = performance.now() - t0;
 		fail(JSON.stringify({ cookieRead, cookieWrite, hget, hiter, req, par }));
-	`
+	`,
 	),
 ];

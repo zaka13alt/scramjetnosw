@@ -238,7 +238,7 @@ fetch("/probe-same?${id}").then(() => fetch("http://127.0.0.1:${port}/probe-cros
 					run.plainDoc = arch;
 					res.writeHead(200, { "Content-Type": "text/html" });
 					res.end(
-						`<!doctype html><script>fetch("/probe-later?${id}")</script>`
+						`<!doctype html><script>fetch("/probe-later?${id}")</script>`,
 					);
 				} else if (path === "/probe-same") {
 					run.same = arch;

@@ -3,7 +3,7 @@ import { serverTest } from "../../../testcommon.ts";
 // a page whose <base> names its own URL: an in-page anchor scrolls, it does not
 // reload. Absolute and relative bases, top level and in a frame
 const page = (
-	base: string
+	base: string,
 ) => `<!doctype html><html><head><base href="${base}"></head><body>
 <a id=l href="#sec">go</a><div style="height:3000px"></div><p id=sec>sec</p>
 <script>
@@ -42,7 +42,7 @@ export default [
 	make(
 		"v3-base-self-fragment-abs",
 		(port) => `http://localhost:${port}/page?x=1`,
-		true
+		true,
 	),
 	make("v3-base-self-fragment-rel", () => `/page?x=1`, true),
 ];

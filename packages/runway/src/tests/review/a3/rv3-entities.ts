@@ -21,7 +21,7 @@ let body = "";
 cases.forEach((t, i) => (body += `<p id="t${i}">${t}</p>\n`));
 attrs.forEach(
 	(a, i) =>
-		(body += `<a id="a${i}" href="${a}" title="${a}" data-v="${a}">x</a>\n`)
+		(body += `<a id="a${i}" href="${a}" title="${a}" data-v="${a}">x</a>\n`),
 );
 body += `<img id="img" alt="a&b&c" src="/i.png?x=1&y=2" srcset="/s.png?a=1&amp;b=2 1x, /s2.png?c&d 2x">\n`;
 body += `<div id="w1" a='single "q"' b=unq&amp;uoted c = spaced d="x"e="y" f=="z"></div>\n`;

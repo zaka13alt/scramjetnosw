@@ -29,7 +29,7 @@ function sendMedia(
 	res: http.ServerResponse,
 	buf: Buffer,
 	type: string,
-	extra: Record<string, string> = {}
+	extra: Record<string, string> = {},
 ) {
 	const range = req.headers.range;
 	if (range) {
@@ -219,7 +219,7 @@ export default [
 						return;
 					}
 					log.push(
-						req.method + " " + u + (req.headers.range ? " [range]" : "")
+						req.method + " " + u + (req.headers.range ? " [range]" : ""),
 					);
 					const path = u.split("?")[0];
 					if (/\.png$/.test(path)) {
@@ -265,14 +265,14 @@ export default [
 							"Content-Type": "text/css",
 						});
 						res.end(
-							'@import "sub.css";\n.rel{width:10px;height:10px;background-image:url(img/rel.png)}'
+							'@import "sub.css";\n.rel{width:10px;height:10px;background-image:url(img/rel.png)}',
 						);
 					} else if (path === "/css/sub.css") {
 						res.writeHead(200, {
 							"Content-Type": "text/css",
 						});
 						res.end(
-							".sub{width:10px;height:10px;background-image:url(../subrel.png)}"
+							".sub{width:10px;height:10px;background-image:url(../subrel.png)}",
 						);
 					} else if (/\.css$/.test(path)) {
 						res.writeHead(200, {
@@ -284,7 +284,7 @@ export default [
 							"Content-Type": "image/svg+xml",
 						});
 						res.end(
-							'<svg xmlns="http://www.w3.org/2000/svg"><symbol id="icon" viewBox="0 0 10 10"><rect width="10" height="10"/></symbol><rect width="5" height="5"/></svg>'
+							'<svg xmlns="http://www.w3.org/2000/svg"><symbol id="icon" viewBox="0 0 10 10"><rect width="10" height="10"/></symbol><rect width="5" height="5"/></svg>',
 						);
 					} else if (path === "/mod.js") {
 						res.writeHead(200, {
@@ -296,7 +296,7 @@ export default [
 							"Content-Type": "application/manifest+json",
 						});
 						res.end(
-							'{"name":"x","icons":[{"src":"/micon.png","sizes":"4x4"}]}'
+							'{"name":"x","icons":[{"src":"/micon.png","sizes":"4x4"}]}',
 						);
 					} else if (/\.html$/.test(path) || path === "/pinged") {
 						res.writeHead(200, {
@@ -314,6 +314,6 @@ export default [
 		}),
 		{
 			timeoutMs: 90000,
-		}
+		},
 	),
 ];

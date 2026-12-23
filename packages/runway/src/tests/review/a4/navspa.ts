@@ -26,16 +26,16 @@ export default [
 			(r, ctx) => {
 				expect(
 					!find(r, (x) => x.navigated),
-					"router did not intercept (full navigation happened)"
+					"router did not intercept (full navigation happened)",
 				);
 				const d = find(r, (x) => x.done);
 				expect(d.routed === "/users/42?tab=a", "routed " + d.routed);
 				expect(
 					d.hrefRead === ctx.A + "/users/42?tab=a",
-					"a.href " + d.hrefRead
+					"a.href " + d.hrefRead,
 				);
 				expect(d.sameOrigin, "a.origin === location.origin");
-			}
+			},
 		),
 	}),
 	nav({
@@ -54,7 +54,7 @@ export default [
 			(r) => {
 				expect(!find(r, (x) => x.navigated), "onclick preventDefault ignored");
 				expect(find(r, (x) => x.done).dp, "defaultPrevented");
-			}
+			},
 		),
 	}),
 	nav({
@@ -75,13 +75,13 @@ export default [
 				const d = find(r, (x) => x.done);
 				expect(
 					d.views.join() === "/a,/",
-					"popstate path sequence " + d.views.join()
+					"popstate path sequence " + d.views.join(),
 				);
 				expect(
 					ctx.log.length === 1,
-					"no requests " + ctx.log.map((l) => l.url)
+					"no requests " + ctx.log.map((l) => l.url),
 				);
-			}
+			},
 		),
 	}),
 ];

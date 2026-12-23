@@ -17,7 +17,7 @@ const PRUNE = new Set(["node_modules", ".git", "target", ".cv"]);
 
 export async function manifest(
 	dir: string,
-	globs: string[]
+	globs: string[],
 ): Promise<Manifest> {
 	const out: Manifest = {};
 	for (const pattern of globs) {

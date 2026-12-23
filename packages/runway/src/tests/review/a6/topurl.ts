@@ -94,7 +94,7 @@ const t = (name: string, js: string) =>
 		}),
 		{
 			timeoutMs: 15000,
-		}
+		},
 	);
 
 export default [
@@ -108,7 +108,7 @@ export default [
 		assertEqual(window.__acount, 1, "after importing b.js (imports ./a.js): " + window.__acount);
 		await import("/a.js");
 		assertEqual(window.__acount, 1, "after import(a.js)");
-	`
+	`,
 	),
 	t(
 		"rv6-top-module-dedupe-static-html",
@@ -118,7 +118,7 @@ export default [
 		await import("/el.js");
 		assertEqual(window.__err, undefined, String(window.__err));
 		assertEqual(window.__defs, 1);
-	`
+	`,
 	),
 	t(
 		"rv6-top-module-dedupe-iframe",
@@ -127,28 +127,28 @@ export default [
 		const f = document.createElement("iframe"); f.src = "/frame"; document.body.appendChild(f);
 		const d = await p;
 		assertEqual(d.count, 1, "a.js evaluated in frame " + d.count + " times");
-	`
+	`,
 	),
 	t(
 		"rv6-top-link-from-iframe-to-top",
 		`
 		const f = document.createElement("iframe"); f.src = "/linkframe"; document.body.appendChild(f);
 		await new Promise(() => {});
-	`
+	`,
 	),
 	t(
 		"rv6-top-location-from-iframe-to-top",
 		`
 		const f = document.createElement("iframe"); f.src = "/linkframe2"; document.body.appendChild(f);
 		await new Promise(() => {});
-	`
+	`,
 	),
 	t(
 		"rv6-top-link-nomodule-sanity",
 		`
 		const f = document.createElement("iframe"); f.src = "/linkframe3"; document.body.appendChild(f);
 		await new Promise(() => {});
-	`
+	`,
 	),
 	t(
 		"rv6-top-json-module",
@@ -157,14 +157,14 @@ export default [
 		assertEqual(m.default.k, 42);
 		const d = await import("/data.json", { with: { type: "json" } });
 		assertEqual(d.default.k, 42);
-	`
+	`,
 	),
 	t(
 		"rv6-top-css-module",
 		`
 		const m = await import("/cm.js");
 		assert(m.default instanceof CSSStyleSheet, "css module");
-	`
+	`,
 	),
 	t(
 		"rv6-top-hashbang-module",
@@ -172,6 +172,6 @@ export default [
 		const m = await import("/hb.js");
 		assertEqual(m.hb, 1);
 		assertEqual(eval("#!x\n5"), 5);
-	`
+	`,
 	),
 ] as Test[];

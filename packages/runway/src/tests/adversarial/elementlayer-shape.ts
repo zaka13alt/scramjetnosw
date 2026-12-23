@@ -410,7 +410,7 @@ const differential = (name: string, js: string) =>
 const grouped = (
 	name: string,
 	setup: string,
-	entries: [label: string, expr: string][]
+	entries: [label: string, expr: string][],
 ) =>
 	basicTest({
 		name: `elshape-${name}`,
@@ -421,7 +421,7 @@ const grouped = (
 				${entries
 					.map(
 						([label, expr]) =>
-							`[${JSON.stringify(label)}, async () => (${expr})]`
+							`[${JSON.stringify(label)}, async () => (${expr})]`,
 					)
 					.join(",\n")}
 			];
@@ -513,8 +513,8 @@ const memberTests = Object.entries(MEMBERS).map(([iface, keys]) =>
 				[`recv:${iface}.${key}`, `probeReceivers(${q(key)})`],
 				[`order:${iface}.${key}`, `probeOrder(${q(key)})`],
 			]),
-		]
-	)
+		],
+	),
 );
 
 // --- Element: attributes by name ----------------------------------------
@@ -529,7 +529,7 @@ const elementTests = [
 			const c = H.counter();
 			const r = el.setAttribute(c.arg("data-a", "name"), c.arg("/v.png", "value"));
 			return { r: String(r), n: c.n, log: c.log, attr: el.getAttribute("data-a"), names: el.getAttributeNames() };
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -539,7 +539,7 @@ const elementTests = [
 			const c = H.counter();
 			img.setAttribute(c.arg("src", "name"), c.arg("/i.png?a#b", "value"));
 			return { n: c.n, log: c.log, attr: img.getAttribute("src"), src: img.src, html: img.outerHTML };
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -553,7 +553,7 @@ const elementTests = [
 			el.setAttribute("e", [1, 2]);
 			el.setAttribute("f", "");
 			return { names: el.getAttributeNames(), values: el.getAttributeNames().map((n) => el.getAttribute(n)), html: el.outerHTML };
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -568,7 +568,7 @@ const elementTests = [
 				throwing: H.err(() => el.setAttribute({ toString() { throw new RangeError("page"); } }, "v")),
 				after: el.getAttributeNames(),
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -586,7 +586,7 @@ const elementTests = [
 					el.getAttributeNames(),
 				];
 			});
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -604,7 +604,7 @@ const elementTests = [
 				toggled: [div.toggleAttribute("HIDDEN"), div.getAttributeNames()],
 				removed: [div.removeAttribute("Data-X"), div.getAttributeNames()],
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -625,7 +625,7 @@ const elementTests = [
 				src: [el.getAttributeNS(null, "src"), el.getAttribute("src")],
 				html: el.outerHTML,
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -646,7 +646,7 @@ const elementTests = [
 				sym: H.err(() => el.setAttributeNS(null, "a", Symbol())),
 				after: el.getAttributeNames(),
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -663,7 +663,7 @@ const elementTests = [
 			out.push(el.removeAttributeNS("", "src"), el.getAttributeNames());
 			out.push(H.err(() => el.removeAttributeNS(null)), H.err(() => el.removeAttributeNS()));
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -678,7 +678,7 @@ const elementTests = [
 			const c = H.counter();
 			const counted = [el.toggleAttribute(c.arg("u", "name"), c.arg("", "force")), c.n, c.log];
 			return { seq, counted, none: H.err(() => el.toggleAttribute()), html: el.outerHTML };
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -702,7 +702,7 @@ const elementTests = [
 				missing: [H.err(() => el.getAttribute()), H.err(() => el.hasAttribute()), H.err(() => el.getAttributeNS(null)), H.err(() => el.getAttributeNode()), H.err(() => el.removeAttribute())],
 				nullName: [el.getAttribute(null), el.hasAttribute(undefined)],
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -736,7 +736,7 @@ const elementTests = [
 			out.ns = [el.setAttributeNodeNS(ns), el.getAttributeNames(), el.attributes.length];
 			out.after = el.getAttributeNames();
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -755,7 +755,7 @@ const elementTests = [
 			const fourth = [img.getAttribute("src"), img.src];
 			const detached = img.removeAttributeNode(a);
 			return { first, second, third, fourth, detached: [detached.value, img.src, img.getAttribute("src")] };
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -776,7 +776,7 @@ const elementTests = [
 				nul: nul.value,
 				spec: [h.specified, h.ownerElement === el],
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -808,7 +808,7 @@ const elementTests = [
 				protoCall: NamedNodeMap.prototype.item.call(m, 0) === m[0],
 				lengthCall: Object.getOwnPropertyDescriptor(NamedNodeMap.prototype, "length").get.call(m),
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -833,7 +833,7 @@ const elementTests = [
 				after: [...m].map((a) => a.name + "=" + a.value), attr: el.getAttribute("src"), html: el.outerHTML,
 				inUse: H.err(() => document.createElement("p").attributes.setNamedItem(img)),
 			};
-		})()`
+		})()`,
 	),
 ];
 
@@ -877,7 +877,7 @@ const nodeTests = [
 				script: [script.textContent, script.childNodes.length], s2: [s2.text, s2.textContent], s3: s3.textContent, style: style.textContent,
 				attrs: [attr.value, attr2.value, attr3.value],
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -901,7 +901,7 @@ const nodeTests = [
 				out[k] = [c.n, c2.n, node.textContent, node.nodeValue];
 			}
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -940,7 +940,7 @@ const nodeTests = [
 			};
 			out.normalize = (() => { const d = document.createElement("div"); d.append("a", "b", "", "c"); const r = d.normalize(); return [r, d.childNodes.length, d.textContent]; })();
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -959,7 +959,7 @@ const nodeTests = [
 			out.push(s.textContent, s.childNodes.length, s.firstChild.data, s.firstChild.length);
 			out.push(H.err(() => s.appendChild("x")), H.err(() => s.removeChild(document.createTextNode("x"))));
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -983,7 +983,7 @@ const nodeTests = [
 			out.errs = [H.err(() => p.append(Symbol())), H.err(() => p.prepend(Symbol())), H.err(() => p.replaceChildren(p)), H.err(() => e.after(Symbol())), H.err(() => e.replaceWith(p))];
 			out.empty = [p.append(), p.prepend(), p.childNodes.length];
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1002,7 +1002,7 @@ const nodeTests = [
 			p.append(com);
 			out.push(com.after("x"), com.replaceWith("y"), p.innerHTML);
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1027,7 +1027,7 @@ const nodeTests = [
 			s.insertAdjacentText("afterbegin", "var y = 2;");
 			out.push(s.textContent, s.childNodes.length);
 			return out;
-		})()`
+		})()`,
 	),
 
 	...(["div", "script"] as const).map((host) =>
@@ -1077,8 +1077,8 @@ const nodeTests = [
 				step(() => t.replaceData(c.arg(1, "off"), c.arg(1, "count"), c.arg("R", "data")));
 				step(() => t.replaceData(1, 1));
 				return { sub, n1, mut, n: c.n, log: c.log, text: host.textContent };
-			})()`
-		)
+			})()`,
+		),
 	),
 
 	...(["div", "script"] as const).map((host) =>
@@ -1102,8 +1102,8 @@ const nodeTests = [
 				const o2 = orphan.splitText(1);
 				out.push(orphan.data, o2.data, o2.parentNode, orphan.wholeText);
 				return out;
-			})()`
-		)
+			})()`,
+		),
 	),
 
 	differential(
@@ -1131,7 +1131,7 @@ const nodeTests = [
 				outerGet: [el.outerText, wrap.outerText],
 				scriptChild: H.v(() => { s.append(sChild); sChild.outerText = "var q;"; return [s.textContent, s.childNodes.length]; }),
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1150,7 +1150,7 @@ const nodeTests = [
 			s.text = undefined;
 			out.push(s.text);
 			return out;
-		})()`
+		})()`,
 	),
 ];
 
@@ -1173,7 +1173,7 @@ const markupTests = [
 			out.push(H.err(() => el.insertAdjacentHTML("middle", "x")), H.err(() => el.insertAdjacentHTML("beforeend")), H.err(() => el.insertAdjacentHTML()), H.err(() => el.insertAdjacentHTML("beforeend", Symbol())));
 			out.push(el.insertAdjacentHTML("beforeend", null), el.insertAdjacentHTML("beforeend", undefined), el.innerHTML);
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1195,7 +1195,7 @@ const markupTests = [
 				script: [script.getAttribute("src"), script.src, script.integrity, script.getAttribute("integrity"), script.nonce, script.getAttribute("nonce"), script.hasAttribute("nonce")],
 				getHTML: typeof el.getHTML === "function" ? el.getHTML() : "absent",
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1218,7 +1218,7 @@ const markupTests = [
 			g.outerHTML = "<image href='/i.svg'></image><style>a{}</style>";
 			out.push(svg.innerHTML, svg.firstChild.namespaceURI, svg.lastChild && svg.lastChild.namespaceURI);
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1245,7 +1245,7 @@ const markupTests = [
 				out.safeStyle = [H.v(() => s.setHTML("a{background:url(/x.png)}")), s.textContent];
 			}
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1263,7 +1263,7 @@ const markupTests = [
 			if (typeof sr.setHTML === "function") out.push(H.v(() => sr.setHTML("<script>x</script><b>b</b>")), sr.innerHTML);
 			const svgHost = H.svg("svg");
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1286,7 +1286,7 @@ const markupTests = [
 				svg: (() => { const x = p.parseFromString("<svg xmlns='http://www.w3.org/2000/svg'><image href='/i.png'/></svg>", "image/svg+xml"); return [x.documentElement.outerHTML, x.contentType]; })(),
 				xhtml: (() => { const x = p.parseFromString("<html xmlns='http://www.w3.org/1999/xhtml'><body><img src='/x.png'/></body></html>", "application/xhtml+xml"); return [x.documentElement.outerHTML, x.contentType]; })(),
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1320,7 +1320,7 @@ const markupTests = [
 			out.intoScript = [H.v(() => r4.insertNode(document.createTextNode("Q"))), s.textContent, s.childNodes.length];
 			host.remove();
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1360,7 +1360,7 @@ const markupTests = [
 			const c = document.createElement("div");
 			c.outerHTML;
 			return out;
-		})()`
+		})()`,
 	),
 ];
 
@@ -1444,7 +1444,7 @@ const reflectTests = [
 				const sym = H.err(() => { el[${q(prop)}] = Symbol(); });
 				return { absent, set, viaAttr, removed, empty, nul, sym };
 			})()`,
-		])
+		]),
 	),
 
 	differential(
@@ -1460,7 +1460,7 @@ const reflectTests = [
 				f.action = v;
 				return [img.src, img.getAttribute("src"), a.href, a.getAttribute("href"), a.protocol, a.host, a.origin, a.pathname, String(a), f.action];
 			});
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1477,7 +1477,7 @@ const reflectTests = [
 			creds.push(f.credentialless);
 			out.push(creds);
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1500,7 +1500,7 @@ const reflectTests = [
 				out.push(parsed.firstChild.nonce, parsed.firstChild.getAttribute("nonce"), parsed.innerHTML);
 				return out;
 			});
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1520,7 +1520,7 @@ const reflectTests = [
 			const f2 = doc.createElement("form");
 			out.push(f2.action, doc.createElement("a").href, doc.createElement("base").href);
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1554,7 +1554,7 @@ const reflectTests = [
 				out[tag] = r;
 			}
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1585,7 +1585,7 @@ const reflectTests = [
 			base.remove();
 			out.push(img.src, a.href, document.baseURI);
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1600,7 +1600,7 @@ const reflectTests = [
 			const out = [document.baseURI, document.body.baseURI, t.baseURI, attr.baseURI, frag.baseURI, document.createElement("p").baseURI, doc.baseURI, doc.body.baseURI, xml.baseURI, document.documentElement.baseURI];
 			t.remove();
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1628,7 +1628,7 @@ const reflectTests = [
 			a.target.baseVal = "_blank";
 			out.target = [a.target.baseVal, a.getAttribute("target")];
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1645,7 +1645,7 @@ const reflectTests = [
 			const v = document.createElement("video");
 			out.push(v.currentSrc);
 			return out;
-		})()`
+		})()`,
 	),
 ];
 
@@ -1660,7 +1660,7 @@ const frameTests = [
 			const e = document.createElement("embed");
 			const fr = document.createElement("frame");
 			return [f.contentWindow, f.contentDocument, f.getSVGDocument(), o.contentWindow, o.contentDocument, o.getSVGDocument(), e.getSVGDocument(), fr.contentWindow, fr.contentDocument, "contentWindow" in e];
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1679,7 +1679,7 @@ const frameTests = [
 			f.remove();
 			out.push(f.contentWindow, f.contentDocument);
 			return out;
-		})()`
+		})()`,
 	),
 ];
 
@@ -1716,7 +1716,7 @@ const tokenListTests = [
 			el.classList = "via putforwards";
 			out.putForwards = [cl.value, el.className, el.classList === cl];
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1736,7 +1736,7 @@ const tokenListTests = [
 			cl.value = c.arg("v1 v2", "value");
 			const has = cl.contains(c.arg("v1", "has"));
 			return { counts: [n1, n2, n3, n4, c.n], log: c.log, t, r, has, value: cl.value };
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1754,7 +1754,7 @@ const tokenListTests = [
 			a.relList.value = "noopener";
 			out.push(link.getAttribute("rel"), link.rel, a.rel, a.getAttribute("rel"), link.relList === link.relList, H.err(() => link.relList.supports()));
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1795,7 +1795,7 @@ const tokenListTests = [
 			f2.setAttribute("sandbox", "allow-modals");
 			out.attrFirst = [f2.sandbox.value, f2.sandbox.contains("allow-modals")];
 			return out;
-		})()`
+		})()`,
 	),
 ];
 
@@ -1831,7 +1831,7 @@ const cssTests = [
 			el.style.webkitMaskImage = "url(/g.png)";
 			out.push(snap(), el.style.webkitMaskImage, el.style.WebkitMaskImage);
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1850,7 +1850,7 @@ const cssTests = [
 				const c = [el3.style.backgroundImage, el3.getAttribute("style"), el3.style.cssText];
 				return [v, a, b, c];
 			});
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1876,7 +1876,7 @@ const cssTests = [
 				cssTextDesc: Object.getOwnPropertyDescriptor(st, "cssText"),
 				parentRule: st.parentRule,
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1908,7 +1908,7 @@ const cssTests = [
 			out.detachedCall = [H.v(() => detached("color")), a.style.color];
 			out.bind = H.v(() => { const g = a.style.getPropertyValue.bind(b.style); return g("color"); });
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1923,7 +1923,7 @@ const cssTests = [
 			Object.defineProperty(el.style, "other", { value: "url(/z.png)", configurable: true, writable: true, enumerable: true });
 			Object.defineProperty(el.style, "backgroundImage", { value: "url(/dp.png)", configurable: true, writable: true, enumerable: true });
 			return [r1, r2, r3, el.style.other, Object.keys(el.style).includes("mine"), el.getAttribute("style"), el.style.backgroundImage, delete el.style.mine, el.style.mine];
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1956,7 +1956,7 @@ const cssTests = [
 			st.cssText = "color: bogus-value; width: 10px";
 			out.push(st.cssText, el.getAttribute("style"));
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -1975,7 +1975,7 @@ const cssTests = [
 			}
 			el.remove();
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -2010,7 +2010,7 @@ const cssTests = [
 			const math = H.math("mi");
 			if (math.attributeStyleMap) { math.attributeStyleMap.set("background-image", "url(/mi.png)"); out.math = [math.getAttribute("style"), String(math.attributeStyleMap.get("background-image"))]; }
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -2030,7 +2030,7 @@ const cssTests = [
 				subclass: typeof CSSKeywordValue === "function" ? [CSSKeywordValue.parse === CSSStyleValue.parse, H.v(() => String(CSSKeywordValue.parse("color", "red")))] : "absent",
 				tostr: CSSStyleValue.prototype.toString.call(v),
 			};
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -2061,7 +2061,7 @@ const cssTests = [
 			out.styleElement = [el.sheet.cssRules[0].cssText, el.sheet.cssRules[1].cssText, el.sheet.cssRules[1].cssRules[0].style.backgroundImage, el.textContent, el.sheet.insertRule(".v{background:url(/v.png)}", 2), el.sheet.cssRules[2].cssText, el.textContent];
 			el.remove();
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -2097,7 +2097,7 @@ const cssTests = [
 				walk(s.cssRules, 0);
 			}
 			return out;
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -2114,7 +2114,7 @@ const cssTests = [
 				out.push([st.cssText, el.getAttribute("style"), el.outerHTML]);
 			}
 			return out;
-		})()`
+		})()`,
 	),
 ];
 

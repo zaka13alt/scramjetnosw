@@ -392,7 +392,7 @@ export default [
 			"/prefix-entry.js":
 				'import value from "review112-prefix/item.js"; export default value;',
 			"/mapped/item.js": "export default 112;",
-		}
+		},
 	),
 	moduleTest(
 		"elementlayer-review112-import-map-url-key-static",
@@ -409,7 +409,7 @@ export default [
 				'import value from "/original.js"; export default value;',
 			"/original.js": "export default 111;",
 			"/mapped.js": "export default 112;",
-		}
+		},
 	),
 	basicTest({
 		name: "elementlayer-review112-import-map-ignores-text-mutation",
@@ -443,7 +443,7 @@ export default [
 			"/scope-entry.js":
 				'import value from "review112-exact"; export default value;',
 			"/scope-target.js": "export default 112;",
-		}
+		},
 	),
 	basicTest({
 		name: "elementlayer-review112-range-script-text-offset",

@@ -46,5 +46,5 @@ export default sites.map(([name, url]) =>
 			});
 			throw new Error("PERFREPORT\n" + res);
 		},
-	})
+	}),
 );

@@ -23,7 +23,7 @@ const base = [
 			});
 			assert(typeof tok === "string" && tok.length > 5, "token " + tok);
 		}, true);
-	</script></body>`
+	</script></body>`,
 	),
 	t(
 		"rv21-real-twitter-tweet",
@@ -37,7 +37,7 @@ const base = [
 			const h = el.getBoundingClientRect().height;
 			assert(h > 100, "tweet height " + h);
 		}, true);
-	</script></body>`
+	</script></body>`,
 	),
 	t(
 		"rv21-real-hcaptcha",
@@ -49,7 +49,7 @@ const base = [
 			const r = await Promise.race([hcaptcha.execute(id, { async: true }), new Promise((_, r) => setTimeout(() => r(new Error("hc execute timeout")), 25000))]);
 			assert(r && r.response, "hcaptcha response " + JSON.stringify(r));
 		}, true);
-	</script></body>`
+	</script></body>`,
 	),
 ];
 export const more = [
@@ -64,7 +64,7 @@ export const more = [
 				setTimeout(() => rej(new Error("spotify ready timeout")), 25000);
 			});
 		}, true);
-	</script></body>`
+	</script></body>`,
 	),
 	t(
 		"rv21-real-soundcloud",
@@ -77,7 +77,7 @@ export const more = [
 			const d = await new Promise((res) => w.getDuration(res));
 			assert(d > 0, "duration " + d);
 		}, true);
-	</script></body>`
+	</script></body>`,
 	),
 ];
 

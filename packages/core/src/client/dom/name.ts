@@ -20,17 +20,19 @@ export const order = -10;
 export default function (client: ScramjetClient, _self: Self) {
 	if (!client.isEmulatedTop) return;
 
-	client.Intercept(class extends GlobalScope {
-		@Type("DOMString")
-		static get name(): string {
-			const name: string = new client.native.window(this).name;
+	client.Intercept(
+		class extends GlobalScope {
+			@Type("DOMString")
+			static get name(): string {
+				const name: string = new client.native.window(this).name;
 
-			return isGeneratedFrameName(name) ? "" : name;
-		}
+				return isGeneratedFrameName(name) ? "" : name;
+			}
 
-		@Type("DOMString")
-		static set name(value: string) {
-			new client.native.window(this).name = value;
-		}
-	});
+			@Type("DOMString")
+			static set name(value: string) {
+				new client.native.window(this).name = value;
+			}
+		},
+	);
 }

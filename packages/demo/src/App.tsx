@@ -22,7 +22,7 @@ const App: Component<
 				<div class="tab-bar">
 					<button
 						class={use(this.activeTab).map(
-							(tab) => `tab-button ${tab === "browser" ? "active" : ""}`
+							(tab) => `tab-button ${tab === "browser" ? "active" : ""}`,
 						)}
 						on:click={() => {
 							this.activeTab = "browser";
@@ -32,7 +32,7 @@ const App: Component<
 					</button>
 					<button
 						class={use(this.activeTab).map(
-							(tab) => `tab-button ${tab === "requests" ? "active" : ""}`
+							(tab) => `tab-button ${tab === "requests" ? "active" : ""}`,
 						)}
 						on:click={() => {
 							this.activeTab = "requests";
@@ -40,12 +40,12 @@ const App: Component<
 					>
 						Requests{" "}
 						{use(requestsState.requests).map((requests) =>
-							requests.length ? `(${requests.length})` : ""
+							requests.length ? `(${requests.length})` : "",
 						)}
 					</button>
 					<button
 						class={use(this.activeTab).map(
-							(tab) => `tab-button ${tab === "playground" ? "active" : ""}`
+							(tab) => `tab-button ${tab === "playground" ? "active" : ""}`,
 						)}
 						on:click={() => {
 							this.activeTab = "playground";
@@ -55,7 +55,7 @@ const App: Component<
 					</button>
 					<button
 						class={use(this.activeTab).map(
-							(tab) => `tab-button ${tab === "settings" ? "active" : ""}`
+							(tab) => `tab-button ${tab === "settings" ? "active" : ""}`,
 						)}
 						on:click={() => {
 							this.activeTab = "settings";
@@ -74,7 +74,7 @@ const App: Component<
 			<div
 				class={use(this.activeTab).map(
 					(tab) =>
-						`tab-panel browser-panel ${tab === "browser" ? "active" : ""}`
+						`tab-panel browser-panel ${tab === "browser" ? "active" : ""}`,
 				)}
 			>
 				<BrowserView
@@ -84,7 +84,7 @@ const App: Component<
 			<div
 				class={use(this.activeTab).map(
 					(tab) =>
-						`tab-panel requests-panel ${tab === "requests" ? "active" : ""}`
+						`tab-panel requests-panel ${tab === "requests" ? "active" : ""}`,
 				)}
 			>
 				<RequestViewer
@@ -94,7 +94,7 @@ const App: Component<
 			<div
 				class={use(this.activeTab).map(
 					(tab) =>
-						`tab-panel playground-panel ${tab === "playground" ? "active" : ""}`
+						`tab-panel playground-panel ${tab === "playground" ? "active" : ""}`,
 				)}
 			>
 				<PlaygroundView
@@ -104,7 +104,7 @@ const App: Component<
 			<div
 				class={use(this.activeTab).map(
 					(tab) =>
-						`tab-panel settings-tab ${tab === "settings" ? "active" : ""}`
+						`tab-panel settings-tab ${tab === "settings" ? "active" : ""}`,
 				)}
 			>
 				<SettingsView />

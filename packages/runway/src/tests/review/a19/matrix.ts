@@ -43,7 +43,7 @@ export const PROBE_JS = `
 export function probeServer(
 	server: any,
 	port: number,
-	extra?: (req: any, res: any, path: string) => boolean
+	extra?: (req: any, res: any, path: string) => boolean,
 ) {
 	const origin = "http://localhost:" + port;
 	let reported: any[] = [];
@@ -67,7 +67,7 @@ export function probeServer(
 				"Content-Type": "text/html",
 			});
 			res.end(
-				`<!doctype html><script>self.PROBE_ID=${JSON.stringify(id)}</script><script src="/probe.js"></script>`
+				`<!doctype html><script>self.PROBE_ID=${JSON.stringify(id)}</script><script src="/probe.js"></script>`,
 			);
 			return;
 		}
@@ -76,7 +76,7 @@ export function probeServer(
 				"Content-Type": "application/javascript",
 			});
 			res.end(
-				`self.PROBE_ID=${JSON.stringify(id)};importScripts("/probe.js");`
+				`self.PROBE_ID=${JSON.stringify(id)};importScripts("/probe.js");`,
 			);
 			return;
 		}
@@ -85,7 +85,7 @@ export function probeServer(
 				"Content-Type": "application/javascript",
 			});
 			res.end(
-				`onconnect=(e)=>{self.__port=e.ports[0];self.PROBE_ID=${JSON.stringify(id)}+":"+self.name;importScripts("/probe.js");};`
+				`onconnect=(e)=>{self.__port=e.ports[0];self.PROBE_ID=${JSON.stringify(id)}+":"+self.name;importScripts("/probe.js");};`,
 			);
 			return;
 		}
@@ -118,7 +118,7 @@ export function probeServer(
 				});
 				fs.writeFileSync(
 					`${DUMP}/${d.name}-${process.env.RUNWAY_PORT_BASE}-${d.env}.json`,
-					JSON.stringify(d.results, null, 1)
+					JSON.stringify(d.results, null, 1),
 				);
 				res.writeHead(200);
 				res.end("ok");

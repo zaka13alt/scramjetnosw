@@ -56,7 +56,7 @@ export default [
 		const img2 = document.createElement("img");
 		img2.setAttributeNode(at);
 		await rec("xrealm attr", () => [img2.src, img2.getAttribute("src"), img2.outerHTML]);
-		`
+		`,
 	),
 	probe(
 		"custom",
@@ -88,7 +88,7 @@ export default [
 		const yi = document.createElement("img", { is: "y-img-rv2" });
 		yi.src = "/yi.png";
 		await rec("log3", () => [log.slice(-1)[0], yi.src, yi.getAttribute("src")]);
-		`
+		`,
 	),
 	probe(
 		"shadow",
@@ -110,7 +110,7 @@ export default [
 		await rec("dsd unsafe", () => [d.firstChild.shadowRoot && d.firstChild.shadowRoot.innerHTML, d.getHTML({ serializableShadowRoots: true })]);
 		const sheet = new CSSStyleSheet();
 		await rec("adopted", () => typeof sheet.replaceSync);
-		`
+		`,
 	),
 	probe(
 		"scripts-exec",
@@ -161,6 +161,6 @@ export default [
 		document.body.appendChild(ev);
 		await new Promise(r => setTimeout(r, 400));
 		await rec("onerror", () => window.__log);
-		`
+		`,
 	),
 ];

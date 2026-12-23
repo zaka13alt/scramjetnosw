@@ -1,6 +1,6 @@
 function validate_expectations(key, expected, tag) {
 	return fetch(
-		"/fetch/metadata/resources/record-header.py?retrieve=true&file=" + key
+		"/fetch/metadata/resources/record-header.py?retrieve=true&file=" + key,
 	)
 		.then((response) => response.text())
 		.then((text) => {
@@ -8,19 +8,19 @@ function validate_expectations(key, expected, tag) {
 			let value = JSON.parse(text);
 			test(
 				(t) => assert_equals(value.dest, expected.dest),
-				`${tag}: sec-fetch-dest`
+				`${tag}: sec-fetch-dest`,
 			);
 			test(
 				(t) => assert_equals(value.mode, expected.mode),
-				`${tag}: sec-fetch-mode`
+				`${tag}: sec-fetch-mode`,
 			);
 			test(
 				(t) => assert_equals(value.site, expected.site),
-				`${tag}: sec-fetch-site`
+				`${tag}: sec-fetch-site`,
 			);
 			test(
 				(t) => assert_equals(value.user, expected.user),
-				`${tag}: sec-fetch-user`
+				`${tag}: sec-fetch-user`,
 			);
 		});
 }
@@ -33,19 +33,19 @@ function validate_expectations_custom_url(url, header, expected, tag) {
 			let value = JSON.parse(text);
 			test(
 				(t) => assert_equals(value.dest, expected.dest),
-				`${tag}: sec-fetch-dest`
+				`${tag}: sec-fetch-dest`,
 			);
 			test(
 				(t) => assert_equals(value.mode, expected.mode),
-				`${tag}: sec-fetch-mode`
+				`${tag}: sec-fetch-mode`,
 			);
 			test(
 				(t) => assert_equals(value.site, expected.site),
-				`${tag}: sec-fetch-site`
+				`${tag}: sec-fetch-site`,
 			);
 			test(
 				(t) => assert_equals(value.user, expected.user),
-				`${tag}: sec-fetch-user`
+				`${tag}: sec-fetch-user`,
 			);
 		});
 }
@@ -63,18 +63,18 @@ function assert_header_equals(value, expected, tag) {
 
 	test(
 		(t) => assert_equals(value.dest, expected.dest),
-		`${tag}: sec-fetch-dest`
+		`${tag}: sec-fetch-dest`,
 	);
 	test(
 		(t) => assert_equals(value.mode, expected.mode),
-		`${tag}: sec-fetch-mode`
+		`${tag}: sec-fetch-mode`,
 	);
 	test(
 		(t) => assert_equals(value.site, expected.site),
-		`${tag}: sec-fetch-site`
+		`${tag}: sec-fetch-site`,
 	);
 	test(
 		(t) => assert_equals(value.user, expected.user),
-		`${tag}: sec-fetch-user`
+		`${tag}: sec-fetch-user`,
 	);
 }

@@ -26,7 +26,7 @@ export default [
 			assert(inited, "onInit called (child->parent zoid/post-robot message)");
 			assert(h > 20, "iframe height " + h);
 		}, true);
-	</script></body>`
+	</script></body>`,
 	),
 	t(
 		"rv21-real-gis-button",
@@ -42,6 +42,6 @@ export default [
 			const w = f.getBoundingClientRect().width;
 			assert(w > 50, "gsi iframe width (set from child message) " + w);
 		}, true);
-	</script></body>`
+	</script></body>`,
 	),
 ] as Test[];

@@ -22,24 +22,24 @@ const mk = (name: string, body: string) =>
 						(re && re.hash) +
 						" steps=" +
 						JSON.stringify(
-							r.filter((x) => x.step).map((x) => x.step + ":" + x.hash)
-						)
+							r.filter((x) => x.step).map((x) => x.step + ":" + x.hash),
+						),
 				);
-			}
+			},
 		),
 	});
 export default [
 	mk(
 		"rv4-hash5-a",
-		`location.hash = "h1"; await W(); rep({ step: 1, hash: location.hash }); location.href = "#h3"; await W();`
+		`location.hash = "h1"; await W(); rep({ step: 1, hash: location.hash }); location.href = "#h3"; await W();`,
 	),
 	mk(
 		"rv4-hash5-b",
-		`location.hash = "h1"; await W(); const a = document.createElement("a"); a.href = "#h2"; document.body.appendChild(a); a.click(); await W(); rep({ step: 2, hash: location.hash }); location.href = "#h3"; await W();`
+		`location.hash = "h1"; await W(); const a = document.createElement("a"); a.href = "#h2"; document.body.appendChild(a); a.click(); await W(); rep({ step: 2, hash: location.hash }); location.href = "#h3"; await W();`,
 	),
 	mk(
 		"rv4-hash5-c",
-		`const a = document.createElement("a"); a.href = "#h2"; document.body.appendChild(a); a.click(); await W();`
+		`const a = document.createElement("a"); a.href = "#h2"; document.body.appendChild(a); a.click(); await W();`,
 	),
 	mk("rv4-hash5-d", `location.href = "#h3"; await W();`),
 ];

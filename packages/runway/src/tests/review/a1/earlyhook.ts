@@ -56,12 +56,12 @@ export default [
 								errors +
 								" (cookie=" +
 								q.get("cookie") +
-								")"
+								")",
 						);
 					else if (!q.get("cookie")!.includes("childcookie=1"))
 						fail(
 							"child's own Set-Cookie missing from document.cookie: " +
-								q.get("cookie")
+								q.get("cookie"),
 						);
 					else pass();
 				} else {

@@ -44,7 +44,7 @@ export function makeServer() {
 				...nost,
 			});
 			res.end(
-				`<!DOCTYPE html><html><body><script>${CHILD}</script></body></html>`
+				`<!DOCTYPE html><html><body><script>${CHILD}</script></body></html>`,
 			);
 			return;
 		}
@@ -73,7 +73,7 @@ export function makeServer() {
 			"content-type": "text/html",
 		});
 		res.end(
-			`<!DOCTYPE html><html><body><script src="/s.js"></script></body></html>`
+			`<!DOCTYPE html><html><body><script src="/s.js"></script></body></html>`,
 		);
 	});
 }
@@ -99,10 +99,10 @@ export default [
 						.find(
 							(f: any) =>
 								f.url().includes("localhost%3A" + port) &&
-								!f.url().includes("child")
+								!f.url().includes("child"),
 						);
 				console.log(
-					"RV14CK " + (await collect(async (s) => fr()!.evaluate(s)))
+					"RV14CK " + (await collect(async (s) => fr()!.evaluate(s))),
 				);
 			} finally {
 				server.closeAllConnections();

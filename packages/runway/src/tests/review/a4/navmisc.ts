@@ -7,7 +7,7 @@ export default [
 		name: "rv4-misc-pushstate-then-reload",
 		routes: {
 			"/": page(
-				`<script>history.pushState({}, "", "/virt/route?id=3"); setTimeout(() => location.reload(), 50);</script>`
+				`<script>history.pushState({}, "", "/virt/route?id=3"); setTimeout(() => location.reload(), 50);</script>`,
 			),
 			"/virt/route": page(`<script>rep({ landed: true });</script>`),
 		},
@@ -16,16 +16,16 @@ export default [
 			(r, ctx) => {
 				expect(
 					find(r, (x) => x.landed).href === ctx.A + "/virt/route?id=3",
-					"reload after pushState"
+					"reload after pushState",
 				);
-			}
+			},
 		),
 	}),
 	nav({
 		name: "rv4-misc-pushstate-then-link-relative",
 		routes: {
 			"/": page(
-				`<a id="l" href="sibling">s</a><script>history.pushState({}, "", "/dir/page"); setTimeout(() => document.getElementById("l").click(), 50);</script>`
+				`<a id="l" href="sibling">s</a><script>history.pushState({}, "", "/dir/page"); setTimeout(() => document.getElementById("l").click(), 50);</script>`,
 			),
 			"/dir/sibling": page(`<script>rep({ landed: true });</script>`),
 		},
@@ -34,9 +34,9 @@ export default [
 			(r, ctx) => {
 				expect(
 					find(r, (x) => x.landed).href === ctx.A + "/dir/sibling",
-					"relative link resolves against pushed URL"
+					"relative link resolves against pushed URL",
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -58,7 +58,7 @@ export default [
 				expect(d.jsran === 1, "javascript: link ran in page " + d.jsran);
 				expect(d.formjs === 1, "javascript: form action " + d.formjs);
 				expect(d.locjs === 1, "location = javascript: " + d.locjs);
-			}
+			},
 		),
 	}),
 	nav({
@@ -68,7 +68,7 @@ export default [
 				setTimeout(() => document.getElementById("s").dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })), 50);
 				</script>`),
 			"/svgland": page(
-				`<map name="m"><area id="ar" shape="rect" coords="0,0,10,10" href="/arealand"></map><script>setTimeout(() => document.getElementById("ar").click(), 50);</script>`
+				`<map name="m"><area id="ar" shape="rect" coords="0,0,10,10" href="/arealand"></map><script>setTimeout(() => document.getElementById("ar").click(), 50);</script>`,
 			),
 			"/arealand": page(`<script>rep({ landed: true });</script>`),
 		},
@@ -76,7 +76,7 @@ export default [
 			(r) => !!find(r, (x) => x.landed),
 			(r, ctx) => {
 				expect(!!req(ctx, (l) => l.url === "/svgland"), "svg link navigated");
-			}
+			},
 		),
 	}),
 	nav({
@@ -93,7 +93,7 @@ export default [
 				setTimeout(() => a.click(), 50);
 				</script>`),
 			"/set/path": page(
-				`<form id="f"><input name="q" value="1"></form><script>const f = document.getElementById("f"); f.setAttribute("action", "/formattr"); setTimeout(() => f.submit(), 50);</script>`
+				`<form id="f"><input name="q" value="1"></form><script>const f = document.getElementById("f"); f.setAttribute("action", "/formattr"); setTimeout(() => f.submit(), 50);</script>`,
 			),
 			"/formattr": page(`<script>rep({ landed: true });</script>`),
 		},
@@ -103,19 +103,19 @@ export default [
 				const a = find(r, (x) => x.ahref);
 				expect(
 					a.ahref === ctx.A + "/set/path?s=2",
-					"a.href after setters " + a.ahref
+					"a.href after setters " + a.ahref,
 				);
 				expect(a.faction === ctx.A + "/formset", "form.action " + a.faction);
 				expect(a.origin === ctx.A, "a.origin " + a.origin);
 				expect(
 					!!req(ctx, (l) => l.url === "/set/path?s=2"),
-					"navigated to set path"
+					"navigated to set path",
 				);
 				expect(
 					find(r, (x) => x.landed).href === ctx.A + "/formattr?q=1",
-					"setAttribute action"
+					"setAttribute action",
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -145,18 +145,18 @@ export default [
 				expect(d.cur.startsWith(ctx.A + "/"), "currentEntry.url " + d.cur);
 				expect(
 					d.intercepted === ctx.A + "/spa?x=1",
-					"navigate event destination " + d.intercepted
+					"navigate event destination " + d.intercepted,
 				);
 				expect(
 					d.after === ctx.A + "/spa?x=1",
-					"location after intercept " + d.after
+					"location after intercept " + d.after,
 				);
 				expect(d.entry === ctx.A + "/spa?x=1", "entry url " + d.entry);
 				expect(
 					ctx.log.length === 1,
-					"no network request " + ctx.log.map((l) => l.url)
+					"no network request " + ctx.log.map((l) => l.url),
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -171,7 +171,7 @@ export default [
 				} else rep({ done: true, skip: true });
 				</script>`),
 			"/spa2": page(
-				`<script>rep({ done: true, reachedServer: true });</script>`
+				`<script>rep({ done: true, reachedServer: true });</script>`,
 			),
 		},
 		check: chk(
@@ -181,23 +181,23 @@ export default [
 				if (d.skip) return;
 				expect(
 					!d.reachedServer,
-					"link click not interceptable, went to server"
+					"link click not interceptable, went to server",
 				);
 				expect(d.dest === ctx.A + "/spa2", "dest " + d.dest);
-			}
+			},
 		),
 	}),
 	nav({
 		name: "rv4-misc-iframe-self-nav-urls",
 		routes: {
 			"/": page(
-				`<iframe id="f" src="/in1"></iframe><script>window.addEventListener("message", (e) => rep(Object.assign({ fromFrame: true }, e.data)));</script>`
+				`<iframe id="f" src="/in1"></iframe><script>window.addEventListener("message", (e) => rep(Object.assign({ fromFrame: true }, e.data)));</script>`,
 			),
 			"/in1": page(
-				`<a id="l" href="in2?y=1">x</a><script>setTimeout(() => document.getElementById("l").click(), 50);</script>`
+				`<a id="l" href="in2?y=1">x</a><script>setTimeout(() => document.getElementById("l").click(), 50);</script>`,
 			),
 			"/in2": page(
-				`<script>parent.postMessage({ landed: true, fhref: location.href, fref: document.referrer, docurl: document.URL, base: document.baseURI }, "*");</script>`
+				`<script>parent.postMessage({ landed: true, fhref: location.href, fref: document.referrer, docurl: document.URL, base: document.baseURI }, "*");</script>`,
 			),
 		},
 		check: chk(
@@ -207,10 +207,10 @@ export default [
 				expect(d.fhref === ctx.A + "/in2?y=1", "iframe location " + d.fhref);
 				expect(
 					d.docurl === d.fhref && d.base === d.fhref,
-					"URL/baseURI " + d.docurl + " " + d.base
+					"URL/baseURI " + d.docurl + " " + d.base,
 				);
 				expect(d.fref === ctx.A + "/in1", "iframe referrer " + d.fref);
-			}
+			},
 		),
 	}),
 	nav({
@@ -226,11 +226,12 @@ export default [
 			(r) => {
 				expect(
 					!find(r, (x) => x.bad),
-					"navigated despite return false: " + (find(r, (x) => x.bad) || {}).bad
+					"navigated despite return false: " +
+						(find(r, (x) => x.bad) || {}).bad,
 				);
 				const d = find(r, (x) => x.done);
 				expect(d.sub === 1 && d.cl === 1, "handlers ran");
-			}
+			},
 		),
 	}),
 ];

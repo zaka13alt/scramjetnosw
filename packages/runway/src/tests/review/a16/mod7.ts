@@ -1,7 +1,7 @@
 import { site } from "./lib.ts";
 
 const mapPage = (
-	body: string
+	body: string,
 ) => `<!doctype html><html><head><script type="importmap">{"imports":{"dep":"/dep.js","@hotwired/stimulus":"/stim.js"}}</script></head><body>
 <script type="module">
 ${body}

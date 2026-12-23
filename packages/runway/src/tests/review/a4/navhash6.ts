@@ -10,7 +10,7 @@ const check = chk(
 	(r) => {
 		const re = find(r, (x) => x.reloaded);
 		expect(!re, "page reloaded, hash=" + (re && re.hash));
-	}
+	},
 );
 const body = `location.href = "#h3"; await W();`;
 export default [
@@ -43,7 +43,7 @@ export default [
 		name: "rv4-hash6-afterload",
 		routes: {
 			"/": page(
-				`<script>addEventListener("load", () => setTimeout(() => { ${script("rv4-hash6-afterload", body)} }, 500));</script>`
+				`<script>addEventListener("load", () => setTimeout(() => { ${script("rv4-hash6-afterload", body)} }, 500));</script>`,
 			),
 		},
 		check,

@@ -28,7 +28,7 @@ export default [
 			console.log("RAWKEYS " + JSON.stringify(raw));
 			if (!raw[0].includes("example.com@rv5k"))
 				throw new Error(
-					"localStorage raw key is not main's format: " + JSON.stringify(raw)
+					"localStorage raw key is not main's format: " + JSON.stringify(raw),
 				);
 		},
 	}),
@@ -53,7 +53,7 @@ export default [
 			console.log("OPFSDIRS " + JSON.stringify(names));
 			if (!names.includes("https:--example-com"))
 				throw new Error(
-					"OPFS dir is not main's format: " + JSON.stringify(names)
+					"OPFS dir is not main's format: " + JSON.stringify(names),
 				);
 		},
 	}),
@@ -83,12 +83,12 @@ export default [
 			console.log("CACHEINFO " + JSON.stringify(info));
 			if (
 				!info.keys.some(
-					(u: string) => u.includes("/~/") || u.includes("localhost")
+					(u: string) => u.includes("/~/") || u.includes("localhost"),
 				)
 			)
 				throw new Error(
 					"cache entry keyed by the site URL, not the proxied URL main used: " +
-						JSON.stringify(info)
+						JSON.stringify(info),
 				);
 		},
 	}),
@@ -106,10 +106,10 @@ export default [
 							r.result.close();
 							res();
 						};
-					})
+					}),
 			);
 			const dbs = await page.evaluate(async () =>
-				(await indexedDB.databases()).map((d) => d.name)
+				(await indexedDB.databases()).map((d) => d.name),
 			);
 			console.log("IDBNAMES " + JSON.stringify(dbs));
 			if (!dbs.includes("https://example.com@rv5db"))

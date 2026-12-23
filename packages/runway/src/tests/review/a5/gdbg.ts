@@ -6,7 +6,7 @@ const dbg = (name: string, url: string, wait = 20000, filter = /./) =>
 		fn: async ({ page, navigate }) => {
 			const out: string[] = [];
 			page.on("pageerror", (e: any) =>
-				out.push("PE " + e.message + "\n   " + String(e.stack).slice(0, 600))
+				out.push("PE " + e.message + "\n   " + String(e.stack).slice(0, 600)),
 			);
 			page.on("console", (m: any) => {
 				if (m.type() === "error" && filter.test(m.text()))
@@ -18,7 +18,7 @@ const dbg = (name: string, url: string, wait = 20000, filter = /./) =>
 						"RF " +
 							decodeURIComponent(r.url()).slice(0, 300) +
 							" " +
-							r.failure()?.errorText
+							r.failure()?.errorText,
 					);
 			});
 			page.on("response", (r: any) => {
@@ -29,7 +29,7 @@ const dbg = (name: string, url: string, wait = 20000, filter = /./) =>
 							" " +
 							decodeURIComponent(r.url())
 								.replace(/^.*?\/~\/sj\/[^/]+\/[^/]+\//, "")
-								.slice(0, 400)
+								.slice(0, 400),
 					);
 			});
 			page.on("response", async (r: any) => {
@@ -43,7 +43,7 @@ const dbg = (name: string, url: string, wait = 20000, filter = /./) =>
 								" len=" +
 								t.length +
 								" ctx=" +
-								t.slice(Math.max(0, i - 300), i + 60)
+								t.slice(Math.max(0, i - 300), i + 60),
 						);
 						out.push("HEAD " + t.slice(0, 300));
 					} catch (e) {
@@ -57,7 +57,7 @@ const dbg = (name: string, url: string, wait = 20000, filter = /./) =>
 						const t = await r.text();
 						const i = t.indexOf("importmap");
 						out.push(
-							"IMRAW " + (i < 0 ? "none in html" : t.slice(i - 50, i + 900))
+							"IMRAW " + (i < 0 ? "none in html" : t.slice(i - 50, i + 900)),
 						);
 						const j = t.indexOf("gameframe/v");
 						out.push("GFREF " + t.slice(Math.max(0, j - 300), j + 200));
@@ -73,7 +73,7 @@ const dbg = (name: string, url: string, wait = 20000, filter = /./) =>
 						"FN " +
 							decodeURIComponent(f.url())
 								.replace(/^.*?\/~\/sj\/[^/]+\/[^/]+\//, "")
-								.slice(0, 300)
+								.slice(0, 300),
 					);
 			});
 			await navigate(url);
@@ -87,7 +87,7 @@ const dbg = (name: string, url: string, wait = 20000, filter = /./) =>
 					const maps = [...document.querySelectorAll("script")].filter(s => /importmap/i.test(s.type)).map(s => s.textContent.slice(0, 400));
 					let res; try { const m = await $scramjet$import("https://builds.crazygames.com/gameframe/v2.10/bundle.js", "./static/js/C8PzrStM2.js"); res = "ok " + Object.keys(m).length; } catch (e) { res = "err " + String(e).slice(0, 300); }
 					return { maps, res, base: document.baseURI, href: location.href };
-				})()`
+				})()`,
 					)
 					.catch((e: any) => "eval threw " + e);
 				out.push("EVAL " + JSON.stringify(r));
@@ -101,6 +101,6 @@ export default [
 		"rv5-gdbg-crazygames",
 		"https://www.crazygames.com/game/bloxdhop-io",
 		25000,
-		/builds\.crazygames|games\.crazygames/i
+		/builds\.crazygames|games\.crazygames/i,
 	),
 ];

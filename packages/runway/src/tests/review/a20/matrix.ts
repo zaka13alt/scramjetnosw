@@ -156,7 +156,7 @@ const routes: Record<string, [string, string | Buffer]> = {
 
 export const serveProbe = (
 	server: any,
-	extraRoutes: Record<string, [string, string]> = {}
+	extraRoutes: Record<string, [string, string]> = {},
 ) =>
 	server.on("request", (req: any, res: any) => {
 		if (res.headersSent) return;
@@ -227,26 +227,26 @@ const one = (name: string, body: string) =>
 export default [
 	one(
 		"rv20-mx-file",
-		`report("file", await fromWorker(new Worker("/w/probe.js?q=1#h", { name: "nm" }), "file"));`
+		`report("file", await fromWorker(new Worker("/w/probe.js?q=1#h", { name: "nm" }), "file"));`,
 	),
 	one(
 		"rv20-mx-blob",
 		`const src = await (await fetch("/probe-src.txt")).text();
 		const u = URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
-		report("blob", await fromWorker(new Worker(u), "blob"));`
+		report("blob", await fromWorker(new Worker(u), "blob"));`,
 	),
 	one(
 		"rv20-mx-data",
 		`const src = await (await fetch("/probe-src.txt")).text();
-		report("data", await fromWorker(new Worker("data:text/javascript," + encodeURIComponent(src)), "data"));`
+		report("data", await fromWorker(new Worker("data:text/javascript," + encodeURIComponent(src)), "data"));`,
 	),
 	one(
 		"rv20-mx-module",
-		`report("module", await fromWorker(new Worker("/w/probe.mjs", { type: "module" }), "module"));`
+		`report("module", await fromWorker(new Worker("/w/probe.mjs", { type: "module" }), "module"));`,
 	),
 	one(
 		"rv20-mx-shared",
-		`report("shared", await fromShared(new SharedWorker("/w/shared.js", "shn"), "shared"));`
+		`report("shared", await fromShared(new SharedWorker("/w/shared.js", "shn"), "shared"));`,
 	),
 	one(
 		"rv20-mx-iframe",
@@ -254,14 +254,14 @@ export default [
 		await new Promise((r) => f.onload = r);
 		const fr = document.createElement("iframe"); document.body.append(fr);
 		// worker created by a same-origin about:blank child, via the child's constructor
-		report("blankframe", await fromWorker(new fr.contentWindow.Worker("/w/probe.js"), "blankframe"));`
+		report("blankframe", await fromWorker(new fr.contentWindow.Worker("/w/probe.js"), "blankframe"));`,
 	),
 	one(
 		"rv20-mx-srcdoc",
 		`const fr = document.createElement("iframe");
 		fr.srcdoc = "<script>window.mk = () => new Worker('/w/probe.js')<\/script>";
 		document.body.append(fr); await new Promise((r) => fr.onload = r);
-		report("srcdoc", await fromWorker(fr.contentWindow.mk(), "srcdoc"));`
+		report("srcdoc", await fromWorker(fr.contentWindow.mk(), "srcdoc"));`,
 	),
 	one(
 		"rv20-mx-transfer",
@@ -276,6 +276,6 @@ export default [
 		assertConsistent("canvas", cg);
 		const cl = await new Promise((res) => { w.onmessage = (e) => res(e.data); w.postMessage({ close: 1 }); setTimeout(() => res("no message after close"), 1500); });
 		assertConsistent("close", cl);
-		console.log("RV20DUMP transfer " + JSON.stringify({ got, cg, cl }));`
+		console.log("RV20DUMP transfer " + JSON.stringify({ got, cg, cl }));`,
 	),
 ];

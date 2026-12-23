@@ -48,7 +48,7 @@ export function makeServer() {
 				"Content-Type": "text/javascript",
 			});
 			res.end(
-				`(async () => {${PARENT_JS.replace("__CHILD__", JSON.stringify(CHILD_JS))}})();`
+				`(async () => {${PARENT_JS.replace("__CHILD__", JSON.stringify(CHILD_JS))}})();`,
 			);
 			return;
 		}
@@ -84,10 +84,10 @@ export default [
 						.find(
 							(f: any) =>
 								f.url().includes("localhost%3A" + port) &&
-								!f.url().includes("child")
+								!f.url().includes("child"),
 						);
 				console.log(
-					"RV14ERR " + (await collect(async (s) => fr()!.evaluate(s)))
+					"RV14ERR " + (await collect(async (s) => fr()!.evaluate(s))),
 				);
 			} finally {
 				server.closeAllConnections();

@@ -44,7 +44,7 @@ export default [
 			const f = req(ctx, (l) => l.url === "/final")!;
 			expect(
 				(f.headers.cookie || "").includes("rc=1"),
-				"cookie sent after redirect " + f.headers.cookie
+				"cookie sent after redirect " + f.headers.cookie,
 			);
 			expect(p.ref === ctx.A + "/", "referrer through chain " + p.ref);
 		}),
@@ -65,7 +65,7 @@ export default [
 			expect(!!req(ctx, (l) => l.url === "/m2?a=1"), "meta refresh target");
 			expect(
 				find(r, (x) => x.landed).href === ctx.A + "/m3",
-				"Refresh header target"
+				"Refresh header target",
 			);
 		}),
 	}),
@@ -73,10 +73,10 @@ export default [
 		name: "rv4-hist-assign-replace-length",
 		routes: {
 			"/": page(
-				`<script>rep({ h0: history.length }); setTimeout(() => location.assign("/a"), 50);</script>`
+				`<script>rep({ h0: history.length }); setTimeout(() => location.assign("/a"), 50);</script>`,
 			),
 			"/a": page(
-				`<script>rep({ ha: history.length }); setTimeout(() => location.replace("/b"), 50);</script>`
+				`<script>rep({ ha: history.length }); setTimeout(() => location.replace("/b"), 50);</script>`,
 			),
 			"/b": page(`<script>rep({ landed: true, hb: history.length });</script>`),
 		},
@@ -94,7 +94,7 @@ export default [
 			"/": (l, ctx) => {
 				const n = ctx.log.filter((x) => x.url.startsWith("/")).length;
 				return page(
-					`<script>if (${n} === 1) setTimeout(() => location.reload(), 50); else rep({ landed: true, n: ${n}, nav: performance.getEntriesByType("navigation")[0].type });</script>`
+					`<script>if (${n} === 1) setTimeout(() => location.reload(), 50); else rep({ landed: true, n: ${n}, nav: performance.getEntriesByType("navigation")[0].type });</script>`,
 				);
 			},
 		},
@@ -114,7 +114,7 @@ export default [
 				if (sessionStorage.rv4back !== "went") { history.replaceState({ s: 1 }, ""); setTimeout(() => { sessionStorage.rv4back = "went"; location.href = "/next"; }, 100); }
 				</script>`),
 			"/next": page(
-				`<script>rep({ atnext: true }); setTimeout(() => history.back(), 200);</script>`
+				`<script>rep({ atnext: true }); setTimeout(() => history.back(), 200);</script>`,
 			),
 		},
 		check: chk(
@@ -124,9 +124,9 @@ export default [
 				expect(b.path.startsWith("/"), "back to / " + b.href);
 				expect(
 					b.state && b.state.s === 1,
-					"history.state restored " + JSON.stringify(b.state)
+					"history.state restored " + JSON.stringify(b.state),
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -147,9 +147,9 @@ export default [
 				expect(p.href2 === ctx.A + "/virtual/one?x=1", "href " + p.href2);
 				expect(
 					ctx.log.length === 1,
-					"no requests " + ctx.log.map((l) => l.url)
+					"no requests " + ctx.log.map((l) => l.url),
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -163,14 +163,14 @@ export default [
 				setTimeout(() => location.href = "/n", 100);
 				</script>`),
 			"/n": page(
-				`<script>setTimeout(() => rep({ landed: true }), 500);</script>`
+				`<script>setTimeout(() => rep({ landed: true }), 500);</script>`,
 			),
 		},
 		check: chk(landed("/n"), (r) => {
 			const evs = r.filter((x) => x.ev).map((x) => x.ev);
 			expect(
 				evs.includes("beforeunload") && evs.includes("pagehide"),
-				"events " + evs.join()
+				"events " + evs.join(),
 			);
 		}),
 	}),
@@ -182,7 +182,7 @@ export default [
 				else if (location.search === "?s=1") setTimeout(() => { location.pathname = "/p/q"; }, 50);
 				</script>`),
 			"/p/q": page(
-				`<script>if (!location.hash) { location.hash = "h"; setTimeout(() => rep({ landed: true, hash: location.hash }), 200); }</script>`
+				`<script>if (!location.hash) { location.hash = "h"; setTimeout(() => rep({ landed: true, hash: location.hash }), 200); }</script>`,
 			),
 		},
 		check: chk(landed("/p/q"), (r, ctx) => {
@@ -190,7 +190,7 @@ export default [
 			expect(p.href === ctx.A + "/p/q#h", "href " + p.href);
 			expect(
 				ctx.log.map((l) => l.url).join() === "/,/?s=1,/p/q",
-				"requests " + ctx.log.map((l) => l.url)
+				"requests " + ctx.log.map((l) => l.url),
 			);
 		}),
 	}),
@@ -222,7 +222,7 @@ export default [
 				expect(p.at3 === "/f3", "src set " + p.at3);
 				expect(p.docurl === ctx.A + "/f3", "contentDocument.URL " + p.docurl);
 				expect(p.src === ctx.A + "/f3", "iframe.src reads real " + p.src);
-			}
+			},
 		),
 	}),
 ];

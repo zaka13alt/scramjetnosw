@@ -41,7 +41,7 @@ export default [
 				});
 				if (u === "/deep/dir/sbx.html") {
 					res.end(
-						`<!doctype html><body><script>addEventListener('message', e => { if (e.data === 'ping') parent.postMessage('ack', '*'); });</script></body>`
+						`<!doctype html><body><script>addEventListener('message', e => { if (e.data === 'ping') parent.postMessage('ack', '*'); });</script></body>`,
 					);
 				} else res.end(`<!doctype html><body><p>${u}</p></body>`);
 				return true;

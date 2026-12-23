@@ -61,7 +61,7 @@ export default [
 		`,
 				],
 			}),
-		}
+		},
 	),
 	// iframe posting to parent during unload/pagehide/beforeunload when parent navigates it away
 	withOrigins(
@@ -103,6 +103,6 @@ export default [
 				H,
 				`<!doctype html><script>parent.postMessage("next", "*")</script>`,
 			],
-		})
+		}),
 	),
 ] as Test[];

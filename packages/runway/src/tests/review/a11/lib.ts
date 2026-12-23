@@ -41,7 +41,7 @@ export function probeTest(props: {
 						"Content-Type": "text/html",
 					});
 					res.end(
-						`<!doctype html><html><head>${props.head ?? ""}</head><body><p id=p>hi</p>${props.body ?? ""}<script src="/__probe.js"></script></body></html>`
+						`<!doctype html><html><head>${props.head ?? ""}</head><body><p id=p>hi</p>${props.body ?? ""}<script src="/__probe.js"></script></body></html>`,
 					);
 				} else if (req.url === "/__probe.js") {
 					res.writeHead(200, {
@@ -59,7 +59,7 @@ export function probeTest(props: {
 						"Content-Type": "application/javascript",
 					});
 					res.end(
-						`window.__loaded = (window.__loaded||[]); window.__loaded.push(${JSON.stringify(req.url)});`
+						`window.__loaded = (window.__loaded||[]); window.__loaded.push(${JSON.stringify(req.url)});`,
 					);
 				} else {
 					res.writeHead(200, {

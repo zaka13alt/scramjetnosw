@@ -4,7 +4,7 @@ import { serverTest } from "../../../testcommon.ts";
 
 const route = (
 	server: any,
-	fn: (req: any, res: any, path: string) => boolean
+	fn: (req: any, res: any, path: string) => boolean,
 ) =>
 	server.on("request", (req: any, res: any) => {
 		if (res.headersSent) return;

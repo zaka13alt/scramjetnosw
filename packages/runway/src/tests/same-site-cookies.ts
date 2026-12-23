@@ -11,7 +11,7 @@ function sameSiteTest(
 	pageHost: string,
 	parent: string,
 	otherHost: string,
-	via: "ws" | "fetch"
+	via: "ws" | "fetch",
 ): Test {
 	return Object.assign(
 		serverTest({
@@ -60,7 +60,7 @@ function sameSiteTest(
 				});
 			},
 		}),
-		{ timeoutMs: 15000, scramjetOnly: true }
+		{ timeoutMs: 15000, scramjetOnly: true },
 	);
 }
 
@@ -70,20 +70,20 @@ export default [
 		"www.example.co.uk",
 		"example.co.uk",
 		"ws.example.co.uk",
-		"ws"
+		"ws",
 	),
 	sameSiteTest(
 		"same-site-cookies-ws-www-deep",
 		"www.shop.example.com",
 		"example.com",
 		"ws.example.com",
-		"ws"
+		"ws",
 	),
 	sameSiteTest(
 		"same-site-cookies-fetch-www-couk",
 		"www.example.co.uk",
 		"example.co.uk",
 		"api.example.co.uk",
-		"fetch"
+		"fetch",
 	),
 ];

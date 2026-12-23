@@ -3,7 +3,7 @@ import { basicTest, htmlTest, type Test } from "../../../testcommon.ts";
 const t = (
 	name: string,
 	js: string,
-	extra: Partial<Parameters<typeof basicTest>[0]> = {}
+	extra: Partial<Parameters<typeof basicTest>[0]> = {},
 ) =>
 	basicTest({
 		name: "rv6-ev-" + name,
@@ -23,7 +23,7 @@ export default [
 		removeEventListener("rv6", f);
 		dispatchEvent(new Event("rv6"));
 		assertEqual(n, 1);
-	`
+	`,
 	),
 	t(
 		"bare-add-call-undefined",
@@ -37,7 +37,7 @@ export default [
 		rem.call(undefined, "rv6", f);
 		dispatchEvent(new Event("rv6"));
 		assertEqual(n, 1);
-	`
+	`,
 	),
 	t(
 		"destructured-add",
@@ -50,7 +50,7 @@ export default [
 		r("rv6", f);
 		d(new Event("rv6"));
 		assertEqual(n, 1);
-	`
+	`,
 	),
 	t(
 		"message-handleEvent-object",
@@ -60,7 +60,7 @@ export default [
 			addEventListener("message", obj);
 			postMessage("hi", "*");
 		});
-	`
+	`,
 	),
 	t(
 		"message-once",
@@ -70,7 +70,7 @@ export default [
 		postMessage("a", "*"); postMessage("b", "*");
 		await new Promise(r => setTimeout(r, 100));
 		assertEqual(n, 1);
-	`
+	`,
 	),
 	t(
 		"message-signal",
@@ -84,7 +84,7 @@ export default [
 		postMessage("b", "*");
 		await new Promise(r => setTimeout(r, 50));
 		assertEqual(n, 1);
-	`
+	`,
 	),
 	t(
 		"remove-capture-mismatch",
@@ -100,7 +100,7 @@ export default [
 		postMessage("a", "*");
 		await new Promise(r => setTimeout(r, 50));
 		assertEqual(n, 1);
-	`
+	`,
 	),
 	t(
 		"remove-message",
@@ -112,7 +112,7 @@ export default [
 		postMessage("a", "*");
 		await new Promise(r => setTimeout(r, 50));
 		assertEqual(n, 0);
-	`
+	`,
 	),
 	t(
 		"add-twice",
@@ -123,7 +123,7 @@ export default [
 		document.body.addEventListener("click", f);
 		document.body.click();
 		assertEqual(n, 1);
-	`
+	`,
 	),
 	t(
 		"event-props",
@@ -152,7 +152,7 @@ export default [
 			});
 			postMessage({ x: 1 }, "*");
 		});
-	`
+	`,
 	),
 	t(
 		"window-event-outside",
@@ -163,7 +163,7 @@ export default [
 		document.body.click();
 		assert(seen, "click window.event");
 		assertEqual(window.event, undefined);
-	`
+	`,
 	),
 	t(
 		"onmessage-prop",
@@ -179,7 +179,7 @@ export default [
 		document.body.onmessage = f;
 		assertEqual(window.onmessage, f, "body.onmessage aliases window");
 		window.onmessage = null;
-	`
+	`,
 	),
 	t(
 		"onclick-attr-this",
@@ -191,7 +191,7 @@ export default [
 		assertEqual(window.__this, b);
 		assertEqual(window.__ev, "click");
 		assertEqual(typeof b.onclick, "function");
-	`
+	`,
 	),
 	t(
 		"hashchange",
@@ -202,7 +202,7 @@ export default [
 			}, { once: true });
 			location.hash = "#rv6";
 		});
-	`
+	`,
 	),
 	t(
 		"error-event",
@@ -214,7 +214,7 @@ export default [
 			}, { once: true });
 			setTimeout(() => { throw new Error("rv6boom"); });
 		});
-	`
+	`,
 	),
 	t(
 		"unhandledrejection",
@@ -226,7 +226,7 @@ export default [
 			}, { once: true });
 			Promise.reject(new Error("rv6rej"));
 		});
-	`
+	`,
 	),
 	t(
 		"bad-listener-types",
@@ -243,7 +243,7 @@ export default [
 		try { EventTarget.prototype.addEventListener.call({}, "x", () => {}); } catch (e) { threw2 = e instanceof TypeError; }
 		assert(threw2, "bad receiver throws");
 		addEventListener("x", {});
-	`
+	`,
 	),
 	t(
 		"options-getter-order",
@@ -252,7 +252,7 @@ export default [
 		const opts = new Proxy({}, { get(t, k) { log.push(String(k)); return undefined; }, has(t,k){ log.push("has:"+String(k)); return false; } });
 		addEventListener("x", () => {}, opts);
 		assertConsistent("add-opts-log", log.join(","));
-	`
+	`,
 	),
 	t(
 		"custom-event-detail",
@@ -261,7 +261,7 @@ export default [
 		addEventListener("rv6c", (e) => { d = e.detail; });
 		dispatchEvent(new CustomEvent("rv6c", { detail: { a: 1 } }));
 		assertEqual(d.a, 1);
-	`
+	`,
 	),
 	t(
 		"synthetic-message",
@@ -276,7 +276,7 @@ export default [
 		dispatchEvent(new MessageEvent("message", { data: "d2", origin: "https://x.y" }));
 		removeEventListener("message", h);
 		assertEqual(got2.join(","), "d2,https://x.y");
-	`
+	`,
 	),
 	t(
 		"messagechannel",
@@ -288,7 +288,7 @@ export default [
 		const p2 = new Promise((res) => { mc.port1.addEventListener("message", (e) => res(e.data)); mc.port1.start(); });
 		mc.port2.postMessage("back");
 		assertEqual(await p2, "back");
-	`
+	`,
 	),
 	t(
 		"transfer-port-window",
@@ -310,7 +310,7 @@ export default [
 		const p2 = new Promise((res) => addEventListener("message", (e) => res(e.ports.length), { once: true }));
 		postMessage("opts", { targetOrigin: "*", transfer: [mc2.port1] });
 		assertEqual(await p2, 1);
-	`
+	`,
 	),
 	t(
 		"transfer-arraybuffer",
@@ -320,7 +320,7 @@ export default [
 		postMessage(ab, "*", [ab]);
 		assertEqual(ab.byteLength, 0, "detached");
 		assertEqual((await p).byteLength, 8);
-	`
+	`,
 	),
 	t(
 		"dataclone-error",
@@ -331,7 +331,7 @@ export default [
 		let name2;
 		try { postMessage("x", "not a url"); } catch (e) { name2 = e.name; }
 		assertEqual(name2, "SyntaxError");
-	`
+	`,
 	),
 	t(
 		"broadcastchannel",
@@ -340,7 +340,7 @@ export default [
 		const p = new Promise((res, rej) => { b.onmessage = (e) => { try { assertEqual(e.data.q, 2); assertEqual(e.origin, location.origin); res(); } catch (x) { rej(x); } }; });
 		a.postMessage({ q: 2 });
 		await p; a.close(); b.close();
-	`
+	`,
 	),
 	t(
 		"worker-message",
@@ -352,7 +352,7 @@ export default [
 		assertConsistent("worker-origin-in-worker", r[0].origin);
 		assertConsistent("worker-origin-in-window", r[1]);
 		w.terminate();
-	`
+	`,
 	),
 	t(
 		"self-postmessage-origin-string",
@@ -367,7 +367,7 @@ export default [
 		const p3 = new Promise((res) => addEventListener("message", (e) => res(e.data), { once: true }));
 		postMessage("s3", "/");
 		assertEqual(await p3, "s3");
-	`
+	`,
 	),
 	t(
 		"wrong-origin-dropped",
@@ -380,6 +380,6 @@ export default [
 		await new Promise(r => setTimeout(r, 100));
 		removeEventListener("message", h);
 		assertEqual(got.join(","), "good");
-	`
+	`,
 	),
 ] as Test[];

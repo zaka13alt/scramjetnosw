@@ -52,7 +52,7 @@ export default cases.map(([name, url, sel]) =>
 							JSON.stringify({
 								info,
 								errors,
-							})
+							}),
 					);
 					if (info.path === new URL(url).pathname)
 						throw new Error("did not navigate: " + JSON.stringify(info));
@@ -63,6 +63,6 @@ export default cases.map(([name, url, sel]) =>
 		}),
 		{
 			timeoutMs: 90000,
-		}
-	)
+		},
+	),
 );

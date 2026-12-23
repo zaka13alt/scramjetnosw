@@ -23,7 +23,7 @@ ${body}
 						"Content-Type": "application/javascript",
 					});
 					res.end(
-						`window.__count = (window.__count || 0) + 1; export const id = Math.random(); export const url = import.meta.url;`
+						`window.__count = (window.__count || 0) + 1; export const id = Math.random(); export const url = import.meta.url;`,
 					);
 				} else {
 					res.writeHead(404);
@@ -48,7 +48,7 @@ runTest(async () => {
   assertEqual(m.id, id, "same module instance");
   assertEqual(window.__count, 1, "evaluated once");
   pass();
-}, false);`
+}, false);`,
 	),
 	mapTest(
 		"rv8-importmap-prefix-static-dynamic",
@@ -63,7 +63,7 @@ runTest(async () => {
   assertEqual(m.id, id, "same module instance");
   assertEqual(window.__count, 1, "evaluated once");
   pass();
-}, false);`
+}, false);`,
 	),
 	mapTest(
 		"rv8-importmap-dynamic-only",
@@ -80,7 +80,7 @@ runTest(async () => {
   assertEqual(m.id, m2.id, "same module instance");
   assertEqual(window.__count, 2, "each evaluated once");
   pass();
-}, false);`
+}, false);`,
 	),
 	mapTest(
 		"rv8-dynamic-import-relative-twice",
@@ -93,6 +93,6 @@ runTest(async () => {
   assertEqual(m2.id, id, "relative dynamic");
   assertEqual(window.__count, 1, "evaluated once");
   pass();
-}, false);`
+}, false);`,
 	),
 ];

@@ -28,25 +28,25 @@ export default [
 	withOrigins(
 		"rv21-refpm-iframe-cross",
 		body(
-			`const f = document.createElement("iframe"); f.src = P[0] + "/child"; document.body.appendChild(f);`
+			`const f = document.createElement("iframe"); f.src = P[0] + "/child"; document.body.appendChild(f);`,
 		),
-		child
+		child,
 	),
 	withOrigins(
 		"rv21-refpm-iframe-same",
 		body(
-			`const f = document.createElement("iframe"); f.src = "/child"; document.body.appendChild(f);`
+			`const f = document.createElement("iframe"); f.src = "/child"; document.body.appendChild(f);`,
 		),
 		child,
 		{
 			mainFiles: child,
-		}
+		},
 	),
 	withOrigins(
 		"rv21-refpm-popup",
 		body(
-			`const w = window.open(P[0] + "/child", "rv21refpop", "width=300,height=300"); setTimeout(() => { try { w.close(); } catch {} }, 5000);`
+			`const w = window.open(P[0] + "/child", "rv21refpop", "width=300,height=300"); setTimeout(() => { try { w.close(); } catch {} }, 5000);`,
 		),
-		child
+		child,
 	),
 ] as Test[];

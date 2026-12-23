@@ -28,7 +28,7 @@ const MessagePort_postMessage = MessagePort.prototype.postMessage;
 const postMessage = (
 	port: MessagePort,
 	data: any,
-	transfer?: Transferable[]
+	transfer?: Transferable[],
 ) => {
 	MessagePort_postMessage.call(port, data, transfer as any);
 };
@@ -56,7 +56,7 @@ class RemoteTransport implements ProxyTransport {
 			"transport",
 			(data, transfer) => {
 				postMessage(port, data, transfer);
-			}
+			},
 		);
 		port.onmessageerror = (ev) => {
 			console.error("onmessageerror (this should never happen!)", ev);
@@ -73,7 +73,7 @@ class RemoteTransport implements ProxyTransport {
 		onopen: (protocol: string, extensions: string) => void,
 		onmessage: (data: Blob | ArrayBuffer | string) => void,
 		onclose: (code: number, reason: string) => void,
-		onerror: (error: string) => void
+		onerror: (error: string) => void,
 	): [
 		(data: Blob | ArrayBuffer | string) => void,
 		(code: number, reason: string) => void,
@@ -90,7 +90,7 @@ class RemoteTransport implements ProxyTransport {
 					requestHeaders,
 					port: channel.port2,
 				},
-				[channel.port2]
+				[channel.port2],
 			)
 			.then((response) => {
 				console.log(response);
@@ -121,7 +121,7 @@ class RemoteTransport implements ProxyTransport {
 						type: "data",
 						data: data,
 					},
-					data instanceof ArrayBuffer ? [data] : []
+					data instanceof ArrayBuffer ? [data] : [],
 				);
 			},
 			(code) => {
@@ -138,7 +138,7 @@ class RemoteTransport implements ProxyTransport {
 		method: string,
 		body: BodyInit | null,
 		headers: RawHeaders,
-		_signal: AbortSignal | undefined
+		_signal: AbortSignal | undefined,
 	): Promise<TransferrableResponse> {
 		return await this.rpc.call("request", {
 			remote: remote.href,
@@ -150,7 +150,7 @@ class RemoteTransport implements ProxyTransport {
 
 	async sendSetCookie(
 		cookies: Array<{ url: URL; cookie: string }>,
-		options: CookieSyncOptions = {}
+		options: CookieSyncOptions = {},
 	): Promise<void> {
 		await this.rpc.call("sendSetCookie", {
 			cookies: cookies.map(({ url, cookie }) => ({
@@ -175,7 +175,7 @@ type Init = {
 		prefix: URL,
 		cookieJar: CookieJar,
 		codecEncode: (input: string) => string,
-		codecDecode: (input: string) => string
+		codecDecode: (input: string) => string,
 	) => any;
 	codecEncode: (input: string) => string;
 	codecDecode: (input: string) => string;
@@ -196,7 +196,9 @@ export function load(init: Init) {
 	if (!("WASM" in self)) {
 		throw new Error("WASM not found in global scope!");
 	}
-	const wasm = Uint8Array.from(atob(self.WASM as string), (c) => c.charCodeAt(0));
+	const wasm = Uint8Array.from(atob(self.WASM as string), (c) =>
+		c.charCodeAt(0),
+	);
 	delete (self as any).WASM;
 	setWasm(wasm);
 
@@ -211,7 +213,7 @@ class ExecutionContextWrapper {
 
 	constructor(
 		public global: typeof globalThis,
-		public init: Init
+		public init: Init,
 	) {
 		const channel = new MessageChannel();
 		this.transport = new RemoteTransport(channel.port1);
@@ -222,7 +224,7 @@ class ExecutionContextWrapper {
 					prefix: this.init.prefix.href,
 				},
 			},
-			[channel.port2]
+			[channel.port2],
 		);
 
 		this.cookieJar = new CookieJar();
@@ -275,7 +277,7 @@ class ExecutionContextWrapper {
 
 		navigator.serviceWorker?.addEventListener(
 			"message",
-			this.handleServiceWorkerCookieMessage
+			this.handleServiceWorkerCookieMessage,
 		);
 
 		this.injectScramjet();
@@ -314,7 +316,7 @@ class ExecutionContextWrapper {
 					this.init.prefix,
 					this.cookieJar,
 					this.init.codecEncode,
-					this.init.codecDecode
+					this.init.codecDecode,
 				),
 				codecEncode: this.init.codecEncode,
 				codecDecode: this.init.codecDecode,

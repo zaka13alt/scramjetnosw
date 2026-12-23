@@ -31,7 +31,7 @@ await tick(200);
 c("counts", JSON.stringify(window.__c));
 c("url", m1.url);
 `,
-			`<script type="module" src="/c.js"></script><link rel="modulepreload" href="/d.js"><link rel="modulepreload" href="/f.js">`
+			`<script type="module" src="/c.js"></script><link rel="modulepreload" href="/d.js"><link rel="modulepreload" href="/f.js">`,
 		),
 	}),
 	// src set before the type flips to module
@@ -81,10 +81,10 @@ const keys = Object.keys(window.__r).sort();
 for (const k of keys) c(k, window.__r[k]);
 function g2(k, p) { p.then(m => { window.__r[k] = m.default; }, e => { window.__r[k] = "ERR " + e.name; }); }
 `,
-			`<script src="/sub/dir/classic.js"></script>`
+			`<script src="/sub/dir/classic.js"></script>`,
 		).replace(
 			"<body>",
-			`<body><button id="b" onclick="import('./m.js').then(m => { window.__r.handler = m.default; })">x</button>`
+			`<body><button id="b" onclick="import('./m.js').then(m => { window.__r.handler = m.default; })">x</button>`,
 		),
 	}),
 	// import.meta in various module flavours
@@ -171,7 +171,7 @@ c("ih", window.__ih || 0);
 c("nomodule", window.__nm || 0);
 c("dw", window.__dw || 0);
 `,
-			`<script nomodule>window.__nm = 1</script><script>document.write('<script type="module" src="/w.js"><\\/script><script type="module">window.__dw = 1<\\/script>')</script>`
+			`<script nomodule>window.__nm = 1</script><script>document.write('<script type="module" src="/w.js"><\\/script><script type="module">window.__dw = 1<\\/script>')</script>`,
 		),
 	}),
 ];

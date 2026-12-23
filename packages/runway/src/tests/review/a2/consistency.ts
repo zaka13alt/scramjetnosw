@@ -40,7 +40,7 @@ export default [
 		a.host = "other.test:81"; rec("set host", () => a.href);
 		a.protocol = "http"; rec("set protocol", () => a.href);
 		rec("attr after", () => a.getAttribute("href"));
-		`
+		`,
 	),
 	probe(
 		"urls",
@@ -81,7 +81,7 @@ export default [
 		rec("nonce2", () => [s.nonce, s.getAttribute("nonce"), s.hasAttribute("nonce")].join("|"));
 		rec("script outer", () => s.outerHTML);
 		rec("script names", () => s.getAttributeNames());
-		`
+		`,
 	),
 	probe(
 		"attributes",
@@ -126,7 +126,7 @@ export default [
 		d.dataset.fooBar = "1";
 		d.classList.add("a", "b");
 		rec("dataset", () => [d.getAttribute("data-foo-bar"), d.className, d.outerHTML]);
-		`
+		`,
 	),
 	probe(
 		"markup",
@@ -177,7 +177,7 @@ export default [
 		rec("undef", () => { d.innerHTML = undefined; return d.innerHTML; });
 		rec("num", () => { d.innerHTML = 5; return d.innerHTML; });
 		rec("obj", () => { d.innerHTML = { toString() { return "<i>o</i>"; } }; return d.innerHTML; });
-		`
+		`,
 	),
 	probe(
 		"selectors",
@@ -194,7 +194,7 @@ export default [
 		rec("matches", () => [a.matches("a[href^='/foo']"), a.matches("[href='/foo/bar']"), a.closest("[id=selroot]") === root, a.webkitMatchesSelector("a[href^='/foo']")]);
 		rec("bad", () => root.querySelector("a[href"));
 		rec("bad2", () => root.querySelector("[[x]"));
-		`
+		`,
 	),
 	probe(
 		"text",
@@ -254,7 +254,7 @@ export default [
 		rec("body tc len", () => typeof document.body.textContent);
 		rec("doc tc", () => document.textContent);
 		rec("range tostring", () => { const r = document.createRange(); r.selectNodeContents(s); return r.toString(); });
-		`
+		`,
 	),
 	probe(
 		"svg",
@@ -280,7 +280,7 @@ export default [
 		rec("className", () => { svg.setAttribute("class", "c"); return svg.className.baseVal; });
 		rec("svg innerHTML", () => { svg.innerHTML = "<circle r='1' style='fill:red'/><use href='/s.svg#a'/>"; return svg.innerHTML; });
 		rec("svg outer", () => svg.outerHTML);
-		`
+		`,
 	),
 	probe(
 		"base",
@@ -309,7 +309,7 @@ export default [
 		rec("impl doc", () => [doc.baseURI, a2.href, doc.URL]);
 		const pdoc = new DOMParser().parseFromString("<a href='/pp'>x</a><img src='i.png'>", "text/html");
 		rec("dp doc", () => [pdoc.baseURI, pdoc.URL, pdoc.querySelector("a").href, pdoc.querySelector("img").src, pdoc.querySelector("a").getAttribute("href")]);
-		`
+		`,
 	),
 	probe(
 		"xml-domparser",
@@ -346,7 +346,7 @@ export default [
 		rec("xhtml", () => [!!d6.querySelector("parsererror"), d6.querySelector("a").href, d6.querySelector("a").getAttribute("href"), new XMLSerializer().serializeToString(d6)]);
 		const bad = new DOMParser().parseFromString("<a><b></a>", "text/xml");
 		rec("bad xml", () => !!bad.querySelector("parsererror"));
-		`
+		`,
 	),
 	probe(
 		"xmlserializer-html",
@@ -356,7 +356,7 @@ export default [
 		rec("ser", () => new XMLSerializer().serializeToString(d));
 		const a = document.createElement("a"); a.href = "/y";
 		rec("ser a", () => new XMLSerializer().serializeToString(a));
-		`
+		`,
 	),
 	probe(
 		"clone-import",
@@ -374,7 +374,7 @@ export default [
 		const a = document.createElement("a"); a.href = "/z";
 		const a2 = a.cloneNode();
 		rec("clone a", () => [a2.href, a2.getAttribute("href"), a2.outerHTML]);
-		`
+		`,
 	),
 	probe(
 		"mo",
@@ -391,7 +391,7 @@ export default [
 		const recs = mo.takeRecords();
 		rec("records", () => recs.map(r => r.attributeName + ":" + r.oldValue));
 		mo.disconnect();
-		`
+		`,
 	),
 	probe(
 		"onattr",
@@ -410,6 +410,6 @@ export default [
 		rec("ret handler", () => { b.setAttribute("onmouseover", "return;"); return typeof b.onmouseover; });
 		rec("with scope", () => { const f = document.createElement("form"); f.innerHTML = "<input name=qq value=v><button type=button onclick='window.__qq = qq.value'>b</button>"; document.body.appendChild(f); f.querySelector("button").click(); return window.__qq; });
 		rec("setattr scope", () => { const f = document.createElement("form"); f.innerHTML = "<input name=zz value=w><button type=button>b</button>"; document.body.appendChild(f); const btn = f.querySelector("button"); btn.setAttribute("onclick", "window.__zz = zz.value + ':' + (typeof form)"); btn.click(); return window.__zz; });
-		`
+		`,
 	),
 ];

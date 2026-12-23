@@ -129,7 +129,7 @@ export default [
 							"Content-Type": "text/css",
 						});
 						res.end(
-							".bgrel{width:4px;height:4px;background-image:url(sheetrel.png)} @import url(sheetimp.css);"
+							".bgrel{width:4px;height:4px;background-image:url(sheetrel.png)} @import url(sheetimp.css);",
 						);
 					} else if (/\.css$/.test(path)) {
 						res.writeHead(200, {
@@ -141,7 +141,7 @@ export default [
 							"Content-Type": "application/javascript",
 						});
 						res.end(
-							"fetch('wf.txt').then(r=>postMessage([r.status, location.href.replace(location.origin,'')]))"
+							"fetch('wf.txt').then(r=>postMessage([r.status, location.href.replace(location.origin,'')]))",
 						);
 					} else if (path.endsWith("m.js")) {
 						res.writeHead(200, {
@@ -155,15 +155,15 @@ export default [
 						res.end(
 							"window.__jsjs = 1; export default 'dyn';".replace(
 								/export default 'dyn';/,
-								path.endsWith("dyn.js") ? "export default 'dyn';" : ""
-							)
+								path.endsWith("dyn.js") ? "export default 'dyn';" : "",
+							),
 						);
 					} else if (/\.svg$/.test(path)) {
 						res.writeHead(200, {
 							"Content-Type": "image/svg+xml",
 						});
 						res.end(
-							'<svg xmlns="http://www.w3.org/2000/svg"><symbol id="icon" viewBox="0 0 4 4"><rect width="4" height="4"/></symbol></svg>'
+							'<svg xmlns="http://www.w3.org/2000/svg"><symbol id="icon" viewBox="0 0 4 4"><rect width="4" height="4"/></symbol></svg>',
 						);
 					} else if (/\.html$/.test(path)) {
 						res.writeHead(200, {
@@ -181,6 +181,6 @@ export default [
 		}),
 		{
 			timeoutMs: 90000,
-		}
+		},
 	),
 ];

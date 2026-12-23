@@ -68,7 +68,7 @@ export default [
 				}
 				console.log(
 					"RV14XS " +
-						(await fr()!.evaluate("JSON.stringify(window.__xs, null, 1)"))
+						(await fr()!.evaluate("JSON.stringify(window.__xs, null, 1)")),
 				);
 			} finally {
 				server.closeAllConnections();

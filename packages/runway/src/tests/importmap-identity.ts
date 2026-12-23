@@ -25,7 +25,7 @@ fetch(again.registry === registry ? "/same" : "/different?runs=" + globalThis.__
 				} else if (path === "/lib/state.js") {
 					res.writeHead(200, { "Content-Type": "text/javascript" });
 					res.end(
-						`globalThis.__runs = (globalThis.__runs ?? 0) + 1; export const registry = new Map();`
+						`globalThis.__runs = (globalThis.__runs ?? 0) + 1; export const registry = new Map();`,
 					);
 				} else if (path === "/same") {
 					res.writeHead(204);
@@ -48,16 +48,16 @@ export default [
 	identityTest(
 		"importmap-identity-prefix-static-and-dynamic",
 		{ "pkg/": "/lib/" },
-		"pkg/state.js"
+		"pkg/state.js",
 	),
 	identityTest(
 		"importmap-identity-exact-static-and-dynamic",
 		{ "pkg/state.js": "/lib/state.js" },
-		"pkg/state.js"
+		"pkg/state.js",
 	),
 	identityTest(
 		"importmap-identity-none-static-and-dynamic",
 		{},
-		"/lib/state.js"
+		"/lib/state.js",
 	),
 ];

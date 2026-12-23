@@ -5,7 +5,7 @@ function wsCookieTest(
 	name: string,
 	pageHost: string,
 	parent: string,
-	wsHost: string
+	wsHost: string,
 ) {
 	return Object.assign(
 		serverTest({
@@ -47,7 +47,7 @@ function wsCookieTest(
 		}),
 		{
 			timeoutMs: 15000,
-		}
+		},
 	);
 }
 
@@ -85,7 +85,7 @@ const trusted = serverTest({
 			server,
 		});
 		wss.on("connection", (sock) =>
-			sock.on("message", (m) => sock.send(String(m)))
+			sock.on("message", (m) => sock.send(String(m))),
 		);
 	},
 });
@@ -97,24 +97,24 @@ export default [
 		"rv6-qa-ws-couk-www",
 		"www.example.co.uk",
 		"example.co.uk",
-		"ws.example.co.uk"
+		"ws.example.co.uk",
 	),
 	wsCookieTest(
 		"rv6-qa-ws-couk-apex",
 		"app.example.co.uk",
 		"example.co.uk",
-		"ws.example.co.uk"
+		"ws.example.co.uk",
 	),
 	wsCookieTest(
 		"rv6-qa-ws-com-www",
 		"www.example.com",
 		"example.com",
-		"ws.example.com"
+		"ws.example.com",
 	),
 	wsCookieTest(
 		"rv6-qa-ws-com-deep-www",
 		"www.shop.example.com",
 		"example.com",
-		"ws.example.com"
+		"ws.example.com",
 	),
 ] as Test[];

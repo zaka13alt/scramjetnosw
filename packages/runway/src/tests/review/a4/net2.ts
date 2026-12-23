@@ -12,8 +12,8 @@ function wsEcho(server: any) {
 		s.on("message", (m, bin) =>
 			s.send(m, {
 				binary: bin,
-			})
-		)
+			}),
+		),
 	);
 }
 
@@ -27,21 +27,21 @@ export default [
 		assertEqual(x.readyState, 4, "sync readyState");
 		assertEqual(x.status, 200, "sync status");
 		assertEqual(x.responseText, "hello", "sync body");
-	`
+	`,
 	),
 	t(
 		"rv4-b-blob-type",
 		`
 		const b = await (await fetch("/text")).blob();
 		assertEqual(b.type, "text/plain;charset=utf-8", "blob type");
-	`
+	`,
 	),
 	t(
 		"rv4-b-content-type-header",
 		`
 		const r = await fetch("/text");
 		assertEqual(r.headers.get("content-type"), "text/plain; charset=utf-8", "ct");
-	`
+	`,
 	),
 	t(
 		"rv4-b-data-url-fetch",
@@ -50,7 +50,7 @@ export default [
 		assertEqual(await r.clone().text(), "hi", "body");
 		assertEqual(r.headers.get("content-type"), "text/plain;charset=utf-8", "data: content-type");
 		assert(r.url.startsWith("data:"), "data url: " + r.url);
-	`
+	`,
 	),
 	t(
 		"rv4-b-blob-url-fetch",
@@ -61,7 +61,7 @@ export default [
 		assertEqual(r.headers.get("content-type"), "application/x-foo", "blob: content-type");
 		assertEqual(r.headers.get("content-length"), "2", "blob: content-length");
 		assertEqual(r.url, u, "url");
-	`
+	`,
 	),
 	t(
 		"rv4-b-cache-roundtrip",
@@ -76,7 +76,7 @@ export default [
 		const m2 = await c.match("/echo");
 		assertEqual(m2.headers.get("x-custom"), "custom-value", "cache.add header");
 		await caches.delete("rv4");
-	`
+	`,
 	),
 	t(
 		"rv4-b-worker-file",
@@ -108,7 +108,7 @@ export default [
 					`);
 				}
 			});
-		}
+		},
 	),
 	t(
 		"rv4-b-fetch-abort-keepalive",
@@ -128,7 +128,7 @@ export default [
 		assert((await r3.json()).headers["content-type"].startsWith("multipart/form-data"), "formdata");
 		const r4 = await fetch("/echo", { method: "POST", body: new URLSearchParams("q=1") });
 		assertEqual((await r4.json()).headers["content-type"], "application/x-www-form-urlencoded;charset=UTF-8", "usp");
-	`
+	`,
 	),
 	t(
 		"rv4-b-fetch-request-then-init-override",
@@ -140,7 +140,7 @@ export default [
 		assertEqual(j.body, "rb", "body kept");
 		const r2 = await fetch(new Request("/echo"), { method: "PUT", body: "x" });
 		assertEqual((await r2.json()).method, "PUT", "method override");
-	`
+	`,
 	),
 	t(
 		"rv4-b-fetch-frozen-init",
@@ -151,7 +151,7 @@ export default [
 		assert(r.ok, "frozen init with fetched headers");
 		const init2 = Object.freeze({ mode: "cors", credentials: "include", headers: Object.freeze({ a: "b" }) });
 		assert((await fetch("/echo", init2)).ok, "frozen init");
-	`
+	`,
 	),
 	t(
 		"rv4-b-headers-misc",
@@ -168,7 +168,7 @@ export default [
 		assertEqual(h.get("a"), "1, 2", "combine");
 		h.append("b","3"); h.delete("a"); h.set("c","4");
 		assertEqual([...h].map(x=>x.join("=")).join("&"), "b=3&c=4", "mutations");
-	`
+	`,
 	),
 	t(
 		"rv4-b-xhr-misc",
@@ -210,7 +210,7 @@ export default [
 		y.open("GET", new URL("/echo?u", location.href));
 		await new Promise((r) => { y.onload = r; y.send(); });
 		assertEqual(y.responseURL, location.origin + "/echo?u", "URL object");
-	`
+	`,
 	),
 	serverTest({
 		name: "rv4-b-ws-shapes",
@@ -320,7 +320,7 @@ export default [
 		es2.close();
 		class E extends EventSource {}
 		const e3 = new E("/sse"); assert(e3 instanceof E, "subclass"); e3.close();
-	`
+	`,
 	),
 	t(
 		"rv4-b-beacon-bodies",
@@ -329,6 +329,6 @@ export default [
 		assert(navigator.sendBeacon("/beacon", new URLSearchParams("a=1")), "usp");
 		assert(navigator.sendBeacon(new URL("/beacon", location.href)), "url obj no data");
 		await new Promise(r => setTimeout(r, 800));
-	`
+	`,
 	),
 ];

@@ -27,7 +27,7 @@ export default definePackage(import.meta.dirname, {
 					{
 						mode: "production",
 						log: ctx.log,
-					}
+					},
 				),
 		},
 	},

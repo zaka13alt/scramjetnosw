@@ -16,7 +16,7 @@ export default [
 		${rv("relative", '"/foo"')}
 		${rv("blob-bad", '"blob:nonsense"')}
 		assertEqual(errs.join(" | "), "", "revokeObjectURL never throws natively");
-	`
+	`,
 	),
 	t(
 		"rv4-g-revoke-roundtrip",
@@ -27,6 +27,6 @@ export default [
 		const img = document.createElement("img");
 		img.src = URL.createObjectURL(new Blob(["y"]));
 		URL.revokeObjectURL(img.src);
-	`
+	`,
 	),
 ];

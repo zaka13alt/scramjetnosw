@@ -18,6 +18,6 @@ export default [
 		await new Promise(r => setTimeout(r, 300));
 		assertEqual(location.hash, "#h3", "href hash");
 		assertEqual(a.href, location.origin + "/#h2", "a.href");
-	`
+	`,
 	),
 ];

@@ -41,6 +41,6 @@ export default [
 				"/bcsw.js": [J, W],
 				"/bcframe": [H, `<!doctype html><script>${W}</script>`],
 			}),
-		}
+		},
 	),
 ] as Test[];

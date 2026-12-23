@@ -89,7 +89,7 @@ export default [
 		R.onmsgAfterStopImm = R.onmsgran || "no";
 		${report}
 	`,
-		() => ({})
+		() => ({}),
 	),
 	withOrigins(
 		"rv21-fid-identity",
@@ -125,7 +125,7 @@ export default [
 		R.stopImm = S(() => ran);
 		${report}
 	`,
-		() => ({})
+		() => ({}),
 	),
 	withOrigins(
 		"rv21-fid-hashchange",
@@ -142,6 +142,6 @@ export default [
 		R.pop = await new Promise((res) => { addEventListener("popstate", (p) => res(S(() => [p.state, p instanceof PopStateEvent, p.hasUAVisualTransition])), { once: true }); history.back(); setTimeout(() => res("none"), 1000); });
 		${report}
 	`,
-		() => ({})
+		() => ({}),
 	),
 ] as Test[];

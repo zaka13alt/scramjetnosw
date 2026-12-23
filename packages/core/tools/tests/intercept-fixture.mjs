@@ -14,7 +14,7 @@ let bundle = "const factories = {}; const modules = {};\n";
 for (const [id, file] of Object.entries(modules)) {
 	const source = readFileSync(
 		new URL(`../../src/${file}`, import.meta.url),
-		"utf8"
+		"utf8",
 	);
 	const output = ts
 		.transpileModule(source, {

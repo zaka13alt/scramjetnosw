@@ -38,7 +38,7 @@ export default [
 		await wait(3000);
 		const s = document.getElementById("s");
 		fail("ALPINE Alpine=" + typeof window.Alpine + " version=" + (window.Alpine && window.Alpine.version) + " display=" + JSON.stringify(s.style.display) + " text=" + s.textContent + " readyState=" + document.readyState + " errs=" + JSON.stringify(errs).slice(0, 600));
-		`
+		`,
 	),
 	page(
 		"react18",
@@ -71,7 +71,7 @@ export default [
 		assertEqual(document.querySelector("#html a").getAttribute("href"), "/in", "inner href");
 		assertEqual(document.getElementById("inp").dataset.mounted, "1", "ref/effect");
 		assertEqual(document.getElementById("s").getAttribute("viewBox"), "0 0 10 10", "svg attr case");
-		`
+		`,
 	),
 	page(
 		"jquery3",
@@ -99,7 +99,7 @@ export default [
 		assert($app.find("p").hasClass("r"), "class ops");
 		$app.empty();
 		assertEqual($app.children().length, 0, "empty");
-		`
+		`,
 	),
 	page(
 		"vue3-runtime-compiler",
@@ -113,7 +113,7 @@ export default [
 		assertEqual(document.getElementById("l").getAttribute("href"), "/p/1", "bound href");
 		assertEqual(document.querySelectorAll("li").length, 3, "v-for");
 		assertEqual(document.getElementById("img").getAttribute("src"), "/a.png", "bound src");
-		`
+		`,
 	),
 	page(
 		"alpine",
@@ -125,7 +125,7 @@ export default [
 		await until(() => document.getElementById("s").style.display !== "none", "x-show");
 		assertEqual(document.getElementById("s").textContent, "n=2", "x-text");
 		assertEqual(document.getElementById("l").getAttribute("href"), "/q?n=2", ":href");
-		`
+		`,
 	),
 	page(
 		"lit",
@@ -148,7 +148,7 @@ export default [
 		await until(() => root.getElementById("b").textContent === "1", "lit update");
 		assertEqual(root.getElementById("l").getAttribute("href"), "/lit/1", "lit attr");
 		assertEqual(getComputedStyle(root.getElementById("l")).color, "rgb(255, 0, 0)", "adopted styles apply");
-		`
+		`,
 	),
 	page(
 		"preact-htm",
@@ -166,7 +166,7 @@ export default [
 		await until(() => window.preactReady && document.getElementById("b"), "preact render");
 		document.getElementById("b").click();
 		await until(() => document.getElementById("b").textContent === "1", "preact update");
-		`
+		`,
 	),
 	page(
 		"d3-svg",
@@ -184,7 +184,7 @@ export default [
 		const ser = new XMLSerializer().serializeToString(document.querySelector("#chart svg"));
 		assert(ser.includes('href="/img.png"'), "XMLSerializer keeps href: " + ser.slice(0, 300));
 		assert(!ser.includes("scramjet"), "XMLSerializer does not leak internals: " + ser.slice(Math.max(0, ser.indexOf("scramjet") - 150), ser.indexOf("scramjet") + 150));
-		`
+		`,
 	),
 	page(
 		"axios-lodash-moment",
@@ -198,7 +198,7 @@ export default [
 		assert(String(r.data).includes("<!DOCTYPE"), "axios body");
 		assertEqual(_.template("hi <%= name %>")({ name: "x" }), "hi x", "lodash template (new Function)");
 		assertEqual(moment("2020-01-02").format("YYYY/MM/DD"), "2020/01/02", "moment");
-		`
+		`,
 	),
 	page(
 		"handlebars-mustache",
@@ -208,7 +208,7 @@ export default [
 		const tpl = Handlebars.compile("<a href='{{u}}'>{{t}}</a>");
 		document.getElementById("out").innerHTML = tpl({ u: "/h?a=1&b=2", t: "x" });
 		assertEqual(document.querySelector("#out a").getAttribute("href"), "/h?a=1&b=2", "handlebars output href");
-		`
+		`,
 	),
 	page(
 		"htmx",
@@ -218,7 +218,7 @@ export default [
 		await until(() => window.htmx, "htmx");
 		document.getElementById("b").click();
 		await until(() => document.getElementById("t").textContent.includes("zero"), "htmx swap");
-		`
+		`,
 	),
 	page(
 		"bootstrap5",
@@ -233,7 +233,7 @@ export default [
 		new bootstrap.Modal("#m").show();
 		await until(() => document.getElementById("m").classList.contains("show"), "modal shows");
 		assertEqual(getComputedStyle(document.getElementById("dd")).display, "inline-block", "css from CDN applies");
-		`
+		`,
 	),
 	page(
 		"chartjs-canvas",
@@ -245,7 +245,7 @@ export default [
 		const px = document.getElementById("c").getContext("2d").getImageData(0, 0, 200, 100).data;
 		let painted = 0; for (let i = 3; i < px.length; i += 4) if (px[i]) painted++;
 		assert(painted > 100, "chart painted pixels: " + painted);
-		`
+		`,
 	),
 	page(
 		"marked-highlight",
@@ -258,7 +258,7 @@ export default [
 		assertEqual(document.querySelector("#md img").getAttribute("src"), "/i.png", "marked img");
 		hljs.highlightElement(document.querySelector("#md code"));
 		assert(document.querySelector("#md code .hljs-keyword"), "highlight.js ran");
-		`
+		`,
 	),
 	page(
 		"angularjs",
@@ -269,7 +269,7 @@ export default [
 		document.getElementById("b").click();
 		await until(() => document.getElementById("b").textContent === "2", "digest");
 		assertEqual(document.getElementById("l").getAttribute("href"), "/ng/2", "ng-href");
-		`
+		`,
 	),
 	page(
 		"knockout",
@@ -281,7 +281,7 @@ export default [
 		document.getElementById("b").click();
 		assertEqual(document.getElementById("b").textContent, "2", "knockout binding");
 		assertEqual(document.getElementById("l").getAttribute("href"), "/ko/2", "knockout attr");
-		`
+		`,
 	),
 	page(
 		"svelte-compiled",
@@ -292,7 +292,7 @@ export default [
 		``,
 		`
 		await until(() => window.svelteLoaded, "svelte module graph loads");
-		`
+		`,
 	),
 	page(
 		"three-webgl",
@@ -305,7 +305,7 @@ export default [
 		const scene = new THREE.Scene(); scene.background = new THREE.Color(0xff0000);
 		r.render(scene, new THREE.PerspectiveCamera());
 		assert(r.domElement.toDataURL().length > 100, "rendered");
-		`
+		`,
 	),
 	page(
 		"gsap-animation",
@@ -315,7 +315,7 @@ export default [
 		gsap.to("#box", { x: 100, duration: 0.1 });
 		await wait(400);
 		assert(document.getElementById("box").style.transform.includes("100"), "gsap transform: " + document.getElementById("box").style.transform);
-		`
+		`,
 	),
 	page(
 		"styled-components",
@@ -329,7 +329,7 @@ export default [
 		ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(S, { id: "sc" }, "x"));
 		await until(() => document.getElementById("sc"), "render");
 		assertEqual(getComputedStyle(document.getElementById("sc")).color, "rgb(0, 128, 0)", "styled-components CSS applied");
-		`
+		`,
 	),
 	page(
 		"emotion",
@@ -339,6 +339,6 @@ export default [
 		const cls = emotion.css({ color: "rgb(0, 0, 255)", backgroundImage: "url(/em.png)" });
 		document.getElementById("e").className = cls;
 		assertEqual(getComputedStyle(document.getElementById("e")).color, "rgb(0, 0, 255)", "emotion CSS applied");
-		`
+		`,
 	),
 ];

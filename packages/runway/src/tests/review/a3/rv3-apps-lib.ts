@@ -71,7 +71,7 @@ async function runChecks(
 	page: Page,
 	getFrame: () => Frame,
 	spec: AppSpec,
-	log: string[]
+	log: string[],
 ) {
 	const out: Record<string, unknown> = {};
 	const fr = () => getFrame();
@@ -148,7 +148,7 @@ async function runChecks(
 					s.expectText,
 					{
 						timeout: 10000,
-					}
+					},
 				);
 			}
 			if (s.eval) out[s.evalLabel ?? "eval" + i] = await fr().evaluate(s.eval);
@@ -171,7 +171,7 @@ export function appTest(spec: AppSpec) {
 			const server = serve(
 				path.join(APPS, spec.dir),
 				!!spec.spa,
-				!!spec.cleanUrls
+				!!spec.cleanUrls,
 			);
 			await new Promise<void>((r) => server.listen(0, r));
 			const port = (server.address() as AddressInfo).port;
@@ -182,19 +182,19 @@ export function appTest(spec: AppSpec) {
 					log.push(
 						`HTTP ${r.status()} ${decodeURIComponent(r.url())
 							.replace(/^.*?\/~\/sj\/[^/]+\/[^/]+\//, "")
-							.slice(0, 160)}`
+							.slice(0, 160)}`,
 					);
 			};
 			const onFail = (r: any) =>
 				log.push(
 					`REQFAIL ${r.failure()?.errorText} ${decodeURIComponent(r.url())
 						.replace(/^.*?\/~\/sj\/[^/]+\/[^/]+\//, "")
-						.slice(0, 160)}`
+						.slice(0, 160)}`,
 				);
 			const onCons = (m: any) => {
 				if (m.type() === "error" || m.type() === "warning")
 					log.push(
-						`CONSOLE.${m.type()} ${m.text().replace(/\s+/g, " ").slice(0, 300)}`
+						`CONSOLE.${m.type()} ${m.text().replace(/\s+/g, " ").slice(0, 300)}`,
 					);
 			};
 			const onErr = (e: any) =>
@@ -212,7 +212,7 @@ export function appTest(spec: AppSpec) {
 						(f) =>
 							(f !== page.mainFrame() &&
 								f.url().includes(encodeURIComponent(`localhost:${port}`))) ||
-							f.url().includes(`localhost%3A${port}`)
+							f.url().includes(`localhost%3A${port}`),
 					)!;
 			await page.waitForFunction(() => true);
 			for (let k = 0; k < 50 && !getFrame(); k++)
@@ -227,7 +227,7 @@ export function appTest(spec: AppSpec) {
 			page.off("console", onCons);
 			page.off("pageerror", onErr);
 			const plog = log.filter(
-				(l) => !/\[scramjet\]|libcurl|navigating to|DevTools|quirky/.test(l)
+				(l) => !/\[scramjet\]|libcurl|navigating to|DevTools|quirky/.test(l),
 			);
 			// bare
 			const bp = await page.context().newPage();
@@ -237,7 +237,7 @@ export function appTest(spec: AppSpec) {
 					blog.push(`HTTP ${r.status()} ${r.url().slice(0, 160)}`);
 			});
 			bp.on("pageerror", (e) =>
-				blog.push(`PAGEERROR ${e.message.slice(0, 300)}`)
+				blog.push(`PAGEERROR ${e.message.slice(0, 300)}`),
 			);
 			bp.on("console", (m) => {
 				if (m.type() === "error" || m.type() === "warning")
@@ -260,8 +260,8 @@ export function appTest(spec: AppSpec) {
 						bareLog: blog,
 					},
 					null,
-					1
-				)
+					1,
+				),
 			);
 		},
 	});

@@ -68,13 +68,13 @@ runTest(async () => {
   assertDeepEqual(__errs, [], "errors: " + __errs.join(" | "));
   pass();
 }, false);
-</script></body></html>`
+</script></body></html>`,
 						);
 					} else if (u.pathname === "/echo") {
 						let body = "";
 						req.on("data", (c) => (body += c));
 						req.on("end", () =>
-							send("application/json", JSON.stringify(req.headers))
+							send("application/json", JSON.stringify(req.headers)),
 						);
 					} else if (u.pathname === "/sc") {
 						res.writeHead(200, {
@@ -86,12 +86,12 @@ runTest(async () => {
 					} else if (u.pathname === "/ref") {
 						send(
 							"text/plain",
-							req.headers.referer ? "ref:" + req.headers.referer : "none"
+							req.headers.referer ? "ref:" + req.headers.referer : "none",
 						);
 					} else if (u.pathname === "/w.js") {
 						send(
 							"application/javascript",
-							`importScripts("/a.js", "/b.js"); postMessage([self.A, self.B].join());`
+							`importScripts("/a.js", "/b.js"); postMessage([self.A, self.B].join());`,
 						);
 					} else if (u.pathname === "/a.js") {
 						send("application/javascript", `self.A = "a";`);
@@ -100,7 +100,7 @@ runTest(async () => {
 					} else if (u.pathname === "/mod.js") {
 						send(
 							"application/javascript",
-							`import { v } from "./dep.js"; window.__mod = v;`
+							`import { v } from "./dep.js"; window.__mod = v;`,
 						);
 					} else if (u.pathname === "/dep.js") {
 						send("application/javascript", `export const v = "dep-ok";`);
@@ -113,7 +113,7 @@ runTest(async () => {
 					}
 				});
 			},
-		})
+		}),
 	);
 }
 export default tests;

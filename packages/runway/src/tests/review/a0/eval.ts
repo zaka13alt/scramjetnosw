@@ -22,7 +22,7 @@ export default [
 				assertEqual(typeof window["rv0Fn_${k}"], "function", "indirect eval function decl becomes a global");`
 				}
 			`,
-		})
+		}),
 	),
 	basicTest({
 		name: "rv0-eval-indirect-completion-value",

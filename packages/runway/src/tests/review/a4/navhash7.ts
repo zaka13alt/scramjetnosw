@@ -17,6 +17,6 @@ export default [
 		location.href = "#h3"; L("href-h3");
 		await new Promise(r => setTimeout(r, 300)); L("after-h3 hc=" + hc + " " + location.hash);
 		sessionStorage.removeItem(logk);
-	`
+	`,
 	),
 ];

@@ -12,6 +12,6 @@ export default vals.flatMap((v, i) =>
 			name: `rv13-vblob-${tag}-${i}`,
 			html: `<!DOCTYPE html><html><body>${tag === "source" ? `<video><source src="${v}"></video>` : `<video src="${v}"></video>`}<p id=p>after</p>
 <script>runTest(async () => { assertConsistent("attr", document.querySelector("${tag}").getAttribute("src")); assertConsistent("after", document.getElementById("p") && document.getElementById("p").textContent); }, true);</script></body></html>`,
-		})
-	)
+		}),
+	),
 );

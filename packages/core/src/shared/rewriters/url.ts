@@ -114,7 +114,7 @@ export function isFragmentOnly(url: string): boolean {
 export function sameDocumentUrl(
 	withoutFragment: string,
 	fragment: string | null,
-	meta: URLMeta
+	meta: URLMeta,
 ): string | null {
 	if (meta.rawUrl === undefined) return null;
 	if (splitFragment(meta.origin.href)[0] !== withoutFragment) return null;
@@ -130,7 +130,7 @@ export function sameDocumentUrl(
  */
 export function frozenBaseUrl(
 	href: string,
-	fallback: string | URL
+	fallback: string | URL,
 ): _URL | null {
 	const url = tryCanParseURL(href, fallback);
 	if (!url || url.protocol === "data:" || url.protocol === "javascript:")
@@ -162,7 +162,7 @@ function blobTail(blob: _URL): string {
 export function rewriteBlob(
 	url: string,
 	context: ScramjetContext,
-	meta: URLMeta
+	meta: URLMeta,
 ) {
 	const blob = new _URL(url.substring("blob:".length));
 
@@ -172,7 +172,7 @@ export function rewriteBlob(
 export function unrewriteBlob(
 	url: string,
 	context: ScramjetContext,
-	_meta: URLMeta
+	_meta: URLMeta,
 ) {
 	const blob = new _URL(url.substring("blob:".length));
 
@@ -190,13 +190,13 @@ function dataToBlob(url: string) {
 	const mediaType = metaParts.shift() || "";
 	const isBase64 = metaParts.some((part) => part.toLowerCase() === "base64");
 	const params = metaParts.filter(
-		(part) => part && part.toLowerCase() !== "base64"
+		(part) => part && part.toLowerCase() !== "base64",
 	);
 
 	let type = mediaType || "text/plain";
 	if (!mediaType) {
 		const hasCharset = params.some((part) =>
-			String_startsWith(part.toLowerCase(), "charset=")
+			String_startsWith(part.toLowerCase(), "charset="),
 		);
 		if (!hasCharset) {
 			params.push("charset=US-ASCII");
@@ -232,7 +232,7 @@ export function rewriteUrl(
 	url: string | URL,
 	context: ScramjetContext,
 	meta: URLMeta,
-	options?: RewriteUrlOptions
+	options?: RewriteUrlOptions,
 ) {
 	url = String(url);
 
@@ -243,7 +243,7 @@ export function rewriteUrl(
 				url.slice("javascript:".length),
 				"(javascript: url)",
 				context,
-				meta
+				meta,
 			)
 		);
 	} else if (String_startsWith(url, "blob:")) {
@@ -356,7 +356,7 @@ export function rewriteUrl(
 export function rewriteHistoryUrl(
 	url: URL,
 	context: ScramjetContext,
-	meta: URLMeta
+	meta: URLMeta,
 ): string {
 	const [withoutFragment, fragment] = splitFragment(url.href);
 	if (meta.rawUrl === undefined) return rewriteUrl(url, context, meta);
@@ -441,7 +441,7 @@ export function unrewriteUrl(url: string | URL, context: ScramjetContext) {
 
 		return (
 			context.interface.codecDecode(
-				realUrl.href.slice(context.prefix.href.length)
+				realUrl.href.slice(context.prefix.href.length),
 			) + (fragment ?? "")
 		);
 	} else if (url == "") {

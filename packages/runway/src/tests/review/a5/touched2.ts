@@ -40,15 +40,15 @@ export default [
 							: "";
 						res.end(
 							im +
-								`<script>window.which = new URLSearchParams(location.search).get("which"); const s = document.createElement("script"); s.src = "http://localhost:${B}/gf/v2.10/bundle.js"; document.head.appendChild(s);</script>`
+								`<script>window.which = new URLSearchParams(location.search).get("which"); const s = document.createElement("script"); s.src = "http://localhost:${B}/gf/v2.10/bundle.js"; document.head.appendChild(s);</script>`,
 						);
 					} else if (path === "/gf/v2.10/bundle.js") {
 						js(
-							`(function(){ import("./static/chunk.js").then(m => parent.postMessage({ which, where: m.where, meta: m.meta }, "*"), e => parent.postMessage({ which, err: String(e) }, "*")); })();`
+							`(function(){ import("./static/chunk.js").then(m => parent.postMessage({ which, where: m.where, meta: m.meta }, "*"), e => parent.postMessage({ which, err: String(e) }, "*")); })();`,
 						);
 					} else if (path.endsWith("chunk.js")) {
 						js(
-							`export const where = "chunk"; export const meta = import.meta.url;`
+							`export const where = "chunk"; export const meta = import.meta.url;`,
 						);
 					} else {
 						res.writeHead(404);
@@ -76,7 +76,7 @@ export default [
 					"TOUCHED2 " +
 						JSON.stringify(res, null, 1) +
 						"\nREQS " +
-						JSON.stringify(reqs, null, 1)
+						JSON.stringify(reqs, null, 1),
 				);
 			} finally {
 				sa.closeAllConnections();

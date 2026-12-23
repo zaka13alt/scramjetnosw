@@ -12,6 +12,6 @@ export default [
 		await new Promise(r => setTimeout(r, 300));
 		assertEqual(location.hash, "#h2", "hash via link");
 		assertEqual(hc, 2, "hashchange 2");
-	`
+	`,
 	),
 ];

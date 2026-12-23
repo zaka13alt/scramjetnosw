@@ -14,20 +14,20 @@
 	<script>
 		const testFetchClientReferrer = async_test(
 			"The fetch() API in an about:blank iframe with the 'client' " +
-				"referrer is fetched with no 'Referer' header"
+				"referrer is fetched with no 'Referer' header",
 		);
 		const testFetchURLReferrer = async_test(
 			"The fetch() API in an about:blank iframe with a custom URL " +
 				"referrer is fetched with a 'Referer` header that uses the " +
-				"outer document's URL along with its referrer policy"
+				"outer document's URL along with its referrer policy",
 		);
 		const testDocumentReferrer = async_test(
 			"The value of document.referrer in an about:blank iframe is the " +
-				"outer document's full URL, regardless of referrer policy"
+				"outer document's full URL, regardless of referrer policy",
 		);
 		const testSubresource = async_test(
 			"A subresource fetched from an about:blank iframe is fetched " +
-				"with no 'Referer' header"
+				"with no 'Referer' header",
 		);
 
 		window.addEventListener("message", (msg) => {

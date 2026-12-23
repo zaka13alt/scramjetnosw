@@ -13,7 +13,7 @@ type Description = {
 
 type Callback<T extends Description> = (
 	context: T["context"],
-	props: T["props"]
+	props: T["props"],
 ) => void | Promise<void>;
 
 export type TapOrder = {
@@ -59,7 +59,7 @@ function mergeTapOrder(plugin: Plugin, order?: TapOrder): TapOrder {
  * replace, and with them which hooks run, in what order.
  */
 function sortCallbacks<T extends Description>(
-	callbacks: CallbackInfo<T>[]
+	callbacks: CallbackInfo<T>[],
 ): CallbackInfo<T>[] {
 	const afters: Record<string, string[]> = Object_create(null);
 	const addAfter = (plugin: string, after: string) => {
@@ -120,13 +120,13 @@ function sortCallbacks<T extends Description>(
 export class Plugin {
 	constructor(
 		public name: string,
-		public readonly tapOrder: TapOrder = {}
+		public readonly tapOrder: TapOrder = {},
 	) {}
 
 	tap<T extends Description>(
 		hook: T,
 		callback: Callback<T>,
-		order?: TapOrder
+		order?: TapOrder,
 	): void {
 		Tap.tap(hook, callback, this, mergeTapOrder(this, order));
 	}
@@ -136,7 +136,7 @@ export class Tap {
 	static dispatch<T extends Description>(
 		hook: T,
 		context: T["context"],
-		props: T["props"]
+		props: T["props"],
 	): Promise<void[]> | null {
 		const internal = hook as unknown as InternalHookDescription;
 		const callbacks = internal.tap.callbacks[internal.key];
@@ -151,7 +151,7 @@ export class Tap {
 		hook: T,
 		callback: Callback<T>,
 		plugin: Plugin = new Plugin("anonymous"),
-		order: TapOrder = {}
+		order: TapOrder = {},
 	) {
 		const internal = hook as unknown as InternalHookDescription;
 		const callbacks = internal.tap.callbacks;

@@ -78,7 +78,7 @@ export default [
 
 	differential(
 		"root-name",
-		`navigator.storage.getDirectory().then((r) => r.name)`
+		`navigator.storage.getDirectory().then((r) => r.name)`,
 	),
 
 	differential(
@@ -86,7 +86,7 @@ export default [
 		`navigator.storage.getDirectory().then((r) =>
 			Object.getOwnPropertyDescriptor(r, "name") === null ||
 			Object.getOwnPropertyDescriptor(r, "name") === undefined
-		)`
+		)`,
 	),
 
 	differential(
@@ -96,7 +96,7 @@ export default [
 			const before = r.name;
 			delete r.name;
 			return before + "|" + r.name + "|" + Object.keys(r).length;
-		})`
+		})`,
 	),
 
 	differential(
@@ -105,7 +105,7 @@ export default [
 			r.kind + "|" +
 			(Object.getPrototypeOf(r) === FileSystemDirectoryHandle.prototype) + "|" +
 			(r instanceof FileSystemHandle)
-		)`
+		)`,
 	),
 
 	// --- a name getter still has to reject a forgery ------------------------
@@ -120,7 +120,7 @@ export default [
 			} catch (e) {
 				return e.constructor.name;
 			}
-		})`
+		})`,
 	),
 
 	// --- the scoped directory has to be stable and usable -------------------

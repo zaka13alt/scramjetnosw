@@ -17,13 +17,13 @@ const bigMap = (n: number, scopes = 0) => {
 				}
 			: {
 					imports,
-				}
+				},
 	);
 };
 
 const perfPage = (
 	n: number,
-	scopes = 0
+	scopes = 0,
 ) => `<!doctype html><html><head><script type="importmap">${bigMap(n, scopes)}</script></head><body>
 <script type="module">
 runTest(async () => {
@@ -46,7 +46,7 @@ const perfTests = [100, 1000, 3000]
 			},
 			{
 				scramjetOnly: true,
-			}
+			},
 		),
 	])
 	.concat([
@@ -58,7 +58,7 @@ const perfTests = [100, 1000, 3000]
 			},
 			{
 				scramjetOnly: true,
-			}
+			},
 		),
 	]);
 
@@ -85,8 +85,8 @@ perfTests.push(
 		},
 		{
 			scramjetOnly: true,
-		}
-	)
+		},
+	),
 );
 
 export default perfTests;

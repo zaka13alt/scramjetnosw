@@ -70,7 +70,7 @@ export default function (client: ScramjetClient, _self: Self) {
 
 			if (parsed.href !== current.href) {
 				throw new TypeError(
-					"Cookies can only be read for the current document's URL."
+					"Cookies can only be read for the current document's URL.",
 				);
 			}
 		}
@@ -111,7 +111,7 @@ export default function (client: ScramjetClient, _self: Self) {
 	 */
 	const queryOptions = (
 		value: unknown,
-		rejectEmpty: boolean
+		rejectEmpty: boolean,
 	): CookieListItem[] => {
 		const { name, url } = readCookieStoreGetOptions(value);
 
@@ -194,7 +194,7 @@ export default function (client: ScramjetClient, _self: Self) {
 			const suffix = String_substring(host, host.length - domain.length - 1);
 			if (domain !== host && suffix !== `.${domain}`) {
 				throw new TypeError(
-					"Cookie domain must domain-match the current host."
+					"Cookie domain must domain-match the current host.",
 				);
 			}
 		}
@@ -210,7 +210,7 @@ export default function (client: ScramjetClient, _self: Self) {
 		// the proxy origin — the same leak from the other end
 		if (hasHeaderMetacharacter(path)) {
 			throw new TypeError(
-				"Cookie path must not contain ';' or a control character."
+				"Cookie path must not contain ';' or a control character.",
 			);
 		}
 		// the spec appends the slash, so `path: "/foo"` scopes to "/foo/" and
@@ -246,128 +246,130 @@ export default function (client: ScramjetClient, _self: Self) {
 		await client.init.sendSetCookie([{ url: client.url, cookie }]);
 	};
 
-	client.Intercept(class extends CookieStore {
-		@Returns("Promise<CookieListItem?>")
-		@Arguments("optional (USVString or CookieStoreGetOptions)")
-		async get(
-			nameOrOptions?: string | CookieStoreGetOptions
-		): Promise<CookieListItem | null> {
-			void new client.native.CookieStore(this).onchange;
+	client.Intercept(
+		class extends CookieStore {
+			@Returns("Promise<CookieListItem?>")
+			@Arguments("optional (USVString or CookieStoreGetOptions)")
+			async get(
+				nameOrOptions?: string | CookieStoreGetOptions,
+			): Promise<CookieListItem | null> {
+				void new client.native.CookieStore(this).onchange;
 
-			const items = isDictionaryArgument(nameOrOptions)
-				? queryOptions(nameOrOptions, true)
-				: query(idlUSVString(nameOrOptions));
+				const items = isDictionaryArgument(nameOrOptions)
+					? queryOptions(nameOrOptions, true)
+					: query(idlUSVString(nameOrOptions));
 
-			return items.length ? items[0] : null;
-		}
+				return items.length ? items[0] : null;
+			}
 
-		@Returns("Promise<CookieList>")
-		@Arguments("optional (USVString or CookieStoreGetOptions)")
-		async getAll(
-			nameOrOptions?: string | CookieStoreGetOptions
-		): Promise<CookieList> {
-			void new client.native.CookieStore(this).onchange;
+			@Returns("Promise<CookieList>")
+			@Arguments("optional (USVString or CookieStoreGetOptions)")
+			async getAll(
+				nameOrOptions?: string | CookieStoreGetOptions,
+			): Promise<CookieList> {
+				void new client.native.CookieStore(this).onchange;
 
-			return isDictionaryArgument(nameOrOptions)
-				? queryOptions(nameOrOptions, false)
-				: query(idlUSVString(nameOrOptions));
-		}
+				return isDictionaryArgument(nameOrOptions)
+					? queryOptions(nameOrOptions, false)
+					: query(idlUSVString(nameOrOptions));
+			}
 
-		// `set` is the one member whose overloads differ in arity rather than
-		// in type, so the argument *count* picks it — `set("a", undefined)` is
-		// the two-argument form with the value "undefined", while `set("a")` is
-		// the dictionary form and fails to convert.
-		@Returns("Promise<undefined>")
-		@Arguments("(USVString or CookieInit)", "optional USVString")
-		async set(
-			nameOrOptions: string | CookieInit,
-			value?: string
-		): Promise<void> {
-			void new client.native.CookieStore(this).onchange;
+			// `set` is the one member whose overloads differ in arity rather than
+			// in type, so the argument *count* picks it — `set("a", undefined)` is
+			// the two-argument form with the value "undefined", while `set("a")` is
+			// the dictionary form and fails to convert.
+			@Returns("Promise<undefined>")
+			@Arguments("(USVString or CookieInit)", "optional USVString")
+			async set(
+				nameOrOptions: string | CookieInit,
+				value?: string,
+			): Promise<void> {
+				void new client.native.CookieStore(this).onchange;
 
-			if (arguments.length > 1) {
+				if (arguments.length > 1) {
+					const init: WriteInit = {
+						name: idlUSVString(nameOrOptions),
+						value: idlUSVString(value),
+						domain: null,
+						path: "/",
+						expires: null,
+						sameSite: "strict",
+						partitioned: false,
+					};
+					const cookie = serialize(init);
+
+					return cookie === null ? super.set(init) : commit(cookie);
+				}
+
+				const {
+					domain,
+					expires,
+					name,
+					partitioned,
+					path,
+					sameSite,
+					value: cookieValue,
+				} = readCookieInit(nameOrOptions);
+
 				const init: WriteInit = {
-					name: idlUSVString(nameOrOptions),
-					value: idlUSVString(value),
-					domain: null,
-					path: "/",
-					expires: null,
-					sameSite: "strict",
-					partitioned: false,
+					name,
+					value: cookieValue,
+					domain,
+					path,
+					expires,
+					sameSite,
+					partitioned,
 				};
 				const cookie = serialize(init);
 
 				return cookie === null ? super.set(init) : commit(cookie);
 			}
 
-			const {
-				domain,
-				expires,
-				name,
-				partitioned,
-				path,
-				sameSite,
-				value: cookieValue,
-			} = readCookieInit(nameOrOptions);
+			/** A delete is a write of an empty value that already expired. */
+			@Returns("Promise<undefined>")
+			@Arguments("(USVString or CookieStoreDeleteOptions)")
+			async delete(
+				nameOrOptions: string | CookieStoreDeleteOptions,
+			): Promise<void> {
+				void new client.native.CookieStore(this).onchange;
 
-			const init: WriteInit = {
-				name,
-				value: cookieValue,
-				domain,
-				path,
-				expires,
-				sameSite,
-				partitioned,
-			};
-			const cookie = serialize(init);
+				const expired = {
+					value: "",
+					// the epoch is unconditionally in the past, which is the jar's
+					// signal to drop the record rather than store a dead one
+					expires: 0,
+					sameSite: "strict" as const,
+				};
 
-			return cookie === null ? super.set(init) : commit(cookie);
-		}
+				if (!isDictionaryArgument(nameOrOptions)) {
+					const init: WriteInit = {
+						...expired,
+						name: idlUSVString(nameOrOptions),
+						domain: null,
+						path: "/",
+						partitioned: false,
+					};
+					const cookie = serialize(init);
 
-		/** A delete is a write of an empty value that already expired. */
-		@Returns("Promise<undefined>")
-		@Arguments("(USVString or CookieStoreDeleteOptions)")
-		async delete(
-			nameOrOptions: string | CookieStoreDeleteOptions
-		): Promise<void> {
-			void new client.native.CookieStore(this).onchange;
+					return cookie === null ? super.delete(init) : commit(cookie);
+				}
 
-			const expired = {
-				value: "",
-				// the epoch is unconditionally in the past, which is the jar's
-				// signal to drop the record rather than store a dead one
-				expires: 0,
-				sameSite: "strict" as const,
-			};
+				const { domain, name, partitioned, path } =
+					readCookieStoreDeleteOptions(nameOrOptions);
 
-			if (!isDictionaryArgument(nameOrOptions)) {
 				const init: WriteInit = {
 					...expired,
-					name: idlUSVString(nameOrOptions),
-					domain: null,
-					path: "/",
-					partitioned: false,
+					name,
+					domain,
+					path,
+					partitioned,
 				};
 				const cookie = serialize(init);
 
 				return cookie === null ? super.delete(init) : commit(cookie);
 			}
-
-			const { domain, name, partitioned, path } =
-				readCookieStoreDeleteOptions(nameOrOptions);
-
-			const init: WriteInit = {
-				...expired,
-				name,
-				domain,
-				path,
-				partitioned,
-			};
-			const cookie = serialize(init);
-
-			return cookie === null ? super.delete(init) : commit(cookie);
-		}
-	});
+		},
+	);
 }
 
 /**

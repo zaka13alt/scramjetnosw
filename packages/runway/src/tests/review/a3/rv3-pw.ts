@@ -7,7 +7,7 @@ import { playwrightTest } from "../../../testcommon.ts";
 function probe(
 	name: string,
 	pages: Record<string, [string, string]>,
-	waitMs = 3000
+	waitMs = 3000,
 ) {
 	return playwrightTest({
 		name,
@@ -31,11 +31,11 @@ function probe(
 			page.on("response", (r) => {
 				if (!/scramjet|wasm|harness|\/sw|controller|favicon/.test(r.url()))
 					log.push(
-						`RESP ${r.status()} ${decodeURIComponent(r.url()).slice(-90)}`
+						`RESP ${r.status()} ${decodeURIComponent(r.url()).slice(-90)}`,
 					);
 			});
 			page.on("console", (m) =>
-				log.push(`CONSOLE ${m.type()} ${m.text().slice(0, 300)}`)
+				log.push(`CONSOLE ${m.type()} ${m.text().slice(0, 300)}`),
 			);
 			page.on("pageerror", (e) => log.push(`PAGEERROR ${e.message}`));
 			await navigate(`http://localhost:${port}/`);
@@ -43,7 +43,7 @@ function probe(
 			server.close();
 			throw new Error(
 				"PROBE-LOG\n" +
-					log.filter((l) => !/\[scramjet\]|DevTools/.test(l)).join("\n")
+					log.filter((l) => !/\[scramjet\]|DevTools/.test(l)).join("\n"),
 			);
 		},
 	});

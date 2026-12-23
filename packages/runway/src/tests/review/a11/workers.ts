@@ -64,7 +64,7 @@ export default [
 						"Content-Type": "application/javascript",
 					});
 					res.end(
-						`postMessage(['nested', self.origin, location.pathname, typeof setTimeout]);`
+						`postMessage(['nested', self.origin, location.pathname, typeof setTimeout]);`,
 					);
 				} else if (path.endsWith("imp.js")) {
 					res.writeHead(200, {

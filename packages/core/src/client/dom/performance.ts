@@ -66,7 +66,7 @@ export default function (client: ScramjetClient) {
 	 */
 	const byName = (
 		candidates: PerformanceEntry[],
-		name: string
+		name: string,
 	): PerformanceEntry[] => {
 		const out: PerformanceEntry[] = [];
 		for (let i = 0; i < candidates.length; i++) {
@@ -79,89 +79,99 @@ export default function (client: ScramjetClient) {
 	};
 
 	// https://w3c.github.io/performance-timeline/#the-performanceentry-interface
-	client.Intercept(class extends PerformanceEntry {
-		@Type("DOMString")
-		get name(): string {
-			return visibleName(String(super.name));
-		}
+	client.Intercept(
+		class extends PerformanceEntry {
+			@Type("DOMString")
+			get name(): string {
+				return visibleName(String(super.name));
+			}
 
-		@Arguments()
-		@Returns("object")
-		toJSON(): object {
-			return withVisibleName(super.toJSON());
-		}
-	});
+			@Arguments()
+			@Returns("object")
+			toJSON(): object {
+				return withVisibleName(super.toJSON());
+			}
+		},
+	);
 
 	// both override PerformanceEntry's toJSON with their own, so patching the
 	// base is not enough
-	client.Intercept(class extends PerformanceResourceTiming {
-		@Arguments()
-		@Returns("object")
-		toJSON(): object {
-			return withVisibleName(super.toJSON());
-		}
-	});
+	client.Intercept(
+		class extends PerformanceResourceTiming {
+			@Arguments()
+			@Returns("object")
+			toJSON(): object {
+				return withVisibleName(super.toJSON());
+			}
+		},
+	);
 
-	client.Intercept(class extends PerformanceNavigationTiming {
-		@Arguments()
-		@Returns("object")
-		toJSON(): object {
-			return withVisibleName(super.toJSON());
-		}
-	});
+	client.Intercept(
+		class extends PerformanceNavigationTiming {
+			@Arguments()
+			@Returns("object")
+			toJSON(): object {
+				return withVisibleName(super.toJSON());
+			}
+		},
+	);
 
 	// https://w3c.github.io/performance-timeline/#extensions-to-the-performance-interface
-	client.Intercept(class extends Performance {
-		@Arguments()
-		@Returns("sequence<PerformanceEntry>")
-		getEntries(): PerformanceEntry[] {
-			return visible(super.getEntries());
-		}
+	client.Intercept(
+		class extends Performance {
+			@Arguments()
+			@Returns("sequence<PerformanceEntry>")
+			getEntries(): PerformanceEntry[] {
+				return visible(super.getEntries());
+			}
 
-		@Arguments("DOMString")
-		@Returns("sequence<PerformanceEntry>")
-		getEntriesByType(type: string): PerformanceEntry[] {
-			return visible(super.getEntriesByType(type));
-		}
+			@Arguments("DOMString")
+			@Returns("sequence<PerformanceEntry>")
+			getEntriesByType(type: string): PerformanceEntry[] {
+				return visible(super.getEntriesByType(type));
+			}
 
-		@Arguments("DOMString", "optional DOMString?")
-		@Returns("sequence<PerformanceEntry>")
-		getEntriesByName(name: string, type?: string | null): PerformanceEntry[] {
-			return byName(
-				type === undefined || type === null
-					? super.getEntries()
-					: super.getEntriesByType(type),
-				name
-			);
-		}
-	});
+			@Arguments("DOMString", "optional DOMString?")
+			@Returns("sequence<PerformanceEntry>")
+			getEntriesByName(name: string, type?: string | null): PerformanceEntry[] {
+				return byName(
+					type === undefined || type === null
+						? super.getEntries()
+						: super.getEntriesByType(type),
+					name,
+				);
+			}
+		},
+	);
 
-	client.Intercept(class extends PerformanceObserverEntryList {
-		@Arguments()
-		@Returns("sequence<PerformanceEntry>")
-		getEntries(): PerformanceEntry[] {
-			return visible(super.getEntries());
-		}
+	client.Intercept(
+		class extends PerformanceObserverEntryList {
+			@Arguments()
+			@Returns("sequence<PerformanceEntry>")
+			getEntries(): PerformanceEntry[] {
+				return visible(super.getEntries());
+			}
 
-		@Arguments("DOMString")
-		@Returns("sequence<PerformanceEntry>")
-		getEntriesByType(type: string): PerformanceEntry[] {
-			return visible(super.getEntriesByType(type));
-		}
+			@Arguments("DOMString")
+			@Returns("sequence<PerformanceEntry>")
+			getEntriesByType(type: string): PerformanceEntry[] {
+				return visible(super.getEntriesByType(type));
+			}
 
-		// `optional DOMString?`, exactly as on `Performance` above. Declared
-		// non-nullable, an explicit null was converted to the string "null" and
-		// filtered against a type nothing has, so `getEntriesByName(n, null)`
-		// always answered empty where it means "any type"
-		@Arguments("DOMString", "optional DOMString?")
-		@Returns("sequence<PerformanceEntry>")
-		getEntriesByName(name: string, type?: string | null): PerformanceEntry[] {
-			return byName(
-				type === undefined || type === null
-					? super.getEntries()
-					: super.getEntriesByType(type),
-				name
-			);
-		}
-	});
+			// `optional DOMString?`, exactly as on `Performance` above. Declared
+			// non-nullable, an explicit null was converted to the string "null" and
+			// filtered against a type nothing has, so `getEntriesByName(n, null)`
+			// always answered empty where it means "any type"
+			@Arguments("DOMString", "optional DOMString?")
+			@Returns("sequence<PerformanceEntry>")
+			getEntriesByName(name: string, type?: string | null): PerformanceEntry[] {
+				return byName(
+					type === undefined || type === null
+						? super.getEntries()
+						: super.getEntriesByType(type),
+					name,
+				);
+			}
+		},
+	);
 }

@@ -30,7 +30,7 @@ export default [
 			await fetch(rurl(INSECURE, down), init);
 			await expectRef(down, ${EXPECT_DOWNGRADE[policy]}, "fetch referrerPolicy on a downgrade");
 			`,
-		})
+		}),
 	),
 	...POLICIES.map((policy) =>
 		referrerTest({
@@ -45,7 +45,7 @@ export default [
 			await expectRef(img, ${EXPECT_DOWNGRADE[policy]}, "img on a downgrade");
 			await expectFrame(durl(INSECURE, frame), frame, ${EXPECT_DOWNGRADE[policy]}, "iframe on a downgrade");
 			`,
-		})
+		}),
 	),
 	referrerTest({
 		name: "referrer-https-redirect-downgrade",

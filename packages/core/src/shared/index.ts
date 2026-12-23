@@ -22,7 +22,7 @@ export type BooleanFlag = {
  */
 export function flagValue<K extends keyof ScramjetFlags>(
 	flag: K,
-	context: ScramjetContext
+	context: ScramjetContext,
 ): ScramjetFlags[K] {
 	return context.config.flags[flag];
 }
@@ -34,7 +34,7 @@ export function flagValue<K extends keyof ScramjetFlags>(
  */
 export function flagEnabled(
 	flag: BooleanFlag,
-	context: ScramjetContext
+	context: ScramjetContext,
 ): boolean {
 	return flagValue(flag, context);
 }
@@ -46,12 +46,12 @@ export type ScramjetInterface = {
 		meta: URLMeta,
 		root: Document,
 		htmlcontext: HtmlContext,
-		script: (src: string) => Element
+		script: (src: string) => Element,
 	): Element[];
 	getWorkerInjectScripts?(
 		meta: URLMeta,
 		isModule: boolean,
-		script: (src: string) => string
+		script: (src: string) => string,
 	): string;
 };
 

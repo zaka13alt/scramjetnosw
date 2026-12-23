@@ -50,6 +50,6 @@ export default [
 					`<!doctype html><script>parent.postMessage({ slash: new URLSearchParams(location.search).get("k") }, "/"); parent.postMessage({ slash: new URLSearchParams(location.search).get("k") + "-star" }, "*");</script>`,
 				],
 			}),
-		}
+		},
 	),
 ] as Test[];

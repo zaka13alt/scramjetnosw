@@ -84,7 +84,7 @@ export default Object.keys(PAGES).map((which) =>
 					errs.push("console: " + m.text().slice(0, 300));
 			});
 			page.on("requestfailed", (q: any) =>
-				errs.push("reqfail " + decodeURIComponent(q.url()).slice(0, 200))
+				errs.push("reqfail " + decodeURIComponent(q.url()).slice(0, 200)),
 			);
 			page.on("response", (q: any) => {
 				if (q.status() >= 400)
@@ -92,7 +92,7 @@ export default Object.keys(PAGES).map((which) =>
 						"resp " +
 							q.status() +
 							" " +
-							decodeURIComponent(q.url()).slice(0, 200)
+							decodeURIComponent(q.url()).slice(0, 200),
 					);
 			});
 			try {
@@ -115,14 +115,14 @@ export default Object.keys(PAGES).map((which) =>
 						" " +
 						String(r).replace(/localhost:\d+/g, "H") +
 						"\nERRS " +
-						JSON.stringify(errs)
+						JSON.stringify(errs),
 				);
 			} finally {
 				server.closeAllConnections();
 				server.close();
 			}
 		},
-	})
+	}),
 );
 export async function collect(evalFn: (s: string) => Promise<any>) {
 	let r: any = null;

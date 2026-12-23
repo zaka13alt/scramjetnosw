@@ -16,7 +16,7 @@ export function site(
 	files: Files,
 	opts: {
 		scramjetOnly?: boolean;
-	} = {}
+	} = {},
 ) {
 	return serverTest({
 		name,
@@ -68,7 +68,7 @@ export function site(
 export const page = (
 	body: string,
 	head = "",
-	module = true
+	module = true,
 ) => `<!doctype html><html><head>${head}</head><body>
 <script${module ? ' type="module"' : ""}>
 const c = (label, v) => assertConsistent(label, v);

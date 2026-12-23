@@ -129,7 +129,7 @@ export class CookieJar {
 	getCookieList(
 		url: URL,
 		fromJs: boolean,
-		sameSiteContext: "strict" | "lax" | "cross-site" = "strict"
+		sameSiteContext: "strict" | "lax" | "cross-site" = "strict",
 	): Cookie[] {
 		const now = _Date.now();
 		const hostname = url.hostname;
@@ -177,11 +177,11 @@ export class CookieJar {
 	getCookies(
 		url: URL,
 		fromJs: boolean,
-		sameSiteContext: "strict" | "lax" | "cross-site" = "strict"
+		sameSiteContext: "strict" | "lax" | "cross-site" = "strict",
 	): string {
 		return this.getCookieList(url, fromJs, sameSiteContext)
 			.map((cookie) =>
-				cookie.name ? `${cookie.name}=${cookie.value}` : cookie.value
+				cookie.name ? `${cookie.name}=${cookie.value}` : cookie.value,
 			)
 			.join("; ");
 	}

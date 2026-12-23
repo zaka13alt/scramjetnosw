@@ -21,13 +21,13 @@ export default [
 	srcdoc(
 		"trusted-types-script-src-takes-trusted-url",
 		`(l) => "<meta http-equiv='Content-Security-Policy' content=\\"require-trusted-types-for 'script'\\"><script>const p = trustedTypes.createPolicy('x', { createScriptURL: (s) => s }); const s = document.createElement('script'); try { s.src = p.createScriptURL('/a.js'); window.r = 'ok'; } catch (e) { window.r = e.name; }<\\/script>"`,
-		`assertEqual(child.r, "ok");`
+		`assertEqual(child.r, "ok");`,
 	),
 	// writing a policy meta's content keeps it off the real attribute: the
 	// browser would enforce it against the proxy's URLs
 	srcdoc(
 		"csp-meta-content-rewritten-stays-emulated",
 		`(l) => "<meta http-equiv='Content-Security-Policy' content='connect-src " + l.origin + "'><script>const m = document.querySelector('meta'); m.content = m.content; fetch(parent.location.href).then(() => window.r = 'ok', (e) => window.r = e.name);<\\/script>"`,
-		`assertEqual(child.r, "ok");`
+		`assertEqual(child.r, "ok");`,
 	),
 ];

@@ -54,7 +54,7 @@ export default [
 						"Content-Type": "application/javascript",
 					});
 					res.end(
-						`window.extFn = ${FN.replace("probeFn", "extFn")};\nwindow.extArrow = (x) => location.pathname + x;\nwindow.ExtClass = class ExtClass { m(){ return top.location.href; } };\nwindow.extWorkerFn = function(){ postMessage([typeof location, location.protocol, self.origin, typeof importScripts]); };`
+						`window.extFn = ${FN.replace("probeFn", "extFn")};\nwindow.extArrow = (x) => location.pathname + x;\nwindow.ExtClass = class ExtClass { m(){ return top.location.href; } };\nwindow.extWorkerFn = function(){ postMessage([typeof location, location.protocol, self.origin, typeof importScripts]); };`,
 					);
 				} else if (path === "/ext2.js") {
 					res.writeHead(200, {

@@ -72,14 +72,14 @@ export interface ProjectDef {
 
 export function definePackage(
 	dir: string,
-	def: Omit<PackageDef, "dir">
+	def: Omit<PackageDef, "dir">,
 ): PackageDef {
 	return { ...def, dir };
 }
 
 export function defineProject(
 	dir: string,
-	def: Omit<ProjectDef, "dir">
+	def: Omit<ProjectDef, "dir">,
 ): ProjectDef {
 	return { ...def, dir };
 }

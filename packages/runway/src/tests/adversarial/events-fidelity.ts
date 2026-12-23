@@ -44,7 +44,7 @@ export default [
 				});
 				window.postMessage("w", "*");
 			})) === location.origin ? "site-origin" : "other";
-		})()`
+		})()`,
 	),
 
 	// a port message has no origin at all - the browser reports ""
@@ -57,7 +57,7 @@ export default [
 				mc.port2.start();
 				mc.port1.postMessage("p");
 			});
-		})()`
+		})()`,
 	),
 
 	differential(
@@ -70,7 +70,7 @@ export default [
 				a.postMessage("b");
 			});
 			return got === location.origin ? "site-origin" : got;
-		})()`
+		})()`,
 	),
 
 	// --- an EventListener object is a listener like any other ---------------
@@ -96,7 +96,7 @@ export default [
 				window.addEventListener("message", listener);
 				window.postMessage("obj", "*");
 			});
-		})()`
+		})()`,
 	),
 
 	// handleEvent is looked up per dispatch, not captured at registration
@@ -115,7 +115,7 @@ export default [
 				};
 				window.postMessage("swap", "*");
 			});
-		})()`
+		})()`,
 	),
 
 	// added twice is registered once, and removing it removes it
@@ -138,7 +138,7 @@ export default [
 				});
 				window.postMessage("dedupe", "*");
 			});
-		})()`
+		})()`,
 	),
 
 	// a non-callable handleEvent is reported, and does not stop dispatch
@@ -160,7 +160,7 @@ export default [
 				});
 				window.postMessage("bad", "*");
 			});
-		})()`
+		})()`,
 	),
 
 	// --- the stand-in must be one object, and must not invent members -------
@@ -203,7 +203,7 @@ export default [
 				});
 				window.postMessage("m", "*");
 			});
-		})()`
+		})()`,
 	),
 
 	// members nobody rewrote have to come off the real event, not off whatever
@@ -229,7 +229,7 @@ export default [
 				});
 				window.postMessage("withport", "*", [mc.port2]);
 			});
-		})()`
+		})()`,
 	),
 
 	// --- on* handlers are per instance, not per interface -------------------
@@ -292,7 +292,7 @@ export default [
 			window.onhashchange = null;
 			document.body.removeAttribute("onstorage");
 			return out;
-		})()`
+		})()`,
 	),
 
 	basicTest({

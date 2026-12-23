@@ -39,8 +39,8 @@ export default [
 				s.on("message", (m, b) =>
 					s.send(m, {
 						binary: b,
-					})
-				)
+					}),
+				),
 			);
 		},
 	}),

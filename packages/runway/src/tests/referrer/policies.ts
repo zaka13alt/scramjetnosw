@@ -19,7 +19,7 @@ const headerPolicyTests = POLICIES.map((policy) =>
 		await expectFrame(durl(MAIN, f), f, ${EXPECT[policy].same}, "same-origin iframe");
 		await expectFrame(durl(ALT, xf), xf, ${EXPECT[policy].cross}, "cross-origin iframe");
 		`,
-	})
+	}),
 );
 
 const metaPolicyTests = POLICIES.map((policy) =>
@@ -32,7 +32,7 @@ const metaPolicyTests = POLICIES.map((policy) =>
 		await expectFrame(durl(MAIN, f), f, ${EXPECT[policy].same}, "same-origin iframe");
 		await expectFrame(durl(ALT, xf), xf, ${EXPECT[policy].cross}, "cross-origin iframe");
 		`,
-	})
+	}),
 );
 
 export default [

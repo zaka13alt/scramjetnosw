@@ -35,7 +35,7 @@ const targetTest = (target: "top" | "parent", rename = false) =>
 			const server = http.createServer((req, res) => {
 				res.writeHead(200, { "Content-Type": "text/html" });
 				res.end(
-					req.url === "/" ? guestPage(rename) : (PAGES[req.url ?? ""] ?? "")
+					req.url === "/" ? guestPage(rename) : (PAGES[req.url ?? ""] ?? ""),
 				);
 			});
 			await new Promise<void>((resolve) => server.listen(0, resolve));
@@ -66,7 +66,7 @@ const targetTest = (target: "top" | "parent", rename = false) =>
 				if (rename) {
 					await page.evaluate(() => {
 						const frame = document.getElementById(
-							"testframe"
+							"testframe",
 						) as HTMLIFrameElement;
 						frame.contentWindow!.name = frame.getAttribute("name") ?? "";
 					});

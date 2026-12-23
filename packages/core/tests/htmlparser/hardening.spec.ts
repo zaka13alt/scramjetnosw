@@ -176,7 +176,7 @@ function poison(): { restore: () => void; touched: string[] } {
 								writable: true,
 								enumerable: true,
 								configurable: true,
-							})
+							}),
 						);
 					},
 				}),

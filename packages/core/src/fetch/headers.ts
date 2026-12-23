@@ -115,7 +115,7 @@ function linkParamValue(value: string): string {
 function rewriteLinkHeader(
 	link: string,
 	context: ScramjetContext,
-	meta: URLMeta
+	meta: URLMeta,
 ) {
 	return splitLinkHeader(link, ",")
 		.map((linkValue) => {
@@ -142,13 +142,13 @@ function rewriteLinkHeader(
 			// module would be fetched twice
 			const isModule = Array_includes(
 				String_split(String_toLowerCase(getParam("rel") ?? ""), /\s+/),
-				"modulepreload"
+				"modulepreload",
 			);
 
 			return [
 				target.replace(
 					/<([^>]+)>/,
-					(_match, url) => `<${rewriteUrl(url, context, meta, { isModule })}>`
+					(_match, url) => `<${rewriteUrl(url, context, meta, { isModule })}>`,
 				),
 				...params
 					.filter((param) => keepIntegrity || param.name !== "integrity")
@@ -160,7 +160,7 @@ function rewriteLinkHeader(
 
 export function attachCarriedHeaders(
 	headers: ScramjetHeaders,
-	rawHeaders: RawHeaders
+	rawHeaders: RawHeaders,
 ) {
 	for (const [key, value] of rawHeaders) {
 		if (key.toLowerCase().startsWith("set-cookie")) {
@@ -175,7 +175,7 @@ export async function rewriteResponseHeaders(
 	handler: ScramjetFetchHandler,
 	request: ScramjetFetchRequest,
 	parsed: ScramjetFetchParsed,
-	rawHeaders: RawHeaders
+	rawHeaders: RawHeaders,
 ): Promise<ScramjetHeaders> {
 	const headers = ScramjetHeaders.fromRawHeaders(rawHeaders);
 	attachCarriedHeaders(headers, rawHeaders);
@@ -253,7 +253,7 @@ export async function rewriteResponseHeaders(
  */
 function unrewriteReferrer(
 	url: URL,
-	handler: ScramjetFetchHandler
+	handler: ScramjetFetchHandler,
 ): _URL | null {
 	if (!String_startsWith(url.href, handler.context.prefix.href)) return null;
 	try {
@@ -278,7 +278,7 @@ function unrewriteReferrer(
 function referrerSource(
 	handler: ScramjetFetchHandler,
 	request: ScramjetFetchRequest,
-	parsed: ScramjetFetchParsed
+	parsed: ScramjetFetchParsed,
 ): _URL | null {
 	// a redirect hands on the referrer the hops before it cut down, which can
 	// only be cut down further
@@ -334,7 +334,7 @@ function referrerSource(
 export function determineReferrer(
 	handler: ScramjetFetchHandler,
 	request: ScramjetFetchRequest,
-	parsed: ScramjetFetchParsed
+	parsed: ScramjetFetchParsed,
 ): string | null {
 	const policy = request.rawReferrerPolicy || DEFAULT_REFERRER_POLICY;
 	const source = referrerSource(handler, request, parsed);
@@ -357,14 +357,14 @@ export function documentReferrer(parsed: ScramjetFetchParsed): string {
 	return createReferrerString(
 		new _URL(parsed.referrer),
 		parsed.url,
-		parsed.initialReferrerPolicy
+		parsed.initialReferrerPolicy,
 	);
 }
 
 export function rewriteRequestHeaders(
 	request: ScramjetFetchRequest,
 	handler: ScramjetFetchHandler,
-	parsed: ScramjetFetchParsed
+	parsed: ScramjetFetchParsed,
 ): ScramjetHeaders {
 	const headers = request.initialHeaders.clone();
 
@@ -399,7 +399,7 @@ export function rewriteRequestHeaders(
 	const cookies = handler.context.cookieJar.getCookies(
 		parsed.url,
 		false,
-		sameSiteContext
+		sameSiteContext,
 	);
 
 	if (cookies.length) {
@@ -432,7 +432,7 @@ function applyFetchMetadataHeaders(
 	headers: ScramjetHeaders,
 	request: ScramjetFetchRequest,
 	parsed: ScramjetFetchParsed,
-	handler: ScramjetFetchHandler
+	handler: ScramjetFetchHandler,
 ) {
 	// Strip browser-attached Sec-Fetch-* (computed from the proxy URL space).
 	headers.delete("sec-fetch-site");
@@ -576,7 +576,7 @@ function applyFetchMetadataHeaders(
  */
 function applyPriorityHeader(
 	headers: ScramjetHeaders,
-	parsed: ScramjetFetchParsed
+	parsed: ScramjetFetchParsed,
 ) {
 	const priority = {
 		document: "u=0, i",
@@ -610,7 +610,7 @@ function applyPriorityHeader(
  */
 function requestIncludesCredentials(
 	request: ScramjetFetchRequest,
-	parsed: ScramjetFetchParsed
+	parsed: ScramjetFetchParsed,
 ): boolean {
 	if (parsed.fetchCredentialsInclude) return true;
 	const dest = parsed.destination;
@@ -653,7 +653,7 @@ function requestIncludesCredentials(
  */
 function computeFetchMode(
 	request: ScramjetFetchRequest,
-	parsed: ScramjetFetchParsed
+	parsed: ScramjetFetchParsed,
 ): string {
 	if (parsed.fetchMode) {
 		// the mode was stamped on the URL when the Request was made, and a
@@ -708,7 +708,7 @@ function computeFetchMode(
 export function resolveFetchInitiatorUrl(
 	request: ScramjetFetchRequest,
 	parsed: ScramjetFetchParsed,
-	handler: ScramjetFetchHandler
+	handler: ScramjetFetchHandler,
 ): URL | undefined {
 	const site = (url: URL | null | undefined): URL | undefined => {
 		if (!url || !String_startsWith(url.href, handler.context.prefix.href)) {
@@ -794,7 +794,7 @@ function isLoopbackHost(hostname: string): boolean {
  */
 export function computeFetchSite(
 	originUrl: URL,
-	destUrl: URL
+	destUrl: URL,
 ): "same-origin" | "same-site" | "cross-site" {
 	if (
 		originUrl.protocol === destUrl.protocol &&
@@ -818,7 +818,7 @@ export function computeFetchSite(
  */
 export function worstFetchSite(
 	a: "none" | "same-origin" | "same-site" | "cross-site",
-	b: "none" | "same-origin" | "same-site" | "cross-site"
+	b: "none" | "same-origin" | "same-site" | "cross-site",
 ): "none" | "same-origin" | "same-site" | "cross-site" {
 	const order = { "cross-site": 0, "same-site": 1, "same-origin": 2, none: 3 };
 	return order[a] <= order[b] ? a : b;
@@ -834,7 +834,7 @@ export function worstFetchSite(
 function computeSameSiteContext(
 	request: ScramjetFetchRequest,
 	parsed: ScramjetFetchParsed,
-	rawOriginUrl: URL | undefined
+	rawOriginUrl: URL | undefined,
 ): "strict" | "lax" | "cross-site" {
 	// If a redirect chain previously passed through a cross-site origin, the
 	// final request is always treated as cross-site regardless of its destination.

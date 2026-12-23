@@ -30,12 +30,12 @@ export default [
 					res.writeHead(200);
 					res.end();
 					const bad = Object.entries(seen).filter(
-						([, v]) => !v.startsWith("cl=0")
+						([, v]) => !v.startsWith("cl=0"),
 					);
 					if (bad.length)
 						fail(
 							"bodyless POST sent without Content-Length: 0: " +
-								JSON.stringify(seen)
+								JSON.stringify(seen),
 						);
 					else pass(JSON.stringify(seen));
 				} else {

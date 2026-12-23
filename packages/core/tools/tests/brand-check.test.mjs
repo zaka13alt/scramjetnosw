@@ -13,7 +13,7 @@ function check(body) {
 				rules: { "local/intercept-brand-check": "error" },
 				languageOptions: { ecmaVersion: 2022, sourceType: "module" },
 			},
-		]
+		],
 	);
 }
 for (const body of [
@@ -58,7 +58,7 @@ function checkMember(iface, member) {
 				rules: { "local/intercept-brand-check": "error" },
 				languageOptions: { ecmaVersion: 2022, sourceType: "module" },
 			},
-		]
+		],
 	);
 }
 for (const [iface, member] of [

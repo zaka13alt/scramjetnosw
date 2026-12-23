@@ -28,7 +28,7 @@ const rootScope = (name: string, scope: string, crossOrigin: boolean) =>
 							scopes: {
 								[scope]: { sver: `http://${host}:${port}/vendor/sver.js` },
 							},
-						}
+						},
 					)}</script></head><body>
 <script type="module">
 import { v } from "app";

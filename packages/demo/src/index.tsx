@@ -37,7 +37,7 @@ async function waitForControllerOrReady(timeoutMs = 10000): Promise<void> {
 		} as any);
 	});
 	const timeout = new Promise<void>((resolve) =>
-		setTimeout(resolve, timeoutMs)
+		setTimeout(resolve, timeoutMs),
 	);
 
 	// Wait for whichever happens first; on timeout we continue to avoid blocking the UI.
@@ -121,8 +121,8 @@ async function mount() {
 		let err = e as any;
 		app.replaceWith(
 			document.createTextNode(
-				`Error mounting: ${"message" in err ? err.message : err}`
-			)
+				`Error mounting: ${"message" in err ? err.message : err}`,
+			),
 		);
 		console.error(err);
 		throw e;

@@ -39,7 +39,7 @@ export class SingletonBox {
 	locations: _Map<Location, ScramjetClient> = new _Map();
 	functions: _Map<typeof Function, ScramjetClient> = new _Map();
 	writeRewriters: _WeakMap<Document, IncrementalHtmlRewriter> = new _WeakMap(
-		[]
+		[],
 	);
 	taggedHeaders: _WeakSet<Headers> = new _WeakSet();
 	taggedResponses: _WeakSet<Response> = new _WeakSet();

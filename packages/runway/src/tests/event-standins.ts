@@ -69,7 +69,7 @@ export default [
 		assertConsistent("probe", probe);
 		assertConsistent("data", e.data);
 		assertConsistent("redispatch", await REDISPATCH(e, keys));
-	`
+	`,
 	),
 
 	probeTest(
@@ -80,7 +80,7 @@ export default [
 		const [e, probe] = await CATCH(port2, "message", keys, () => { port2.start(); port1.postMessage("hi"); });
 		assertConsistent("probe", probe);
 		assertConsistent("redispatch", await REDISPATCH(e, keys));
-	`
+	`,
 	),
 
 	probeTest(
@@ -91,7 +91,7 @@ export default [
 		const [e, probe] = await CATCH(window, "hashchange", keys, () => (location.hash = "standin"));
 		assertConsistent("probe", probe);
 		assertConsistent("redispatch", await REDISPATCH(e, keys));
-	`
+	`,
 	),
 
 	probeTest(
@@ -105,7 +105,7 @@ export default [
 		assertConsistent("probe", probe);
 		assertConsistent("redispatch", await REDISPATCH(e, keys));
 		localStorage.clear();
-	`
+	`,
 	),
 
 	// fails for another reason: the page's `localStorage` is scramjet's wrapper
@@ -122,7 +122,7 @@ export default [
 		assertConsistent("event", e.storageArea === localStorage);
 		assertConsistent("constructed", S(() => new StorageEvent("storage", { storageArea: localStorage }).storageArea === localStorage));
 		localStorage.clear();
-	`
+	`,
 	),
 
 	// fails by design: `Event.prototype`'s own getters are left native, and
@@ -135,7 +135,7 @@ export default [
 		`
 		const [e] = await CATCH(window, "message", [], () => postMessage(1, "*"));
 		assertConsistent("type", S(() => Object.getOwnPropertyDescriptor(Event.prototype, "type").get.call(e)));
-	`
+	`,
 	),
 
 	basicTest({
@@ -188,7 +188,7 @@ export default [
 		assertConsistent("hashchange", window.got ?? null);
 		assertConsistent("message", window.msg ?? null);
 		assertConsistent("attribute", document.body.getAttribute("onhashchange"));
-	`
+	`,
 	),
 
 	probeTest(
@@ -204,7 +204,7 @@ export default [
 		assertConsistent("same object", got === made);
 		assertConsistent("probe", PROBE(made, keys));
 		assertConsistent("data", made.data);
-	`
+	`,
 	),
 
 	serverTest({
@@ -228,7 +228,7 @@ export default [
 			const wss = new WebSocketServer({ server });
 			wss.on("connection", (socket) => {
 				socket.on("message", (message, isBinary) =>
-					socket.send(message, { binary: isBinary })
+					socket.send(message, { binary: isBinary }),
 				);
 			});
 		},
@@ -265,7 +265,7 @@ export default [
 			const wss = new WebSocketServer({ server });
 			wss.on("connection", (socket) => {
 				socket.on("message", (message, isBinary) =>
-					socket.send(message, { binary: isBinary })
+					socket.send(message, { binary: isBinary }),
 				);
 			});
 		},

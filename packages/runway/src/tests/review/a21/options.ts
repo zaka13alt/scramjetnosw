@@ -30,6 +30,6 @@ export default [
 		R.includeUA = String(e2.userActivation === null ? "null" : typeof e2.userActivation);
 		${report}
 	`,
-		() => ({})
+		() => ({}),
 	),
 ] as Test[];

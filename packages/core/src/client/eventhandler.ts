@@ -33,7 +33,7 @@ export class EventHandlerSlot {
 	constructor(
 		private readonly client: ScramjetClient,
 		private readonly target: EventTarget,
-		private readonly type: string
+		private readonly type: string,
 	) {}
 
 	/** https://html.spec.whatwg.org/multipage/webappapis.html#event-handler-idl-attributes */
@@ -109,7 +109,7 @@ export class EventHandlerSlot {
 			Reflect_apply(
 				this.client.nativeStore.get("Event").preventDefault.value,
 				real,
-				[]
+				[],
 			);
 		}
 	}

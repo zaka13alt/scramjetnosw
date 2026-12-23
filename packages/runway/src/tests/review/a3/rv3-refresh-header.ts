@@ -10,7 +10,7 @@ export default [
 						"content-type": "text/html",
 					});
 					res.end(
-						`<!doctype html><script>runTest(async () => { assertConsistent("landed", location.pathname); }, true);</script>`
+						`<!doctype html><script>runTest(async () => { assertConsistent("landed", location.pathname); }, true);</script>`,
 					);
 					return;
 				}

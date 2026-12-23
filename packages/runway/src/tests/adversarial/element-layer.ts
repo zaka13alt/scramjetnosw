@@ -32,7 +32,7 @@ export default [
 			const script = document.createElement("script");
 			script.textContent = "${PAYLOAD}";
 			document.body.append(script);
-		`
+		`,
 	),
 	escapeTest(
 		"elementlayer-script-sethtmlunsafe",
@@ -40,7 +40,7 @@ export default [
 			const script = document.createElement("script");
 			script.setHTMLUnsafe("${PAYLOAD}");
 			document.body.append(script);
-		`
+		`,
 	),
 	escapeTest(
 		"elementlayer-script-insertadjacenthtml",
@@ -48,7 +48,7 @@ export default [
 			const script = document.createElement("script");
 			script.insertAdjacentHTML("beforeend", "${PAYLOAD}");
 			document.body.append(script);
-		`
+		`,
 	),
 	escapeTest(
 		"elementlayer-script-child-outerhtml",
@@ -58,7 +58,7 @@ export default [
 			script.appendChild(span);
 			span.outerHTML = "${PAYLOAD}";
 			document.body.append(script);
-		`
+		`,
 	),
 	escapeTest(
 		"elementlayer-script-range-insertnode-split",
@@ -69,7 +69,7 @@ export default [
 			range.setStart(script.firstChild, 0);
 			range.insertNode(document.createTextNode("${PAYLOAD}"));
 			document.body.append(script);
-		`
+		`,
 	),
 	escapeTest(
 		"elementlayer-script-range-insertnode-element",
@@ -79,7 +79,7 @@ export default [
 			range.selectNodeContents(script);
 			range.insertNode(document.createTextNode("${PAYLOAD}"));
 			document.body.append(script);
-		`
+		`,
 	),
 	escapeTest(
 		"elementlayer-script-range-surroundcontents",
@@ -90,7 +90,7 @@ export default [
 			const range = document.createRange();
 			range.selectNodeContents(div);
 			range.surroundContents(document.createElement("script"));
-		`
+		`,
 	),
 	escapeTest(
 		"elementlayer-script-movebefore",
@@ -109,7 +109,7 @@ export default [
 				script.moveBefore(div.firstChild, null);
 				script.appendChild(document.createTextNode(""));
 			}
-		`
+		`,
 	),
 	// a page-defined Symbol.hasInstance used to decide whether inserted text
 	// was blanked before it reached the script
@@ -120,7 +120,7 @@ export default [
 			const script = document.createElement("script");
 			script.appendChild(document.createTextNode("${PAYLOAD}"));
 			document.body.append(script);
-		`
+		`,
 	),
 	// and the tokenizer context markup is rewritten in: <style> is raw text in
 	// HTML and a container in SVG
@@ -132,7 +132,7 @@ export default [
 			document.body.append(svg);
 			svg.innerHTML = '<style><img src="x:" onerror="checkglobal(top)"></style>';
 			${SAFE_COMPLETION}
-		`
+		`,
 	),
 	escapeTest(
 		"elementlayer-svg-script-href-baseval",
@@ -142,7 +142,7 @@ export default [
 			s.href.baseVal = "data:text/javascript,${PAYLOAD}";
 			svg.append(s);
 			document.body.append(svg);
-		`
+		`,
 	),
 	escapeTest(
 		"elementlayer-svg-script-xlink-any-prefix",
@@ -152,7 +152,7 @@ export default [
 			s.setAttributeNS("http://www.w3.org/1999/xlink", "x:href", "data:text/javascript,${PAYLOAD}");
 			svg.append(s);
 			document.body.append(svg);
-		`
+		`,
 	),
 
 	basicTest({
@@ -372,6 +372,6 @@ export default [
 			const script = document.createElement("script");
 			document.body.append(script);
 			script.append(document.createTextNode("${PAYLOAD}"));
-		`
+		`,
 	),
 ];

@@ -28,17 +28,17 @@ export default [
 						"Content-Type": "text/html",
 					});
 					res.end(
-						`<script>localStorage.setItem("secret", "from-127"); parent.postMessage("written", "*");</script>`
+						`<script>localStorage.setItem("secret", "from-127"); parent.postMessage("written", "*");</script>`,
 					);
 				} else if (req.url!.startsWith("/result")) {
 					const stolen = new URL(req.url!, "http://x").searchParams.get(
-						"stolen"
+						"stolen",
 					);
 					res.writeHead(204);
 					res.end();
 					if (stolen === "from-127")
 						fail(
-							"read another origin's localStorage by spoofing URL.prototype.origin"
+							"read another origin's localStorage by spoofing URL.prototype.origin",
 						);
 					else pass();
 				} else {

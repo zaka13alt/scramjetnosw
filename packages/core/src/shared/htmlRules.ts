@@ -77,7 +77,7 @@ export const htmlRules: {
 		value: string,
 		context: ScramjetContext,
 		meta: URLMeta,
-		getAttr: (name: string) => string | null
+		getAttr: (name: string) => string | null,
 	) => string | null;
 }[] = [
 	{
@@ -246,7 +246,7 @@ export const htmlRules: {
 					inline: true,
 					source: meta.origin.href,
 					apisource: "set HTMLIFrameElement.prototype.srcdoc",
-				}
+				},
 			),
 
 		// srcdoc

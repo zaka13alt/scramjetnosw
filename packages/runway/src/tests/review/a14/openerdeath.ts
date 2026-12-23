@@ -45,7 +45,7 @@ function mk(opener: "navigate" | "stay" | "close-iframe") {
 		fn: async ({ page, frame, navigate }) => {
 			const GIF = Buffer.from(
 				"R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
-				"base64"
+				"base64",
 			);
 			const server = http.createServer((req, res) => {
 				const p = req.url!.split("?")[0];
@@ -89,7 +89,7 @@ function mk(opener: "navigate" | "stay" | "close-iframe") {
 						"Content-Type": "text/html",
 					});
 					res.end(
-						`<body><button id=b>open</button><script>document.getElementById("b").onclick = () => { window.__w = window.open("/popup.html", "_blank"); };</script></body>`
+						`<body><button id=b>open</button><script>document.getElementById("b").onclick = () => { window.__w = window.open("/popup.html", "_blank"); };</script></body>`,
 					);
 				} else {
 					res.writeHead(200, {
@@ -97,11 +97,11 @@ function mk(opener: "navigate" | "stay" | "close-iframe") {
 					});
 					if (opener === "close-iframe") {
 						res.end(
-							`<body><iframe id=f src="/opener-frame.html"></iframe><script>window.killFrame = () => document.getElementById("f").remove();</script></body>`
+							`<body><iframe id=f src="/opener-frame.html"></iframe><script>window.killFrame = () => document.getElementById("f").remove();</script></body>`,
 						);
 					} else {
 						res.end(
-							`<body><button id=b>open</button><script>document.getElementById("b").onclick = () => { window.__w = window.open("/popup.html", "_blank"); };</script></body>`
+							`<body><button id=b>open</button><script>document.getElementById("b").onclick = () => { window.__w = window.open("/popup.html", "_blank"); };</script></body>`,
 						);
 					}
 				}
@@ -136,7 +136,7 @@ function mk(opener: "navigate" | "stay" | "close-iframe") {
 					.find(
 						(f: any) =>
 							f.url().includes("localhost%3A" + port) &&
-							!f.url().includes("opener-frame")
+							!f.url().includes("opener-frame"),
 					);
 				if (opener === "navigate")
 					await outer.evaluate(`location.href = "/gone.html"`);
@@ -151,7 +151,7 @@ function mk(opener: "navigate" | "stay" | "close-iframe") {
 						" " +
 						r +
 						"\nERRS " +
-						JSON.stringify(errs.slice(0, 8))
+						JSON.stringify(errs.slice(0, 8)),
 				);
 			} finally {
 				server.closeAllConnections();

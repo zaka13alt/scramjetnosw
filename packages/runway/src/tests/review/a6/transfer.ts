@@ -13,7 +13,7 @@ export default [
 		postMessage(ab, "*", new Set([ab]));
 		assertEqual(ab.byteLength, 0);
 		assertEqual((await p).byteLength, 4);
-	`
+	`,
 	),
 	t(
 		"window-options-set-transfer",
@@ -23,7 +23,7 @@ export default [
 		postMessage(ab, { targetOrigin: "*", transfer: new Set([ab]) });
 		assertEqual(ab.byteLength, 0);
 		await p;
-	`
+	`,
 	),
 	t(
 		"port-transfer-forms",
@@ -40,7 +40,7 @@ export default [
 		await new Promise(r => setTimeout(r, 100));
 		assertEqual(a.byteLength + b.byteLength + c.byteLength, 0, "detached");
 		assertEqual(got.slice(0, 4).join(","), "1,2,3,4");
-	`
+	`,
 	),
 	t(
 		"worker-transfer-forms",
@@ -53,7 +53,7 @@ export default [
 		await done;
 		assertEqual(got.join(","), "1,2,3");
 		w.terminate();
-	`
+	`,
 	),
 	t(
 		"offscreen-canvas-transfer",
@@ -64,7 +64,7 @@ export default [
 		w.postMessage({ canvas: oc }, [oc]);
 		assertEqual(await p, 300);
 		w.terminate();
-	`
+	`,
 	),
 	t(
 		"stream-transfer",
@@ -74,6 +74,6 @@ export default [
 		const p = new Promise((res) => mc.port2.onmessage = async (e) => { const r = e.data.getReader(); res((await r.read()).value); });
 		mc.port1.postMessage(rs, [rs]);
 		assertEqual(await p, "hi");
-	`
+	`,
 	),
 ] as Test[];

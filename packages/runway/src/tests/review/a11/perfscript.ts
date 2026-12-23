@@ -3,7 +3,7 @@ import { probeTest } from "./lib.ts";
 const small = "window.__n=(window.__n||0)+1;";
 const med =
 	"(function(){var a=[];for(var i=0;i<10;i++){a.push(i*2)}window.__m=a.join(',');if(location.hash){window.__h=1}})();".repeat(
-		20
+		20,
 	);
 
 export default [

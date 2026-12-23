@@ -54,7 +54,7 @@ export function parseQueryParams(searchParams: URLSearchParams): {
 			params[logical] = value;
 		} else {
 			dbg.warn(
-				`extraneous query parameter ${key}=${value}. Assuming <form> element`
+				`extraneous query parameter ${key}=${value}. Assuming <form> element`,
 			);
 			extras[extras.length] = [key, value];
 		}
@@ -74,7 +74,7 @@ export function parseQueryParams(searchParams: URLSearchParams): {
  */
 function isUnmarkedModule(
 	request: ScramjetFetchRequest,
-	params: QueryParams
+	params: QueryParams,
 ): boolean {
 	// a query the specifier carried past the prefix is the module's own, and
 	// is passed through the way a form's is
@@ -109,7 +109,7 @@ function subresourceInitiator(
 	request: ScramjetFetchRequest,
 	params: QueryParams,
 	destination: RequestDestination,
-	handler: ScramjetFetchHandler
+	handler: ScramjetFetchHandler,
 ): string | undefined {
 	if (ENVIRONMENT_DESTINATIONS.has(destination)) return undefined;
 	if (params.initiatorOrigin) return params.initiatorOrigin;
@@ -131,7 +131,7 @@ function subresourceInitiator(
 
 export function parseRequest(
 	request: ScramjetFetchRequest,
-	handler: ScramjetFetchHandler
+	handler: ScramjetFetchHandler,
 ): ScramjetFetchParsed {
 	const strippedUrl = new _URL(request.rawUrl.href);
 	const { params, extras } = parseQueryParams(request.rawUrl.searchParams);
@@ -147,7 +147,7 @@ export function parseRequest(
 	if (url.origin === new _URL(request.rawUrl).origin) {
 		// uh oh!
 		throw new Error(
-			"attempted to fetch from same origin - this means the site has obtained a reference to the real origin, aborting"
+			"attempted to fetch from same origin - this means the site has obtained a reference to the real origin, aborting",
 		);
 	}
 
@@ -176,7 +176,7 @@ export function parseRequest(
 			: undefined;
 
 	const fetchMode = ["cors", "no-cors", "same-origin", "navigate"].includes(
-		params.mode
+		params.mode,
 	)
 		? (params.mode as RequestMode)
 		: undefined;
@@ -199,7 +199,7 @@ export function parseRequest(
 			request,
 			params,
 			destination,
-			handler
+			handler,
 		),
 	};
 
@@ -224,7 +224,7 @@ export function parseRequest(
 
 	if (request.rawClientUrl) {
 		parsed.clientUrl = new _URL(
-			unrewriteUrl(request.rawClientUrl, handler.context)
+			unrewriteUrl(request.rawClientUrl, handler.context),
 		);
 	}
 

@@ -55,7 +55,7 @@ export default [
 				assertEqual(
 					JSON.stringify(splitFragment(href)),
 					JSON.stringify(expected),
-					href
+					href,
 				);
 			}
 		},
@@ -99,18 +99,18 @@ export default [
 				assertEqual(
 					splitFragment(rewritten)[1],
 					fragment,
-					"rewritten " + fragment
+					"rewritten " + fragment,
 				);
 				assertEqual(
 					unrewriteUrl(rewritten, context),
 					url,
-					"round trip " + fragment
+					"round trip " + fragment,
 				);
 			}
 			assertEqual(
 				splitFragment(rewriteUrl("https://example.com/x", context, meta()))[1],
 				null,
-				"no fragment"
+				"no fragment",
 			);
 		},
 	}),
@@ -126,14 +126,14 @@ export default [
 			assertEqual(
 				nav("https://example.com/page?q=1#y"),
 				raw + "#y",
-				"absolute"
+				"absolute",
 			);
 			// without a fragment it loads a new document, with this one as the
 			// initiator rather than the one that loaded it
 			assert(!nav("?q=1").startsWith(raw), "the same URL without a fragment");
 			assert(
 				!nav("https://example.com/page?q=1").startsWith(raw),
-				"absolute, without a fragment"
+				"absolute, without a fragment",
 			);
 			// anything else is a fresh rewrite
 			assert(!nav("?q=2#x").startsWith(raw), "another query");
@@ -141,7 +141,7 @@ export default [
 			// only a navigation is substituted
 			assert(
 				!rewriteUrl("#x", context, meta()).startsWith(raw),
-				"a subresource"
+				"a subresource",
 			);
 			// and only for a document
 			const worker = { ...meta(), rawUrl: undefined };
@@ -149,7 +149,7 @@ export default [
 				!rewriteUrl("#x", context, worker, {
 					navigateType: "location",
 				}).startsWith(raw),
-				"no rawUrl"
+				"no rawUrl",
 			);
 		},
 	}),
@@ -161,7 +161,7 @@ export default [
 				rewriteHistoryUrl(
 					new URL(url, "https://example.com/page?q=1#now"),
 					context,
-					meta()
+					meta(),
 				);
 			assertEqual(hist("#x"), raw + "#x", "a fragment");
 			assertEqual(hist("?q=1"), raw, "the same URL");
@@ -171,7 +171,7 @@ export default [
 				prefix +
 					encodeURIComponent("https://example.com/deep/route?a=b") +
 					"?%24io=https%3A%2F%2Fexample.com#c",
-				"another URL"
+				"another URL",
 			);
 
 			// nothing about how the document was requested carries over, so
@@ -186,14 +186,14 @@ export default [
 						encodeURIComponent("https://example.com/page?q=1") +
 						"?%24io=https%3A%2F%2Fother.test&%24iframe=1&%24pf=p" +
 						"&%24rfs=https%3A%2F%2Fother.test%2F&%24fs=cross-site",
-				}
+				},
 			);
 			assertEqual(
 				framed,
 				prefix +
 					encodeURIComponent("https://example.com/deep/route") +
 					"?%24io=https%3A%2F%2Fexample.com",
-				"a frame, redirected there"
+				"a frame, redirected there",
 			);
 		},
 	}),
@@ -224,7 +224,7 @@ export default [
 				assertEqual(
 					canHaveItsURLRewritten(new URL(document), new URL(target)),
 					expected,
-					`${document} -> ${target}`
+					`${document} -> ${target}`,
 				);
 			}
 		},
@@ -246,7 +246,7 @@ export default [
 			assertEqual(
 				external,
 				"a{fill:url(" + rewriteUrl("sprite.svg#g", context, meta()) + ")}",
-				"a URL that is not fragment-only is still rewritten"
+				"a URL that is not fragment-only is still rewritten",
 			);
 		},
 	}),
@@ -272,7 +272,7 @@ export default [
 				assertEqual(
 					rewriteCss(css, context, meta()),
 					around[0] + rewriteUrl(url, context, meta()) + around[1],
-					css
+					css,
 				);
 			}
 		},

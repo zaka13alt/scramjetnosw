@@ -50,7 +50,7 @@ export const log = {
 
 export async function confirm(
 	question: string,
-	fallback = false
+	fallback = false,
 ): Promise<boolean> {
 	if (!process.stdin.isTTY || !process.stdout.isTTY) return fallback;
 	const readline = await import("node:readline/promises");

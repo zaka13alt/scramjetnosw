@@ -23,8 +23,8 @@ export default [
 					JSON.stringify({
 						origin: req.headers.origin,
 						cookie: req.headers.cookie || "",
-					})
-				)
+					}),
+				),
 			);
 			server.on("request", (req, res) => {
 				const p = req.url!.split("?")[0];
@@ -33,7 +33,7 @@ export default [
 						"content-type": "text/html",
 					});
 					res.end(
-						`<!DOCTYPE html><html><body><script>${CHILD}</script></body></html>`
+						`<!DOCTYPE html><html><body><script>${CHILD}</script></body></html>`,
 					);
 					return;
 				}

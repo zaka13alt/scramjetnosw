@@ -40,7 +40,7 @@ export default [
 		assert(r.ok, "followed");
 		assert(r.url.includes("/echo?"), "url " + r.url);
 	`,
-		extra
+		extra,
 	),
 	t(
 		"rv4-i-u8-csp",
@@ -48,7 +48,7 @@ export default [
 		const r = ${to('fetch("/u8csp")')};
 		assertEqual(await r.text(), "csp", "body");
 	`,
-		extra
+		extra,
 	),
 	t(
 		"rv4-i-u8-link",
@@ -57,7 +57,7 @@ export default [
 		assertEqual(await r.text(), "link", "body");
 		console.log(r.headers.get("link"));
 	`,
-		extra
+		extra,
 	),
 	t(
 		"rv4-i-u8-disposition",
@@ -65,7 +65,7 @@ export default [
 		const r = ${to('fetch("/u8disp")')};
 		assertEqual(await r.text(), "disp", "body");
 	`,
-		extra
+		extra,
 	),
 	t(
 		"rv4-i-u8-iframe-nav",
@@ -77,6 +77,6 @@ export default [
 		const txt = f.contentDocument && f.contentDocument.body ? f.contentDocument.body.textContent : "";
 		assert(txt.includes("GET"), "iframe followed utf8 redirect: " + txt.slice(0, 100));
 	`,
-		extra
+		extra,
 	),
 ];

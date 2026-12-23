@@ -20,7 +20,7 @@ function bytesToBase64Fallback(bytes: Uint8Array): string {
 		binString += Function_apply(
 			String_fromCharCode,
 			null,
-			bytes.subarray(i, i + APPLY_CHUNK)
+			bytes.subarray(i, i + APPLY_CHUNK),
 		);
 	}
 

@@ -28,7 +28,7 @@ function echoServer(server: any) {
 					ct: (req.headers["content-type"] || "").split(";")[0],
 					xa: req.headers["x-a"] || null,
 					body: body.replace(/-{2,}[-\w]+/g, "B").slice(0, 200),
-				})
+				}),
 			);
 		});
 	});

@@ -53,7 +53,7 @@ export default [
 						"Content-Type": "text/html",
 					});
 					res.end(
-						"<script>localStorage.setItem('d@y','4'); localStorage.clear();</script>"
+						"<script>localStorage.setItem('d@y','4'); localStorage.clear();</script>",
 					);
 				}
 			});

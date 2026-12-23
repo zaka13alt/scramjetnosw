@@ -72,112 +72,120 @@ export default function (client: ScramjetClient, self: Self) {
 	};
 
 	// https://drafts.csswg.org/cssom/#the-cssstyledeclaration-interface
-	client.Intercept(class extends CSSStyleDeclaration {
-		@Arguments("CSSOMString")
-		@Returns("CSSOMString")
-		getPropertyValue(property: string): string {
-			const value = super.getPropertyValue(property);
+	client.Intercept(
+		class extends CSSStyleDeclaration {
+			@Arguments("CSSOMString")
+			@Returns("CSSOMString")
+			getPropertyValue(property: string): string {
+				const value = super.getPropertyValue(property);
 
-			return value ? unrewrite(value) : value;
-		}
+				return value ? unrewrite(value) : value;
+			}
 
-		// needs the unrewrite - it returns the value it removed
-		@Arguments("CSSOMString")
-		@Returns("CSSOMString")
-		removeProperty(property: string): string {
-			const removed = super.removeProperty(property);
-			touched(this, "");
+			// needs the unrewrite - it returns the value it removed
+			@Arguments("CSSOMString")
+			@Returns("CSSOMString")
+			removeProperty(property: string): string {
+				const removed = super.removeProperty(property);
+				touched(this, "");
 
-			return removed ? unrewrite(removed) : removed;
-		}
+				return removed ? unrewrite(removed) : removed;
+			}
 
-		// the empty string is not a value to rewrite, it is the spec's signal
-		// to remove the property, so it has to pass through untouched.
-		// `priority` defaults to "" in the IDL; the parser discards defaults, so
-		// it is not spelled out here
-		@Arguments(
-			"CSSOMString",
-			"[LegacyNullToEmptyString] CSSOMString",
-			"optional [LegacyNullToEmptyString] CSSOMString priority"
-		)
-		@Returns("undefined")
-		setProperty(property: string, value: string, priority?: string): void {
-			super.setProperty(property, value ? rewrite(value) : value, priority);
-			touched(this, value);
-		}
+			// the empty string is not a value to rewrite, it is the spec's signal
+			// to remove the property, so it has to pass through untouched.
+			// `priority` defaults to "" in the IDL; the parser discards defaults, so
+			// it is not spelled out here
+			@Arguments(
+				"CSSOMString",
+				"[LegacyNullToEmptyString] CSSOMString",
+				"optional [LegacyNullToEmptyString] CSSOMString priority",
+			)
+			@Returns("undefined")
+			setProperty(property: string, value: string, priority?: string): void {
+				super.setProperty(property, value ? rewrite(value) : value, priority);
+				touched(this, value);
+			}
 
-		@Type("[LegacyNullToEmptyString] CSSOMString")
-		get cssText(): string {
-			return unrewrite(super.cssText);
-		}
+			@Type("[LegacyNullToEmptyString] CSSOMString")
+			get cssText(): string {
+				return unrewrite(super.cssText);
+			}
 
-		@Type("[LegacyNullToEmptyString] CSSOMString")
-		set cssText(value: string) {
-			super.cssText = rewrite(value);
-			touched(this, value);
-		}
-	});
+			@Type("[LegacyNullToEmptyString] CSSOMString")
+			set cssText(value: string) {
+				super.cssText = rewrite(value);
+				touched(this, value);
+			}
+		},
+	);
 
 	// https://drafts.csswg.org/cssom/#the-cssstylesheet-interface
-	client.Intercept(class extends CSSStyleSheet {
-		@Arguments("CSSOMString", "optional unsigned long index = 0")
-		@Returns("unsigned long")
-		insertRule(rule: string, index?: number): number {
-			return super.insertRule(rewrite(rule), index);
-		}
+	client.Intercept(
+		class extends CSSStyleSheet {
+			@Arguments("CSSOMString", "optional unsigned long index = 0")
+			@Returns("unsigned long")
+			insertRule(rule: string, index?: number): number {
+				return super.insertRule(rewrite(rule), index);
+			}
 
-		/**
-		 * Blink's legacy alias for `insertRule`, spelled as a whole rule split
-		 * in two. `style` is a declaration block body and carries `url()` just
-		 * as `insertRule`'s does, so it needs the same rewrite - without this
-		 * it was the one way left to get an unrewritten URL into a stylesheet.
-		 * Absent on an engine that does not have it, which `Intercept` skips.
-		 */
-		@Arguments(
-			"optional DOMString",
-			"optional DOMString",
-			"optional unsigned long"
-		)
-		@Returns("long")
-		addRule(selector?: string, style?: string, index?: number): number {
-			return super.addRule(selector, style ? rewrite(style) : style, index);
-		}
+			/**
+			 * Blink's legacy alias for `insertRule`, spelled as a whole rule split
+			 * in two. `style` is a declaration block body and carries `url()` just
+			 * as `insertRule`'s does, so it needs the same rewrite - without this
+			 * it was the one way left to get an unrewritten URL into a stylesheet.
+			 * Absent on an engine that does not have it, which `Intercept` skips.
+			 */
+			@Arguments(
+				"optional DOMString",
+				"optional DOMString",
+				"optional unsigned long",
+			)
+			@Returns("long")
+			addRule(selector?: string, style?: string, index?: number): number {
+				return super.addRule(selector, style ? rewrite(style) : style, index);
+			}
 
-		@Arguments("USVString")
-		@Returns("Promise<CSSStyleSheet>")
-		async replace(text: string): Promise<CSSStyleSheet> {
-			return super.replace(rewrite(text));
-		}
+			@Arguments("USVString")
+			@Returns("Promise<CSSStyleSheet>")
+			async replace(text: string): Promise<CSSStyleSheet> {
+				return super.replace(rewrite(text));
+			}
 
-		@Arguments("USVString")
-		@Returns("undefined")
-		replaceSync(text: string): void {
-			super.replaceSync(rewrite(text));
-		}
-	});
+			@Arguments("USVString")
+			@Returns("undefined")
+			replaceSync(text: string): void {
+				super.replaceSync(rewrite(text));
+			}
+		},
+	);
 
-	client.Intercept(class extends CSSRule {
-		@Type("CSSOMString")
-		get cssText(): string {
-			return unrewrite(super.cssText);
-		}
-	});
+	client.Intercept(
+		class extends CSSRule {
+			@Type("CSSOMString")
+			get cssText(): string {
+				return unrewrite(super.cssText);
+			}
+		},
+	);
 
 	// https://drafts.css-houdini.org/css-typed-om-1/#cssstylevalue
 	if ("CSSStyleValue" in self) {
-		client.Intercept(class extends CSSStyleValue {
-			@Arguments("USVString", "USVString")
-			@Returns("CSSStyleValue")
-			static parse(property: string, cssText: string): CSSStyleValue {
-				return super.parse(property, cssText ? rewrite(cssText) : cssText);
-			}
+		client.Intercept(
+			class extends CSSStyleValue {
+				@Arguments("USVString", "USVString")
+				@Returns("CSSStyleValue")
+				static parse(property: string, cssText: string): CSSStyleValue {
+					return super.parse(property, cssText ? rewrite(cssText) : cssText);
+				}
 
-			@Arguments("USVString", "USVString")
-			@Returns("sequence<CSSStyleValue>")
-			static parseAll(property: string, cssText: string): CSSStyleValue[] {
-				return super.parseAll(property, cssText ? rewrite(cssText) : cssText);
-			}
-		});
+				@Arguments("USVString", "USVString")
+				@Returns("sequence<CSSStyleValue>")
+				static parseAll(property: string, cssText: string): CSSStyleValue[] {
+					return super.parseAll(property, cssText ? rewrite(cssText) : cssText);
+				}
+			},
+		);
 	}
 
 	/**
@@ -367,32 +375,8 @@ export default function (client: ScramjetClient, self: Self) {
 		return map;
 	};
 
-	client.Intercept(class extends HTMLElement {
-		@Type("CSSStyleProperties")
-		get style(): CSSStyleDeclaration {
-			return elementStyle(this, super.style);
-		}
-
-		@Type("StylePropertyMap")
-		get attributeStyleMap(): StylePropertyMap {
-			return elementStyleMap(this, super.attributeStyleMap);
-		}
-	});
-
-	client.Intercept(class extends SVGElement {
-		@Type("CSSStyleProperties")
-		get style(): CSSStyleDeclaration {
-			return elementStyle(this, super.style);
-		}
-
-		@Type("StylePropertyMap")
-		get attributeStyleMap(): StylePropertyMap {
-			return elementStyleMap(this, super.attributeStyleMap);
-		}
-	});
-
-	if ("MathMLElement" in self) {
-		client.Intercept(class extends MathMLElement {
+	client.Intercept(
+		class extends HTMLElement {
 			@Type("CSSStyleProperties")
 			get style(): CSSStyleDeclaration {
 				return elementStyle(this, super.style);
@@ -402,7 +386,37 @@ export default function (client: ScramjetClient, self: Self) {
 			get attributeStyleMap(): StylePropertyMap {
 				return elementStyleMap(this, super.attributeStyleMap);
 			}
-		});
+		},
+	);
+
+	client.Intercept(
+		class extends SVGElement {
+			@Type("CSSStyleProperties")
+			get style(): CSSStyleDeclaration {
+				return elementStyle(this, super.style);
+			}
+
+			@Type("StylePropertyMap")
+			get attributeStyleMap(): StylePropertyMap {
+				return elementStyleMap(this, super.attributeStyleMap);
+			}
+		},
+	);
+
+	if ("MathMLElement" in self) {
+		client.Intercept(
+			class extends MathMLElement {
+				@Type("CSSStyleProperties")
+				get style(): CSSStyleDeclaration {
+					return elementStyle(this, super.style);
+				}
+
+				@Type("StylePropertyMap")
+				get attributeStyleMap(): StylePropertyMap {
+					return elementStyleMap(this, super.attributeStyleMap);
+				}
+			},
+		);
 	}
 
 	/**
@@ -418,7 +432,7 @@ export default function (client: ScramjetClient, self: Self) {
 		// protocol over values that were just rewritten
 		const rewriteArgs = (
 			property: string,
-			values: (CSSStyleValue | string)[]
+			values: (CSSStyleValue | string)[],
 		) => {
 			const out: (CSSStyleValue | string)[] = [property];
 			for (let i = 0; i < values.length; i++) {
@@ -430,91 +444,107 @@ export default function (client: ScramjetClient, self: Self) {
 			return out;
 		};
 
-		client.Intercept(class extends StylePropertyMap {
-			@Arguments("USVString", "(CSSStyleValue or USVString)...")
-			@Returns("undefined")
-			set(property: string, ...values: (CSSStyleValue | string)[]): void {
-				Reflect_apply(super.set, this, rewriteArgs(property, values));
-				touched(this);
-			}
+		client.Intercept(
+			class extends StylePropertyMap {
+				@Arguments("USVString", "(CSSStyleValue or USVString)...")
+				@Returns("undefined")
+				set(property: string, ...values: (CSSStyleValue | string)[]): void {
+					Reflect_apply(super.set, this, rewriteArgs(property, values));
+					touched(this);
+				}
 
-			@Arguments("USVString", "(CSSStyleValue or USVString)...")
-			@Returns("undefined")
-			append(property: string, ...values: (CSSStyleValue | string)[]): void {
-				Reflect_apply(super.append, this, rewriteArgs(property, values));
-				touched(this);
-			}
+				@Arguments("USVString", "(CSSStyleValue or USVString)...")
+				@Returns("undefined")
+				append(property: string, ...values: (CSSStyleValue | string)[]): void {
+					Reflect_apply(super.append, this, rewriteArgs(property, values));
+					touched(this);
+				}
 
-			@Arguments("USVString")
-			@Returns("undefined")
-			delete(property: string): void {
-				super.delete(property);
-				touched(this, "");
-			}
+				@Arguments("USVString")
+				@Returns("undefined")
+				delete(property: string): void {
+					super.delete(property);
+					touched(this, "");
+				}
 
-			@Arguments()
-			@Returns("undefined")
-			clear(): void {
-				super.clear();
-				touched(this, "");
-			}
-		});
+				@Arguments()
+				@Returns("undefined")
+				clear(): void {
+					super.clear();
+					touched(this, "");
+				}
+			},
+		);
 	}
 
-	client.Intercept(class extends CSSStyleRule {
-		@Type("CSSStyleProperties")
-		get style(): CSSStyleDeclaration {
-			return inlineStyle("CSSStyleProperties", super.style);
-		}
-	});
-
-	client.Intercept(class extends CSSPageRule {
-		@Type("CSSStyleProperties")
-		get style(): CSSStyleDeclaration {
-			return inlineStyle("CSSStyleProperties", super.style);
-		}
-	});
-
-	if ("CSSMarginRule" in self) {
-		client.Intercept(class extends CSSMarginRule {
-			@Type("CSSMarginDescriptors")
-			// eslint-disable-next-line scramjet-core/intercept-brand-check -- reads super.style on every path; CSSMarginRule is missing from lib.dom
-			get style(): CSSStyleDeclaration {
-				return inlineStyle("CSSMarginDescriptors", super.style);
-			}
-		});
-	}
-
-	if ("CSSNestedDeclarations" in self) {
-		client.Intercept(class extends CSSNestedDeclarations {
+	client.Intercept(
+		class extends CSSStyleRule {
 			@Type("CSSStyleProperties")
 			get style(): CSSStyleDeclaration {
 				return inlineStyle("CSSStyleProperties", super.style);
 			}
-		});
+		},
+	);
+
+	client.Intercept(
+		class extends CSSPageRule {
+			@Type("CSSStyleProperties")
+			get style(): CSSStyleDeclaration {
+				return inlineStyle("CSSStyleProperties", super.style);
+			}
+		},
+	);
+
+	if ("CSSMarginRule" in self) {
+		client.Intercept(
+			class extends CSSMarginRule {
+				@Type("CSSMarginDescriptors")
+				// eslint-disable-next-line scramjet-core/intercept-brand-check -- reads super.style on every path; CSSMarginRule is missing from lib.dom
+				get style(): CSSStyleDeclaration {
+					return inlineStyle("CSSMarginDescriptors", super.style);
+				}
+			},
+		);
 	}
 
-	client.Intercept(class extends CSSKeyframeRule {
-		@Type("CSSStyleProperties")
-		get style(): CSSStyleDeclaration {
-			return inlineStyle("CSSStyleProperties", super.style);
-		}
-	});
+	if ("CSSNestedDeclarations" in self) {
+		client.Intercept(
+			class extends CSSNestedDeclarations {
+				@Type("CSSStyleProperties")
+				get style(): CSSStyleDeclaration {
+					return inlineStyle("CSSStyleProperties", super.style);
+				}
+			},
+		);
+	}
 
-	client.Intercept(class extends CSSFontFaceRule {
-		@Type("CSSFontFaceDescriptors")
-		get style(): CSSStyleDeclaration {
-			return inlineStyle("CSSFontFaceDescriptors", super.style);
-		}
-	});
+	client.Intercept(
+		class extends CSSKeyframeRule {
+			@Type("CSSStyleProperties")
+			get style(): CSSStyleDeclaration {
+				return inlineStyle("CSSStyleProperties", super.style);
+			}
+		},
+	);
+
+	client.Intercept(
+		class extends CSSFontFaceRule {
+			@Type("CSSFontFaceDescriptors")
+			get style(): CSSStyleDeclaration {
+				return inlineStyle("CSSFontFaceDescriptors", super.style);
+			}
+		},
+	);
 
 	if ("CSSPositionTryRule" in self) {
-		client.Intercept(class extends CSSPositionTryRule {
-			@Type("CSSPositionTryDescriptors")
-			// eslint-disable-next-line scramjet-core/intercept-brand-check -- reads super.style on every path; CSSPositionTryRule is missing from lib.dom
-			get style(): CSSStyleDeclaration {
-				return inlineStyle("CSSPositionTryDescriptors", super.style);
-			}
-		});
+		client.Intercept(
+			class extends CSSPositionTryRule {
+				@Type("CSSPositionTryDescriptors")
+				// eslint-disable-next-line scramjet-core/intercept-brand-check -- reads super.style on every path; CSSPositionTryRule is missing from lib.dom
+				get style(): CSSStyleDeclaration {
+					return inlineStyle("CSSPositionTryDescriptors", super.style);
+				}
+			},
+		);
 	}
 }

@@ -84,6 +84,6 @@ export default [
 		}),
 		{
 			timeoutMs: 120000,
-		}
+		},
 	),
 ] as Test[];

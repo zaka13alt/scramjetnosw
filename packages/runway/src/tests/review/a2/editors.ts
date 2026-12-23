@@ -31,7 +31,7 @@ export default [
 		q.clipboard.dangerouslyPasteHTML(0, "<b>pasted</b> <a href='/p'>p</a><img src='/pi.png'>");
 		await rec("pasted", () => q.getContents().ops);
 		await rec("text", () => q.getText());
-		`
+		`,
 	),
 	fw(
 		"codemirror5",
@@ -49,7 +49,7 @@ export default [
 		await rec("rendered", () => Array.from(document.querySelectorAll(".CodeMirror-line")).map(l => l.textContent));
 		cm.save();
 		await rec("ta", () => document.getElementById("ta").value);
-		`
+		`,
 	),
 	fw(
 		"prosemirror",
@@ -67,6 +67,6 @@ export default [
 		view.dispatch(view.state.tr.insertText("INS ", 1));
 		await rec("doc2", () => view.state.doc.textContent);
 		await rec("dom", () => view.dom.innerHTML);
-		`
+		`,
 	),
 ];

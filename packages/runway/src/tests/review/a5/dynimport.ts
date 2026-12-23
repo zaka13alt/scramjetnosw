@@ -6,7 +6,7 @@ const T = (
 	name: string,
 	scriptPath: string,
 	loadVia: "static" | "dynamic",
-	extra = ""
+	extra = "",
 ) =>
 	serverTest({
 		name,
@@ -41,7 +41,7 @@ const T = (
 						"Content-Type": "application/javascript",
 					});
 					res.end(
-						`export const where = "chunk"; export const meta = import.meta.url;`
+						`export const where = "chunk"; export const meta = import.meta.url;`,
 					);
 				} else {
 					res.writeHead(404);

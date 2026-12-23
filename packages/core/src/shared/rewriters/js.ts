@@ -42,7 +42,7 @@ function rewriteJsWasm(
 	meta: URLMeta,
 	isModule: boolean,
 	inlineSourcemap: boolean,
-	handlerPrelude = ""
+	handlerPrelude = "",
 ): RewriterResult {
 	const [rewriter, ret] = getRewriter(context, meta);
 
@@ -75,7 +75,7 @@ function rewriteJsWasm(
 				input,
 				meta.base.href,
 				source || "(unknown)",
-				isModule
+				isModule,
 			);
 		} else {
 			out = rewriter.rewrite_js_bytes(
@@ -85,7 +85,7 @@ function rewriteJsWasm(
 				input,
 				meta.base.href,
 				source || "(unknown)",
-				isModule
+				isModule,
 			);
 		}
 		if (flagEnabled("rewriterLogs", context)) {
@@ -110,7 +110,7 @@ export function rewriteJsInner(
 	url: string | null,
 	context: ScramjetContext,
 	meta: URLMeta,
-	isModule = false
+	isModule = false,
 ) {
 	return rewriteJsWasm(js, url, context, meta, isModule, true);
 }
@@ -129,7 +129,7 @@ export function rewriteJs(
 	 */
 	client?: ScramjetClient,
 	/** see {@link eventHandlerPrelude} */
-	handlerPrelude = ""
+	handlerPrelude = "",
 ): string | Uint8Array {
 	try {
 		const res = rewriteJsWasm(
@@ -139,7 +139,7 @@ export function rewriteJs(
 			meta,
 			isModule,
 			!client,
-			handlerPrelude
+			handlerPrelude,
 		);
 
 		if (client && flagEnabled("sourcemaps", context)) {
@@ -158,7 +158,7 @@ export function rewriteJs(
 			"failed rewriting js for",
 			url || "(unknown)",
 			err.message,
-			typeof js !== "string" ? TextDecoder_decode(js) : js
+			typeof js !== "string" ? TextDecoder_decode(js) : js,
 		);
 		if (flagEnabled("allowInvalidJs", context)) {
 			return js;

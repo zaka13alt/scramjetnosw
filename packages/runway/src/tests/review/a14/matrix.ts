@@ -126,7 +126,7 @@ import { playwrightTest } from "../../../testcommon.ts";
 export function makeServer(kinds?: string) {
 	const GIF = Buffer.from(
 		"R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
-		"base64"
+		"base64",
 	);
 	return http.createServer((req, res) => {
 		const p = req.url!.split("?")[0];
@@ -139,12 +139,12 @@ export function makeServer(kinds?: string) {
 		if (p === "/")
 			send(
 				"text/html",
-				`<!DOCTYPE html><html><body><h1>m</h1><script src="/script.js"></script></body></html>`
+				`<!DOCTYPE html><html><body><h1>m</h1><script src="/script.js"></script></body></html>`,
 			);
 		else if (p === "/script.js")
 			send(
 				"application/javascript",
-				`(async () => { const fail = (m) => { (window.__lines ||= []).push(m); };\n${PARENT_JS.replaceAll("__BATTERY__", JSON.stringify(BATTERY))}\nwindow.__done = true; })();`
+				`(async () => { const fail = (m) => { (window.__lines ||= []).push(m); };\n${PARENT_JS.replaceAll("__BATTERY__", JSON.stringify(BATTERY))}\nwindow.__done = true; })();`,
 			);
 		else if (p === "/child.html") send("text/html", CHILD);
 		else if (p === "/data.txt") send("text/plain", "data");
@@ -181,7 +181,7 @@ export default [
 			try {
 				await navigate(
 					`http://localhost:${port}/` +
-						(process.env.RV14_KINDS ? "?kinds=" + process.env.RV14_KINDS : "")
+						(process.env.RV14_KINDS ? "?kinds=" + process.env.RV14_KINDS : ""),
 				);
 				const fr = () =>
 					page
@@ -189,14 +189,14 @@ export default [
 						.find(
 							(f: any) =>
 								f.url().includes("localhost%3A" + port) &&
-								!f.url().includes("child")
+								!f.url().includes("child"),
 						);
 				const lines = JSON.parse(await collect(async (s) => fr()!.evaluate(s)));
 				const tag = process.cwd().includes("/dev/") ? "dev" : "main";
 				const fs = await import("node:fs");
 				fs.writeFileSync(
 					`/home/velzie/.cache/sjreview/scratch-a14/matrix-${tag}.txt`,
-					lines.join("\n") + "\nERRS " + JSON.stringify(errs) + "\n"
+					lines.join("\n") + "\nERRS " + JSON.stringify(errs) + "\n",
 				);
 				console.log(lines.join("\n") + "\nERRS " + JSON.stringify(errs));
 			} finally {

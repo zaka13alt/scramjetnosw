@@ -13,7 +13,7 @@ export default [
 						"content-type": "application/javascript",
 					});
 					res.end(
-						"window.__ext = (window.__ext||0) + 1; document.write('<span id=extw>ew</span>');"
+						"window.__ext = (window.__ext||0) + 1; document.write('<span id=extw>ew</span>');",
 					);
 					return;
 				}

@@ -69,7 +69,7 @@ export default [
 							img.width >> 1,
 							img.height >> 1,
 							1,
-							1
+							1,
 						).data;
 						return `${d[0]},${d[1]},${d[2]}`;
 					}, b64);

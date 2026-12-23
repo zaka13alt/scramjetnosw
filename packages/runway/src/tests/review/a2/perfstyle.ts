@@ -6,7 +6,7 @@ const bench = (
 	setup: string,
 	body: string,
 	n: number,
-	check = ""
+	check = "",
 ) =>
 	basicTest({
 		name: `rv2-perfstyle-${name}`,
@@ -30,37 +30,37 @@ export default [
 		`const s = document.createElement("style"); s.id = "_goober"; s.appendChild(document.createTextNode(" ")); document.head.appendChild(s); const t = s.firstChild;`,
 		`t.data = t.data + ${rule};`,
 		400,
-		`if (s.sheet.cssRules.length < 200) fail("rules missing " + s.sheet.cssRules.length);`
+		`if (s.sheet.cssRules.length < 200) fail("rules missing " + s.sheet.cssRules.length);`,
 	),
 	bench(
 		"sc-textnode-per-rule",
 		`const s = document.createElement("style"); document.head.appendChild(s);`,
 		`s.appendChild(document.createTextNode(${rule}));`,
 		400,
-		`if (s.sheet.cssRules.length < 200) fail("rules missing " + s.sheet.cssRules.length);`
+		`if (s.sheet.cssRules.length < 200) fail("rules missing " + s.sheet.cssRules.length);`,
 	),
 	bench(
 		"sc-insertBefore",
 		`const s = document.createElement("style"); document.head.appendChild(s); let ref = null;`,
 		`s.insertBefore(document.createTextNode(${rule}), ref);`,
-		400
+		400,
 	),
 	bench(
 		"textContent-plus-equals",
 		`const s = document.createElement("style"); document.head.appendChild(s);`,
 		`s.textContent += ${rule};`,
-		400
+		400,
 	),
 	bench(
 		"appendData",
 		`const s = document.createElement("style"); s.appendChild(document.createTextNode("")); document.head.appendChild(s); const t = s.firstChild;`,
 		`t.appendData(${rule});`,
-		400
+		400,
 	),
 	bench(
 		"new-style-each",
 		``,
 		`const s = document.createElement("style"); s.appendChild(document.createTextNode(${rule})); document.head.appendChild(s);`,
-		400
+		400,
 	),
 ];

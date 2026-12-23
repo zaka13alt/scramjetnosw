@@ -42,11 +42,11 @@ function expectedRange(expected: string): string {
 function assertVersionCompatible(
 	packageName: string,
 	expected: string,
-	actual: string
+	actual: string,
 ) {
 	if (!isCompatible(expected, actual)) {
 		throw new Error(
-			`${packageName} version mismatch: this build expects ${expectedRange(expected)}, but the loaded runtime is ${actual}`
+			`${packageName} version mismatch: this build expects ${expectedRange(expected)}, but the loaded runtime is ${actual}`,
 		);
 	}
 }
@@ -54,25 +54,25 @@ function assertVersionCompatible(
 export function assertDependencyVersions() {
 	if (typeof scramjetVersionInfo === "undefined") {
 		console.error(
-			"@mercuryworkshop/scramjet is not loaded. Load scramjet before scramjet-utils."
+			"@mercuryworkshop/scramjet is not loaded. Load scramjet before scramjet-utils.",
 		);
 	}
 
 	assertVersionCompatible(
 		"@mercuryworkshop/scramjet",
 		SCRAMJET_EXPECTED_VERSION,
-		scramjetVersionInfo.version
+		scramjetVersionInfo.version,
 	);
 
 	if (typeof controllerVersionInfo === "undefined") {
 		console.error(
-			"@mercuryworkshop/scramjet-controller is not loaded. Load the controller before scramjet-utils."
+			"@mercuryworkshop/scramjet-controller is not loaded. Load the controller before scramjet-utils.",
 		);
 	}
 
 	assertVersionCompatible(
 		"@mercuryworkshop/scramjet-controller",
 		CONTROLLER_EXPECTED_VERSION,
-		controllerVersionInfo.version
+		controllerVersionInfo.version,
 	);
 }

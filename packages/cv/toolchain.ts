@@ -46,13 +46,13 @@ async function check(req: Requirement): Promise<Problem | null> {
  */
 export async function ensureTools(
 	reqs: Requirement[],
-	opts: { yes: boolean }
+	opts: { yes: boolean },
 ): Promise<void> {
 	const pending = reqs.filter((r) => !verified.has(JSON.stringify(r)));
 	if (pending.length === 0) return;
 
 	let problems = (await Promise.all(pending.map(check))).filter(
-		(p): p is Problem => p !== null
+		(p): p is Problem => p !== null,
 	);
 	if (problems.length === 0) {
 		for (const r of pending) verified.add(JSON.stringify(r));
@@ -70,7 +70,7 @@ export async function ensureTools(
 		const ok =
 			opts.yes ||
 			(await confirm(
-				`install ${installable.map((p) => p.req.bin).join(", ")} with cargo now?`
+				`install ${installable.map((p) => p.req.bin).join(", ")} with cargo now?`,
 			));
 		if (ok) {
 			for (const p of installable) {
@@ -79,7 +79,7 @@ export async function ensureTools(
 				await exec(cmd, args, { inherit: true });
 			}
 			problems = (await Promise.all(pending.map(check))).filter(
-				(p): p is Problem => p !== null
+				(p): p is Problem => p !== null,
 			);
 		}
 	}
@@ -95,7 +95,9 @@ export async function ensureTools(
 		});
 		throw new CvError(
 			`cannot continue without these tools:\n${lines.join("\n")}` +
-				(process.stdin.isTTY ? "" : "\n  (pass --yes to install automatically)")
+				(process.stdin.isTTY
+					? ""
+					: "\n  (pass --yes to install automatically)"),
 		);
 	}
 	for (const r of pending) verified.add(JSON.stringify(r));

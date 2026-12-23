@@ -135,7 +135,7 @@ export default function (client: ScramjetClient, self: GlobalThis) {
 			},
 			configurable: false,
 			enumerable: false,
-		}
+		},
 	);
 	Object_defineProperty(
 		self.Object.prototype,
@@ -150,7 +150,7 @@ export default function (client: ScramjetClient, self: GlobalThis) {
 			},
 			configurable: false,
 			enumerable: false,
-		}
+		},
 	);
 	Object_defineProperty(
 		self.Object.prototype,
@@ -164,7 +164,7 @@ export default function (client: ScramjetClient, self: GlobalThis) {
 			},
 			configurable: false,
 			enumerable: false,
-		}
+		},
 	);
 	Object_defineProperty(
 		self.Object.prototype,
@@ -178,7 +178,7 @@ export default function (client: ScramjetClient, self: GlobalThis) {
 			},
 			configurable: false,
 			enumerable: false,
-		}
+		},
 	);
 
 	// location = "..." can't be rewritten as wrapfn(location) = ..., so instead it will actually be rewritten as

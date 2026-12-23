@@ -14,7 +14,7 @@ const stdSteps =
 		opts: {
 			hash?: boolean;
 			wait?: number;
-		} = {}
+		} = {},
 	) =>
 	async (h: H) => {
 		const w = opts.wait ?? 700;
@@ -27,7 +27,7 @@ const stdSteps =
 		await h.wait(w);
 		await h.mark("click-l2");
 		await h.run(
-			`appNav(${JSON.stringify(opts.hash ? "/users/7?x=1" : "/app/users/7?x=1")})`
+			`appNav(${JSON.stringify(opts.hash ? "/users/7?x=1" : "/app/users/7?x=1")})`,
 		);
 		await h.wait(w);
 		await h.mark("appNav");
@@ -73,7 +73,7 @@ const reactRouterApp = (ver: string, hash: boolean) =>
 	const router = mk([{ path: "*", element: h(Layout) }]);
 	window.appNav = (p) => router.navigate(p);
 	createRoot(document.getElementById("root")).render(h(RouterProvider, { router }));
-	</script>`
+	</script>`,
 	);
 
 const vueRouterApp = (hash: boolean) =>
@@ -87,7 +87,7 @@ const vueRouterApp = (hash: boolean) =>
 	const router = VueRouter.createRouter({ history: ${hash ? "VueRouter.createWebHashHistory()" : "VueRouter.createWebHistory('/app/')"}, routes: [{ path: "/:p(.*)*", component: C }] });
 	window.appNav = (p) => router.push(p.replace(/^\\/app/, ""));
 	Vue.createApp({}).use(router).mount("#app");
-	</script>`
+	</script>`,
 	);
 
 const pagejsApp = doc(
@@ -97,7 +97,7 @@ const pagejsApp = doc(
 	page("*", (ctx) => { document.getElementById("view").textContent = ctx.canonicalPath; });
 	page();
 	window.appNav = (p) => page(p);
-	</script>`
+	</script>`,
 );
 
 const backboneApp = (pushState: boolean) =>
@@ -113,7 +113,7 @@ const backboneApp = (pushState: boolean) =>
 	${pushState ? `$(document).on("click", "a", function (e) { e.preventDefault(); Backbone.history.navigate($(this).attr("href").replace(/^\\/app\\//, ""), { trigger: true }); });` : ""}
 	window.appNav = (p) => Backbone.history.navigate(p.replace(/^\\/app\\//, "").replace(/^\\//, ""), { trigger: true });
 	window.appReplace = (p) => Backbone.history.navigate(p, { trigger: true, replace: true });
-	</script>`
+	</script>`,
 	);
 
 const navigoApp = doc(
@@ -123,7 +123,7 @@ const navigoApp = doc(
 	const router = new Navigo("/app");
 	router.on("*", (m) => { document.getElementById("view").textContent = m.url + "?" + (m.queryString || ""); }).resolve();
 	window.appNav = (p) => router.navigate(p.replace(/^\\/app/, ""));
-	</script>`
+	</script>`,
 );
 
 const historyjsApp = doc(
@@ -135,7 +135,7 @@ const historyjsApp = doc(
 	document.addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); History.pushState({ from: a.id }, a.id, a.getAttribute("href")); });
 	window.appNav = (p) => History.pushState({ prog: 1 }, "prog", p);
 	render();
-	</script>`
+	</script>`,
 );
 
 // server-rendered multi page sites driven by a pjax-style library: every
@@ -186,7 +186,7 @@ const tanstackApp = doc(
 	const router = T.createRouter({ routeTree: rootRoute.addChildren([any]), scrollRestoration: true });
 	window.appNav = (p) => router.navigate({ to: p });
 	createRoot(document.getElementById("root")).render(h(T.RouterProvider, { router }));
-	</script>`
+	</script>`,
 );
 
 const vueScrollApp = doc(
@@ -201,7 +201,7 @@ const vueScrollApp = doc(
 	window.appNav = (p) => router.push(p.replace(/^\/app/, ""));
 	const app = Vue.createApp({ data: () => ({ sy: 0 }), mounted() { setInterval(() => { this.sy = Math.round(scrollY); }, 100); } });
 	app.use(router).mount("#app");
-	</script>`
+	</script>`,
 );
 
 export const scenarios: Scenario[] = [

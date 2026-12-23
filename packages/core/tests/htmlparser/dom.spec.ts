@@ -139,7 +139,7 @@ describe("DomBuilder", () => {
 	it("keeps attributes named after Object.prototype members", () => {
 		// upstream's `{}` record silently drops `__proto__`; ours has no prototype
 		const root = parseDocument(
-			"<a __proto__=x constructor=y hasOwnProperty=z></a>"
+			"<a __proto__=x constructor=y hasOwnProperty=z></a>",
 		);
 		const a = root.children[0] as Element;
 		expect(Object.getPrototypeOf(a.attribs)).toBe(null);
@@ -149,7 +149,7 @@ describe("DomBuilder", () => {
 			"hasownproperty",
 		]);
 		expect(render(root)).toBe(
-			'<a __proto__="x" constructor="y" hasownproperty="z"></a>'
+			'<a __proto__="x" constructor="y" hasownproperty="z"></a>',
 		);
 	});
 });
@@ -165,7 +165,7 @@ describe("Node mutation", () => {
 		head.prepend(scripts);
 		expect(scripts[0].parent).toBe(head);
 		expect(render(root)).toBe(
-			'<head><script src="a"></script><script src="b"></script><title>t</title></head>'
+			'<head><script src="a"></script><script src="b"></script><title>t</title></head>',
 		);
 	});
 
@@ -191,7 +191,7 @@ describe("Scramjet parser options", () => {
 	it("startingForeignContext parses as though inside svg or math", () => {
 		// in HTML, the self-closing slash on a non-void element is ignored
 		expect(html("<clippath/><script>a</script>")).toBe(
-			"<clippath><script>a</script></clippath>"
+			"<clippath><script>a</script></clippath>",
 		);
 		const svg = parseDocument("<clippath/><script><b>x</b></script>", {
 			startingForeignContext: "svg",
@@ -274,7 +274,7 @@ describe("Scramjet parser options", () => {
 		]);
 		// in XML they're ordinary end tags
 		expect(
-			shape(parseDocument("<svg><g></p></g></svg>", { xmlMode: true }))
+			shape(parseDocument("<svg><g></p></g></svg>", { xmlMode: true })),
 		).toEqual([["svg", {}, [["g", {}, []]]]]);
 	});
 });

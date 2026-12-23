@@ -33,7 +33,7 @@ export function hdrTest(props: {
 							"access-control-allow-origin": "*",
 						});
 						res.end(
-							JSON.stringify((globalThis as any)["__log_" + props.name] || [])
+							JSON.stringify((globalThis as any)["__log_" + props.name] || []),
 						);
 						return;
 					}
@@ -51,7 +51,7 @@ export function hdrTest(props: {
 				server.listen(0, () => {
 					test.port = (server.address() as AddressInfo).port;
 					resolve();
-				})
+				}),
 			);
 		},
 		async stop() {
@@ -131,7 +131,7 @@ runTest(async () => {
 
 const NONCE_PAGE = page(
 	`<meta name="csp-nonce" content="abc"><meta property="csp-nonce" nonce="abc"><style nonce="abc">.x{}</style><link rel="stylesheet" nonce="abc" href="data:text/css,.y{}">`,
-	`<script nonce="abc" src="/ext.js"></script><script nonce="abc" data-x="1">${nonceJs}</script>`
+	`<script nonce="abc" src="/ext.js"></script><script nonce="abc" data-x="1">${nonceJs}</script>`,
 );
 const EXT = `window.__ext = document.currentScript.nonce; window.__extAttr = document.currentScript.getAttribute("nonce");`;
 

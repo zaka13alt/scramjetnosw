@@ -18,10 +18,10 @@ const mk = (name: string, steps: string) =>
 				const p = find(r, (x) => x.landed);
 				expect(
 					loads === 1,
-					`page reloaded (${loads} GETs) hash=${p.hash} n=${p.n}`
+					`page reloaded (${loads} GETs) hash=${p.hash} n=${p.n}`,
 				);
 				expect(p.hc >= 1, "hashchange " + p.hc);
-			}
+			},
 		),
 	});
 const w = "await new Promise(r => setTimeout(r, 300));";
@@ -29,14 +29,14 @@ export default [
 	mk("rv4-hash2-click-first", `document.getElementById("a2").click();`),
 	mk(
 		"rv4-hash2-set-then-click",
-		`location.hash = "h1"; ${w} document.getElementById("a2").click();`
+		`location.hash = "h1"; ${w} document.getElementById("a2").click();`,
 	),
 	mk(
 		"rv4-hash2-set-then-href",
-		`location.hash = "h1"; ${w} location.href = "#h3";`
+		`location.hash = "h1"; ${w} location.href = "#h3";`,
 	),
 	mk(
 		"rv4-hash2-click-created",
-		`const a = document.createElement("a"); a.href = "#h9"; document.body.append(a); a.click();`
+		`const a = document.createElement("a"); a.href = "#h9"; document.body.append(a); a.click();`,
 	),
 ];

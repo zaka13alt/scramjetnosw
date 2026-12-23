@@ -3,7 +3,7 @@ import { serverTest } from "../../../testcommon.ts";
 const page = (
 	map: object,
 	body: string,
-	prelude = ""
+	prelude = "",
 ) => `<!DOCTYPE html><html><head>
 <script type="importmap">${JSON.stringify(map)}</script>
 </head><body><script type="module">
@@ -31,7 +31,7 @@ const T = (name: string, map: object, body: string, prelude = "") =>
 					});
 					if (path === "/lib/dep.js")
 						res.end(
-							`export const d = "dep"; export const meta = import.meta.url;`
+							`export const d = "dep"; export const meta = import.meta.url;`,
 						);
 					else if (path === "/scoped/inner.js")
 						res.end(`export const load = () => import("util");`);
@@ -55,7 +55,7 @@ export default [
 			},
 		},
 		`assertEqual(staticV, "mod:/app.js");`,
-		`import { v as staticV } from "app";`
+		`import { v as staticV } from "app";`,
 	),
 	T(
 		"rv5-importmap-parser-dynamic-bare",
@@ -64,7 +64,7 @@ export default [
 				app: "/app.js",
 			},
 		},
-		`const m = await import("app"); assertEqual(m.v, "mod:/app.js");`
+		`const m = await import("app"); assertEqual(m.v, "mod:/app.js");`,
 	),
 	T(
 		"rv5-importmap-parser-dynamic-prefix",
@@ -73,7 +73,7 @@ export default [
 				"lib/": "/lib/",
 			},
 		},
-		`const m = await import("lib/dep.js"); assertEqual(m.d, "dep"); assertEqual(m.meta, location.origin + "/lib/dep.js", "import.meta.url");`
+		`const m = await import("lib/dep.js"); assertEqual(m.d, "dep"); assertEqual(m.meta, location.origin + "/lib/dep.js", "import.meta.url");`,
 	),
 	T(
 		"rv5-importmap-parser-dynamic-absolute-address",
@@ -82,7 +82,7 @@ export default [
 				app: "http://localhost:" + "PORT_PLACEHOLDER" + "/app.js",
 			},
 		},
-		`/* absolute address pointing at test server itself is filled at runtime below */ assert(true);`
+		`/* absolute address pointing at test server itself is filled at runtime below */ assert(true);`,
 	),
 	T(
 		"rv5-importmap-parser-dynamic-scopes",
@@ -97,7 +97,7 @@ export default [
 			},
 		},
 		`const top = await import("util"); assertEqual(top.which, "a", "top-level");
-		 const inner = await import("/scoped/inner.js"); const s = await inner.load(); assertEqual(s.which, "b", "scoped");`
+		 const inner = await import("/scoped/inner.js"); const s = await inner.load(); assertEqual(s.which, "b", "scoped");`,
 	),
 	T(
 		"rv5-importmap-parser-unmapped-relative-still-works",
@@ -107,7 +107,7 @@ export default [
 			},
 		},
 		`const m = await import("./other.js"); assertEqual(m.v, "mod:/other.js");
-		 const m2 = await import(location.origin + "/abs.js"); assertEqual(m2.v, "mod:/abs.js");`
+		 const m2 = await import(location.origin + "/abs.js"); assertEqual(m2.v, "mod:/abs.js");`,
 	),
 	T(
 		"rv5-importmap-parser-dynamic-bare-from-module",
@@ -116,6 +116,6 @@ export default [
 				util: "/util-a.js",
 			},
 		},
-		`const inner = await import("/scoped/inner.js"); const s = await inner.load(); assertEqual(s.which, "a", "bare import() from inside a module file");`
+		`const inner = await import("/scoped/inner.js"); const s = await inner.load(); assertEqual(s.which, "a", "bare import() from inside a module file");`,
 	),
 ];

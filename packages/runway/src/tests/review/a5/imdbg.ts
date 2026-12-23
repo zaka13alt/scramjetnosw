@@ -53,7 +53,7 @@ export default [
 					.find((f: any) => decodeURIComponent(f.url()).includes("inner.html"));
 				const res = fr
 					? await fr.evaluate(
-							`Promise.all([window.__r, [...document.querySelectorAll("script")].filter(s => s.type === "importmap").map(s => s.textContent)])`
+							`Promise.all([window.__r, [...document.querySelectorAll("script")].filter(s => s.type === "importmap").map(s => s.textContent)])`,
 						)
 					: "no frame";
 				console.log("IMDBG " + JSON.stringify(res) + "\n" + log.join("\n"));

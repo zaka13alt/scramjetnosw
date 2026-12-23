@@ -42,7 +42,7 @@ for (const name of ["lib.dom.d.ts", "lib.webworker.d.ts"]) {
 	const source = ts.createSourceFile(
 		file,
 		ts.sys.readFile(file),
-		ts.ScriptTarget.Latest
+		ts.ScriptTarget.Latest,
 	);
 	for (const node of source.statements) {
 		if (!ts.isInterfaceDeclaration(node)) continue;
@@ -76,7 +76,7 @@ function nativeMember(iface, property, seen = new Set()) {
 				!ts.isLiteralTypeNode(member.type)
 			) {
 				const readonly = member.modifiers?.some(
-					(m) => m.kind === ts.SyntaxKind.ReadonlyKeyword
+					(m) => m.kind === ts.SyntaxKind.ReadonlyKeyword,
 				);
 
 				return readonly ? "getter" : "accessor";
@@ -88,7 +88,7 @@ function nativeMember(iface, property, seen = new Set()) {
 				const kind = nativeMember(
 					parent.expression.getText(source),
 					property,
-					seen
+					seen,
 				);
 				if (kind) return kind;
 			}
@@ -347,10 +347,10 @@ const brandCheckPlugin = {
 						const out = reachedSegments(
 							codePath,
 							frame.marked,
-							frame.catchEntries
+							frame.catchEntries,
 						);
 						const escapes = codePath.returnedSegments.filter(
-							(segment) => segment.reachable && out.get(segment.id) !== true
+							(segment) => segment.reachable && out.get(segment.id) !== true,
 						);
 						if (escapes.length === 0) return;
 

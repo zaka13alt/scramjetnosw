@@ -9,7 +9,7 @@ const PNG =
 function routesTest(
 	name: string,
 	routes: Record<string, string>,
-	timeoutMs = 60000
+	timeoutMs = 60000,
 ) {
 	const t = serverTest({
 		name,
@@ -29,7 +29,7 @@ function routesTest(
 				});
 				res.end(
 					body ??
-						`<!doctype html><title>404</title><script>window.LEAF="404:${"${path}"}"</script>404`
+						`<!doctype html><title>404</title><script>window.LEAF="404:${"${path}"}"</script>404`,
 				);
 			});
 		},
@@ -74,13 +74,13 @@ runTest(async () => {
 			Object.entries(REFRESH).map(([k, js]) => [
 				`/r-${k}.html`,
 				`<!doctype html><head></head><body>r-${k}<script>window.LEAF="r-${k}"; const m = document.createElement("meta"); ${js}</script></body>`,
-			])
+			]),
 		),
 		...Object.fromEntries(
 			["a", "b", "c", "d", "e", "f", "g", "h", "h2", "i", "j", "k"].map((k) => [
 				`/landed-${k}.html`,
 				leaf("landed-" + k),
-			])
+			]),
 		),
 	}),
 

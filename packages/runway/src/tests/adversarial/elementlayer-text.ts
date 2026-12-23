@@ -9,7 +9,7 @@ import { basicTest } from "../../testcommon.ts";
 const asciiJSON = (value: unknown) =>
 	JSON.stringify(value).replace(
 		/[\u0080-\uffff]/g,
-		(c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0")
+		(c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
 	);
 
 /* eslint-disable quotes -- browser snippets are clearer as template literals */
@@ -138,28 +138,28 @@ export default [
 
 	differential(
 		"script-text-set",
-		`const s = mk(); s.text = SRC; return reads(s);`
+		`const s = mk(); s.text = SRC; return reads(s);`,
 	),
 	differential(
 		"script-textcontent-set",
-		`const s = mk(); s.textContent = SRC; return reads(s);`
+		`const s = mk(); s.textContent = SRC; return reads(s);`,
 	),
 	differential(
 		"script-innertext-set",
-		`const s = mk(); s.innerText = SRC; return reads(s);`
+		`const s = mk(); s.innerText = SRC; return reads(s);`,
 	),
 	// the native innerText setter turns line breaks into <br> - on a script too?
 	differential(
 		"script-innertext-set-newlines",
-		`const s = mk(); s.innerText = "a = 1;\\nb = location;\\r\\nc = 2;"; return reads(s);`
+		`const s = mk(); s.innerText = "a = 1;\\nb = location;\\r\\nc = 2;"; return reads(s);`,
 	),
 	differential(
 		"script-innerhtml-set",
-		`const s = mk(); s.innerHTML = "var x = '<b>&amp;</b>'; location;"; return reads(s);`
+		`const s = mk(); s.innerHTML = "var x = '<b>&amp;</b>'; location;"; return reads(s);`,
 	),
 	differential(
 		"script-sethtmlunsafe",
-		`const s = mk(); s.setHTMLUnsafe("var x = '<i>&lt;</i>'; location;"); return reads(s);`
+		`const s = mk(); s.setHTMLUnsafe("var x = '<i>&lt;</i>'; location;"); return reads(s);`,
 	),
 	differential(
 		"script-null-writes",
@@ -172,7 +172,7 @@ export default [
 			s.text = SRC; s.firstChild.data = null; out.dataNull = reads(s);
 			s.text = SRC; s.firstChild.nodeValue = null; out.nodeValueNull = reads(s);
 			return out;
-		`
+		`,
 	),
 	differential(
 		"script-insertadjacenttext-inside",
@@ -181,7 +181,7 @@ export default [
 			s.insertAdjacentText("afterbegin", "location;");
 			s.insertAdjacentText("beforeend", "b = 2;");
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-insertadjacenttext-around-child",
@@ -191,7 +191,7 @@ export default [
 			span.insertAdjacentText("beforebegin", "location;");
 			span.insertAdjacentText("afterend", "c;");
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-insertadjacenthtml-inside",
@@ -200,7 +200,7 @@ export default [
 			s.insertAdjacentHTML("afterbegin", "/*<i>*/location;");
 			s.insertAdjacentHTML("beforeend", "/*&amp;*/b = 2;");
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-insertadjacenthtml-around-child",
@@ -210,15 +210,15 @@ export default [
 			span.insertAdjacentHTML("beforebegin", "/*<b>*/location;");
 			span.insertAdjacentHTML("afterend", "c;");
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-append-strings",
-		`const s = mk(); s.append("a = location;", "b = 1;"); s.append("c = 2;"); return reads(s);`
+		`const s = mk(); s.append("a = location;", "b = 1;"); s.append("c = 2;"); return reads(s);`,
 	),
 	differential(
 		"script-prepend-strings",
-		`const s = mk(); s.text = "c = 2;"; s.prepend("a = location;", "b = 1;"); return reads(s);`
+		`const s = mk(); s.text = "c = 2;"; s.prepend("a = location;", "b = 1;"); return reads(s);`,
 	),
 	differential(
 		"script-replacechildren",
@@ -229,7 +229,7 @@ export default [
 			s.replaceChildren(document.createTextNode("c = top;")); out.node = reads(s);
 			s.replaceChildren(); out.empty = reads(s);
 			return out;
-		`
+		`,
 	),
 	differential(
 		"script-append-fragment",
@@ -239,7 +239,7 @@ export default [
 			f.append("a = location;", mk("span"), "b = parent;");
 			s.append(f);
 			return { script: reads(s), fragmentChildren: f.childNodes.length };
-		`
+		`,
 	),
 	differential(
 		"script-appendchild-insertbefore",
@@ -249,7 +249,7 @@ export default [
 			s.insertBefore(document.createTextNode("b = 1;"), a);
 			s.insertBefore(document.createTextNode("c = 2;"), null);
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-replacechild",
@@ -257,7 +257,7 @@ export default [
 			const s = mk(); s.append("a = location;", "b = 1;");
 			const old = s.replaceChild(document.createTextNode("c = top;"), s.firstChild);
 			return { script: reads(s), old: charData(old) };
-		`
+		`,
 	),
 	differential(
 		"script-removechild",
@@ -265,7 +265,7 @@ export default [
 			const s = mk(); s.append("a = location;", "b = 1;", "c = 2;");
 			const gone = s.removeChild(s.childNodes[1]);
 			return { script: reads(s), gone: charData(gone) };
-		`
+		`,
 	),
 	differential(
 		"script-text-remove",
@@ -273,7 +273,7 @@ export default [
 			const s = mk(); s.append("a = location;", "b = 1;");
 			const t = s.firstChild; t.remove();
 			return { script: reads(s), gone: charData(t) };
-		`
+		`,
 	),
 	differential(
 		"script-chardata-before-after-replacewith",
@@ -286,7 +286,7 @@ export default [
 			s.append(n);
 			n.replaceWith("f = 3;", "g = location.href;");
 			return { script: reads(s), replaced: charData(n) };
-		`
+		`,
 	),
 	differential(
 		"script-element-before-after-replacewith",
@@ -297,7 +297,7 @@ export default [
 			a.after("y = 1;");
 			b.replaceWith("z = top;");
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-child-outerhtml-set",
@@ -306,7 +306,7 @@ export default [
 			s.append("a = 1;", span);
 			span.outerHTML = "/*<b>*/ location;";
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-child-outertext-set",
@@ -315,7 +315,7 @@ export default [
 			s.append("a = 1;", span);
 			span.outerText = "location;";
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-chardata-setters",
@@ -327,7 +327,7 @@ export default [
 			t.nodeValue = "c = top;"; out.nodeValue = reads(s);
 			t.textContent = "d = parent;"; out.textContent = reads(s);
 			return out;
-		`
+		`,
 	),
 	differential(
 		"script-chardata-mutators",
@@ -341,7 +341,7 @@ export default [
 			t.replaceData(0, 1, "zz"); out.replaceData = reads(s);
 			out.substringData = t.substringData(3, 6);
 			return out;
-		`
+		`,
 	),
 	differential(
 		"script-multiple-text-nodes",
@@ -350,7 +350,7 @@ export default [
 			for (const part of ["a = location;", " ", "b = top;", "", "c = 1;"]) s.appendChild(document.createTextNode(part));
 			s.childNodes[2].appendData(" /*x*/");
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-element-child-text",
@@ -359,7 +359,7 @@ export default [
 			span.textContent = "inner location";
 			s.append("a = 1;", span, "b = 2;");
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-splittext",
@@ -367,7 +367,7 @@ export default [
 			const s = mk(); s.text = "a = location; b = 1;";
 			const tail = s.firstChild.splitText(4);
 			return { script: reads(s), tail: charData(tail), same: tail === s.childNodes[1] };
-		`
+		`,
 	),
 	differential(
 		"script-normalize-self",
@@ -376,7 +376,7 @@ export default [
 			const second = s.childNodes[1];
 			s.normalize();
 			return { script: reads(s), second: charData(second), secondConnected: second.parentNode === s };
-		`
+		`,
 	),
 	differential(
 		"script-normalize-ancestor-element-between",
@@ -385,7 +385,7 @@ export default [
 			s.append("a = location;", mk("span"), "b = top;", "c = 1;");
 			d.normalize();
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-normalize-document",
@@ -394,7 +394,7 @@ export default [
 			s.append("a = location;", "b = top;");
 			document.normalize();
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"script-movebefore",
@@ -407,7 +407,7 @@ export default [
 			const r1 = { script: reads(s), div: d.textContent };
 			d.moveBefore(s.lastChild, null);
 			return { r1, script: reads(s), div: d.textContent, divHTML: d.innerHTML };
-		`
+		`,
 	),
 	differential(
 		"script-text-moved-out",
@@ -417,7 +417,7 @@ export default [
 			d.appendChild(s.lastChild);
 			d.append(s.firstChild);
 			return { script: reads(s), divText: d.textContent, divHTML: d.innerHTML, kids: kids(d) };
-		`
+		`,
 	),
 	// the old children a replace-all drops still carry their own data
 	differential(
@@ -428,7 +428,7 @@ export default [
 			s.textContent = "x = 1;";
 			const d = mk("div"); d.append(t);
 			return { before: charData(t), sub: t.substringData(0, 9), div: d.textContent };
-		`
+		`,
 	),
 	differential(
 		"script-old-child-after-replacechildren",
@@ -437,7 +437,7 @@ export default [
 			const [a, b] = s.childNodes;
 			s.replaceChildren();
 			return { a: charData(a), b: charData(b), aSub: probe(() => a.substringData(0, 20)) };
-		`
+		`,
 	),
 	differential(
 		"script-old-child-after-innerhtml",
@@ -447,11 +447,11 @@ export default [
 			s.innerHTML = "y = 2;";
 			const tail = probe(() => t.splitText(3).data);
 			return { t: charData(t), tail };
-		`
+		`,
 	),
 	differential(
 		"script-connected-reads",
-		`const s = mk(); s.text = SRC; conn(s); return { reads: reads(s), ran: typeof window.__eltext };`
+		`const s = mk(); s.text = SRC; conn(s); return { reads: reads(s), ran: typeof window.__eltext };`,
 	),
 	// a script shown with CSS has a rendered innerText
 	differential(
@@ -462,7 +462,7 @@ export default [
 			s.textContent = "a    b\\n\\n  c   location";
 			conn(s);
 			return { innerText: s.innerText, outerText: s.outerText, textContent: s.textContent };
-		`
+		`,
 	),
 
 	// --- offsets are into the page's text, not the rewritten text ----------
@@ -475,7 +475,7 @@ export default [
 			return [
 				[0, 100], [8, 0], [8, 5], [9, 1], [3, 2], [-1, 1], [0, 4294967295], [20, 0],
 			].map(([o, c]) => probe(() => t.substringData(o, c))).concat([t.length, s.text]);
-		`
+		`,
 	),
 	differential(
 		"offsets-replacedata",
@@ -486,7 +486,7 @@ export default [
 				out.push([probe(() => s.firstChild.replaceData(o, c, d)), s.text, s.firstChild.length]);
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"offsets-insertdata",
@@ -497,7 +497,7 @@ export default [
 				out.push([probe(() => s.firstChild.insertData(o, "X")), s.text]);
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"offsets-deletedata",
@@ -508,7 +508,7 @@ export default [
 				out.push([probe(() => s.firstChild.deleteData(o, c)), s.text]);
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"offsets-splittext",
@@ -520,7 +520,7 @@ export default [
 				out.push([typeof r === "string" ? r : r.data, s.childNodes.length, s.text, s.firstChild.data]);
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"offsets-second-child",
@@ -528,7 +528,7 @@ export default [
 			const s = mk(); s.append("a;", "location");
 			const t = s.childNodes[1];
 			return [t.length, probe(() => t.substringData(5, 10)), probe(() => t.substringData(9, 1)), probe(() => t.splitText(9)), s.text];
-		`
+		`,
 	),
 
 	// --- scripts whose text is not javascript -------------------------------
@@ -542,7 +542,7 @@ export default [
 			const r = reads(s);
 			s.append(" ");
 			return { r, exact: s.text === json + " ", parsed: JSON.parse(s.text) };
-		`
+		`,
 	),
 	differential(
 		"nonjs-text-plain",
@@ -550,7 +550,7 @@ export default [
 			const s = mk("script", { type: "text/plain" });
 			s.text = SRC; s.firstChild.appendData(" top;");
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"nonjs-template-markup",
@@ -558,7 +558,7 @@ export default [
 			const s = mk("script", { type: "text/x-template" });
 			s.innerHTML = '<div class="a" onclick="location = 1">{{ top }}</div>';
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"nonjs-importmap",
@@ -567,7 +567,7 @@ export default [
 			const s = mk("script", { type: "importmap" });
 			s.textContent = map;
 			return { reads: reads(s), exact: s.text === map };
-		`
+		`,
 	),
 	differential(
 		"nonjs-module",
@@ -575,7 +575,7 @@ export default [
 			const s = mk("script", { type: "module" });
 			s.text = "import.meta; export const a = location.href;";
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"nonjs-type-variants",
@@ -589,7 +589,7 @@ export default [
 				out[JSON.stringify(attrs)] = { text: s.text, textContent: s.textContent, kids: kids(s) };
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"nonjs-type-changed-after-text",
@@ -598,7 +598,7 @@ export default [
 			const b = mk("script", { type: "application/json" }); b.text = SRC; b.removeAttribute("type"); b.append(" top;");
 			const c = mk("script", { type: "text/plain" }); c.text = SRC; c.setAttribute("type", "module"); c.firstChild.appendData("//");
 			return { a: reads(a), b: reads(b), c: reads(c) };
-		`
+		`,
 	),
 
 	// --- styles --------------------------------------------------------------
@@ -612,7 +612,7 @@ export default [
 			const r = reads(s);
 			conn(s);
 			return { r, exact: s.textContent === css, connected: reads(s), rules: s.sheet && s.sheet.cssRules.length };
-		`
+		`,
 	),
 	differential(
 		"style-write-paths",
@@ -628,7 +628,7 @@ export default [
 			s.setHTMLUnsafe(css); out.setHTMLUnsafe = reads(s);
 			s.insertAdjacentText("afterbegin", "@import 'e.css';"); out.insertAdjacentText = reads(s);
 			return out;
-		`
+		`,
 	),
 	differential(
 		"style-multiple-children-and-offsets",
@@ -637,7 +637,7 @@ export default [
 			s.append("a { background: url(https://example.test/long/path.png) }", "b {}");
 			const t = s.firstChild;
 			return { reads: reads(s), len: t.length, sub: probe(() => t.substringData(50, 100)), oob: probe(() => t.substringData(t.data.length + 1, 1)) };
-		`
+		`,
 	),
 	differential(
 		"style-sethtml",
@@ -648,7 +648,7 @@ export default [
 			const sc = mk();
 			sc.setHTML("location");
 			return { style: reads(s), script: reads(sc) };
-		`
+		`,
 	),
 
 	// --- SVG script and style, CDATA -----------------------------------------
@@ -660,7 +660,7 @@ export default [
 			s.textContent = "var a = location; if (1 < 2 && 3 > 2) {}";
 			s.append(" top;");
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"svg-style-text",
@@ -668,7 +668,7 @@ export default [
 			const s = svgEl("style");
 			s.textContent = ".a { fill: url(#g) } .b { background: url(/x.png) } /* < & */";
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"svg-script-cdata-xml",
@@ -679,11 +679,11 @@ export default [
 			const r = { text: s.textContent, data: c.data, length: c.length, xml: new XMLSerializer().serializeToString(s) };
 			const imported = document.importNode(s, true);
 			return { r, imported: { textContent: imported.textContent, first: charData(imported.firstChild) } };
-		`
+		`,
 	),
 	differential(
 		"cdata-in-html-document",
-		`return probe(() => document.createCDATASection("x"));`
+		`return probe(() => document.createCDATASection("x"));`,
 	),
 
 	// --- unicode, recorded through base64 ------------------------------------
@@ -695,7 +695,7 @@ export default [
 			const s = mk(); s.text = src;
 			const c = s.cloneNode(true);
 			return { text: s.text === src, clone: c.text === src, cloneLen: c.firstChild.length, outer: c.outerHTML.includes("\\ud83d\\ude00") };
-		`
+		`,
 	),
 	differential(
 		"unicode-lone-surrogate",
@@ -709,7 +709,7 @@ export default [
 				cloneCodes: [...c.text].map((ch) => ch.codePointAt(0)).filter((n) => n > 127),
 				cloneLength: c.firstChild.length,
 			};
-		`
+		`,
 	),
 	differential(
 		"unicode-nul-crlf",
@@ -718,18 +718,18 @@ export default [
 			const s = mk(); s.text = src;
 			const c = s.cloneNode(true);
 			return { text: JSON.stringify(s.text), clone: JSON.stringify(c.text), len: s.firstChild.length, cloneLen: c.firstChild.length };
-		`
+		`,
 	),
 
 	// --- clones and imports ----------------------------------------------------
 
 	differential(
 		"clone-single-child",
-		`const s = mk(); s.text = SRC; return reads(s.cloneNode(true));`
+		`const s = mk(); s.text = SRC; return reads(s.cloneNode(true));`,
 	),
 	differential(
 		"clone-multiple-children",
-		`const s = mk(); s.append("a = location;", "b = top;"); return reads(s.cloneNode(true));`
+		`const s = mk(); s.append("a = location;", "b = top;"); return reads(s.cloneNode(true));`,
 	),
 	differential(
 		"clone-after-chardata-edit",
@@ -737,11 +737,11 @@ export default [
 			const s = mk(); s.text = "a = location;";
 			s.firstChild.insertData(0, "top; ");
 			return reads(s.cloneNode(true));
-		`
+		`,
 	),
 	differential(
 		"clone-shallow",
-		`const s = mk(); s.text = SRC; const c = s.cloneNode(false); const out = reads(c); c.text = "b = 1;"; return [out, reads(c)];`
+		`const s = mk(); s.text = SRC; const c = s.cloneNode(false); const out = reads(c); c.text = "b = 1;"; return [out, reads(c)];`,
 	),
 	differential(
 		"clone-container",
@@ -751,11 +751,11 @@ export default [
 			d.append("x", s, st, "y");
 			const c = d.cloneNode(true);
 			return { textContent: c.textContent, innerHTML: c.innerHTML, script: reads(c.children[0]), style: reads(c.children[1]) };
-		`
+		`,
 	),
 	differential(
 		"clone-style",
-		`const s = mk("style"); s.append(".a { background: url(/x.png) }", ".b {}"); return reads(s.cloneNode(true));`
+		`const s = mk("style"); s.append(".a { background: url(/x.png) }", ".b {}"); return reads(s.cloneNode(true));`,
 	),
 	differential(
 		"import-node",
@@ -765,11 +765,11 @@ export default [
 			const i = doc.importNode(s, true);
 			const a = doc.adoptNode(s.cloneNode(true));
 			return { imported: reads(i), adopted: reads(a) };
-		`
+		`,
 	),
 	differential(
 		"clone-text-child-alone",
-		`const s = mk(); s.text = SRC; return charData(s.firstChild.cloneNode());`
+		`const s = mk(); s.text = SRC; return charData(s.firstChild.cloneNode());`,
 	),
 
 	// --- ancestors, fragments, traversal, serialization ---------------------
@@ -782,7 +782,7 @@ export default [
 			p.lastChild.append("q = top;");
 			d.append("x", s, p, st, "y");
 			return { textContent: d.textContent, innerHTML: d.innerHTML, getHTML: d.getHTML(), outerHTML: d.outerHTML };
-		`
+		`,
 	),
 	differential(
 		"ancestor-innertext-connected",
@@ -790,7 +790,7 @@ export default [
 			const d = conn(mk("div")); const s = mk("script", { type: "text/x-inert" });
 			s.text = SRC; d.append("before ", s, " after");
 			return { innerText: d.innerText, outerText: d.outerText, textContent: d.textContent };
-		`
+		`,
 	),
 	differential(
 		"fragment-textcontent",
@@ -799,7 +799,7 @@ export default [
 			s.append("a = location;", "b = 1;");
 			f.append("x", s, "y");
 			return { textContent: f.textContent, script: reads(f.childNodes[1]) };
-		`
+		`,
 	),
 	differential(
 		"body-textcontent-includes-source",
@@ -809,7 +809,7 @@ export default [
 			const all = document.body.textContent;
 			const doc = document.documentElement.textContent;
 			return [all.slice(all.indexOf("/*MARK*/"), all.indexOf("/*END*/") + 7), doc.includes("/*MARK*/a = location;b = top;/*END*/")];
-		`
+		`,
 	),
 	differential(
 		"body-textcontent-ran-script",
@@ -817,7 +817,7 @@ export default [
 			const s = mk(); s.text = "/*MARK*/var __q = location.href;/*END*/"; conn(s);
 			const all = document.body.textContent;
 			return all.slice(all.indexOf("/*MARK*/"), all.indexOf("/*END*/") + 7);
-		`
+		`,
 	),
 	differential(
 		"treewalker-text",
@@ -828,7 +828,7 @@ export default [
 			const out = [];
 			while (w.nextNode()) out.push([w.currentNode.data, w.currentNode.nodeValue, w.currentNode.textContent]);
 			return out;
-		`
+		`,
 	),
 	differential(
 		"nodeiterator-text",
@@ -840,7 +840,7 @@ export default [
 			const out = [];
 			for (let n; (n = it.nextNode()); ) out.push([n.data, n.length, n.wholeText]);
 			return out;
-		`
+		`,
 	),
 	differential(
 		"xmlserializer",
@@ -849,7 +849,7 @@ export default [
 			const d = mk("div"); d.append(s);
 			const x = new XMLSerializer();
 			return { script: x.serializeToString(s), div: x.serializeToString(d), text: x.serializeToString(s.firstChild) };
-		`
+		`,
 	),
 	differential(
 		"parsed-script-innerhtml",
@@ -860,7 +860,7 @@ export default [
 			const before = { script: reads(s), style: reads(st) };
 			s.append("b = top;"); s.firstChild.appendData("//x");
 			return { before, after: reads(s), divText: d.textContent };
-		`
+		`,
 	),
 	differential(
 		"parsed-script-template",
@@ -869,7 +869,7 @@ export default [
 			t.innerHTML = "<script>var a = location;<\\/script><div><script>b = top;<\\/script></div>";
 			const s = t.content.firstChild;
 			return { script: reads(s), content: t.content.textContent, html: t.innerHTML, clone: reads(s.cloneNode(true)) };
-		`
+		`,
 	),
 	differential(
 		"parsed-script-domparser",
@@ -877,7 +877,7 @@ export default [
 			const doc = new DOMParser().parseFromString("<script>var a = location;<\\/script><p>x</p>", "text/html");
 			const s = doc.querySelector("script");
 			return { script: reads(s), body: doc.body.textContent, head: doc.head.textContent };
-		`
+		`,
 	),
 
 	// --- ranges ----------------------------------------------------------------
@@ -889,7 +889,7 @@ export default [
 			d.append("x", s, "y");
 			const r = document.createRange(); r.setStart(s.firstChild, 2); r.setEnd(s.lastChild, 3);
 			return { script: rangeOver(s).toString(), div: rangeOver(d).toString(), partial: r.toString() };
-		`
+		`,
 	),
 	differential(
 		"range-insertnode-split",
@@ -898,7 +898,7 @@ export default [
 			const r = document.createRange(); r.setStart(s.firstChild, 4); r.collapse(true);
 			r.insertNode(document.createTextNode("top, "));
 			return { script: reads(s), range: [r.startOffset, r.endOffset, r.collapsed, r.startContainer === s.firstChild, r.endContainer === s] };
-		`
+		`,
 	),
 	differential(
 		"range-insertnode-element-start",
@@ -908,7 +908,7 @@ export default [
 			const f = document.createDocumentFragment(); f.append("c = top;", "d;");
 			r.insertNode(f);
 			return { script: reads(s), range: [r.startOffset, r.endOffset] };
-		`
+		`,
 	),
 	differential(
 		"range-insertnode-errors",
@@ -916,7 +916,7 @@ export default [
 			const s = mk(); s.text = "location";
 			const r = document.createRange(); r.setStart(s.firstChild, 2);
 			return [probe(() => r.insertNode(s.firstChild)), probe(() => r.insertNode(s)), probe(() => r.insertNode(document)), s.text, s.childNodes.length];
-		`
+		`,
 	),
 	differential(
 		"range-surroundcontents-detached",
@@ -926,7 +926,7 @@ export default [
 			const s = mk(); s.text = "old;";
 			r.surroundContents(s);
 			return { script: reads(s), div: d.innerHTML, divText: d.textContent, range: r.toString() };
-		`
+		`,
 	),
 	differential(
 		"range-surroundcontents-into-script-text",
@@ -935,7 +935,7 @@ export default [
 			const r = document.createRange(); r.setStart(s.firstChild, 4); r.setEnd(s.firstChild, 12);
 			const res = probe(() => r.surroundContents(mk("span")));
 			return { res, script: reads(s) };
-		`
+		`,
 	),
 	differential(
 		"range-deletecontents",
@@ -944,7 +944,7 @@ export default [
 			const r = document.createRange(); r.setStart(s.firstChild, 4); r.setEnd(s.firstChild, 14);
 			r.deleteContents();
 			return reads(s);
-		`
+		`,
 	),
 	differential(
 		"range-extractcontents",
@@ -953,7 +953,7 @@ export default [
 			const r = document.createRange(); r.setStart(s.firstChild, 4); r.setEnd(s.lastChild, 4);
 			const f = r.extractContents();
 			return { fragment: f.textContent, fragmentKids: [...f.childNodes].map(charData), script: reads(s) };
-		`
+		`,
 	),
 	differential(
 		"range-clonecontents",
@@ -963,22 +963,22 @@ export default [
 			const f = r.cloneContents();
 			const whole = rangeOver(s).cloneContents();
 			return { fragment: f.textContent, whole: whole.textContent, script: reads(s) };
-		`
+		`,
 	),
 
 	// --- execution: when a script runs, and how often ------------------------
 
 	differential(
 		"exec-inserted-with-text",
-		`const s = mk(); s.text = CNT; conn(s); const a = window.__n; conn(s); return [a, window.__n];`
+		`const s = mk(); s.text = CNT; conn(s); const a = window.__n; conn(s); return [a, window.__n];`,
 	),
 	differential(
 		"exec-connected-empty-then-append",
-		`const s = conn(mk()); const a = window.__n; s.append(CNT); const b = window.__n; s.append(CNT); return [a, b, window.__n, s.text];`
+		`const s = conn(mk()); const a = window.__n; s.append(CNT); const b = window.__n; s.append(CNT); return [a, b, window.__n, s.text];`,
 	),
 	differential(
 		"exec-connected-empty-then-text",
-		`const s = conn(mk()); s.text = CNT; const a = window.__n; s.text = CNT + CNT; return [a, window.__n];`
+		`const s = conn(mk()); s.text = CNT; const a = window.__n; s.text = CNT + CNT; return [a, window.__n];`,
 	),
 	differential(
 		"exec-connected-empty-write-paths",
@@ -1011,7 +1011,7 @@ export default [
 				out[k] = [a, window.__n, s.text];
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"exec-chardata-writes-do-not-prepare",
@@ -1036,7 +1036,7 @@ export default [
 				out[k] = [a, b, window.__n];
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"exec-started-script-no-rerun",
@@ -1050,15 +1050,15 @@ export default [
 			s.normalize(); steps.push(window.__n);
 			s.remove(); document.body.append(s); steps.push(window.__n);
 			return steps;
-		`
+		`,
 	),
 	differential(
 		"exec-whitespace-script-starts",
-		`const s = mk(); s.text = "  \\n "; conn(s); s.append(CNT); return [window.__n || 0, s.text];`
+		`const s = mk(); s.text = "  \\n "; conn(s); s.append(CNT); return [window.__n || 0, s.text];`,
 	),
 	differential(
 		"exec-element-child-only",
-		`const s = mk(); s.append(mk("span")); conn(s); const a = window.__n || 0; s.append(CNT); return [a, window.__n || 0];`
+		`const s = mk(); s.append(mk("span")); conn(s); const a = window.__n || 0; s.append(CNT); return [a, window.__n || 0];`,
 	),
 	differential(
 		"exec-removal-does-not-prepare",
@@ -1068,7 +1068,7 @@ export default [
 			s.removeChild(s.firstChild); const b = window.__n || 0;
 			s.append(CNT);
 			return [a, b, window.__n || 0];
-		`
+		`,
 	),
 	differential(
 		"exec-clone-of-started",
@@ -1077,7 +1077,7 @@ export default [
 			const c = s.cloneNode(true); conn(c);
 			const d = mk(); d.text = CNT; const e = d.cloneNode(true); conn(e);
 			return [window.__n, c.text, e.text];
-		`
+		`,
 	),
 	differential(
 		"exec-innerhtml-scripts-do-not-run",
@@ -1089,7 +1089,7 @@ export default [
 			const b = window.__n || 0;
 			const c = s.cloneNode(true); conn(c);
 			return [a, b, window.__n || 0, s.text];
-		`
+		`,
 	),
 	differential(
 		"exec-contextual-fragment-runs",
@@ -1098,7 +1098,7 @@ export default [
 			const s = f.firstChild; const t = s.text;
 			conn(f.firstChild);
 			return [window.__n || 0, t, s.text];
-		`
+		`,
 	),
 	differential(
 		"exec-template-script",
@@ -1108,7 +1108,7 @@ export default [
 			const a = window.__n || 0;
 			const s = document.importNode(t.content, true).firstChild; conn(s);
 			return [a, window.__n || 0, s.text];
-		`
+		`,
 	),
 	differential(
 		"exec-other-document",
@@ -1121,7 +1121,7 @@ export default [
 			const s2 = doc.createElement("script"); s2.text = CNT;
 			conn(s2);
 			return [a, window.__n || 0, s.text, s2.text];
-		`
+		`,
 	),
 	differential(
 		"exec-currentscript",
@@ -1131,7 +1131,7 @@ export default [
 			s.text = "window.__cs = { same: document.currentScript === window.__s, text: document.currentScript.text, textContent: document.currentScript.textContent, innerHTML: document.currentScript.innerHTML, len: document.currentScript.firstChild.length, kids: document.currentScript.childNodes.length }; /* location */";
 			conn(s);
 			return window.__cs;
-		`
+		`,
 	),
 	differential(
 		"exec-currentscript-two-parts",
@@ -1141,7 +1141,7 @@ export default [
 			f.append("window.__cs = [document.currentScript === window.__s, document.currentScript.text, document.currentScript.childNodes.length];", " /* location */");
 			s.append(f);
 			return window.__cs;
-		`
+		`,
 	),
 	differential(
 		"exec-errors",
@@ -1153,7 +1153,7 @@ export default [
 			const c = mk(); c.text = "undefinedFunctionName_eltext();"; conn(c);
 			window.onerror = null;
 			return got;
-		`
+		`,
 	),
 	differential(
 		"exec-async-defer-inline",
@@ -1167,7 +1167,7 @@ export default [
 				out.push([JSON.stringify(attrs), a, window.__n]);
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"exec-order",
@@ -1179,7 +1179,7 @@ export default [
 			cleanup.push(a, b);
 			const c = conn(mk()); c.append("window.__order.push('c');");
 			return window.__order;
-		`
+		`,
 	),
 	// a script whose type is not javascript is not started, so changing its
 	// type and inserting a child runs what it holds
@@ -1194,7 +1194,7 @@ export default [
 			const c = window.__n || 0;
 			s.append(CNT);
 			return [a, b, c, window.__n || 0, s.text];
-		`
+		`,
 	),
 	differential(
 		"exec-type-changed-then-connect",
@@ -1203,7 +1203,7 @@ export default [
 			s.type = "text/javascript";
 			conn(s);
 			return [window.__n || 0, s.text];
-		`
+		`,
 	),
 	differential(
 		"exec-movebefore",
@@ -1215,7 +1215,7 @@ export default [
 			const s2 = mk(); s2.text = CNT; conn(s2); const d2 = conn(mk("div"));
 			d2.moveBefore(s2, null);
 			return [a, window.__n || 0];
-		`
+		`,
 	),
 	differential(
 		"exec-surroundcontents",
@@ -1224,7 +1224,7 @@ export default [
 			const s = mk();
 			rangeOver(d).surroundContents(s);
 			return [window.__n || 0, s.text, d.childNodes.length];
-		`
+		`,
 	),
 	differential(
 		"exec-shadow-root",
@@ -1233,7 +1233,7 @@ export default [
 			const s = mk(); root.append(s);
 			s.append(CNT);
 			return [window.__n || 0, s.text, root.textContent];
-		`
+		`,
 	),
 	differential(
 		"exec-svg-script",
@@ -1244,199 +1244,199 @@ export default [
 			const a = window.__n || 0;
 			s.append(CNT);
 			return [a, window.__n || 0, s.textContent];
-		`
+		`,
 	),
 
 	// --- mutation records ------------------------------------------------------
 
 	differential(
 		"mutations-textcontent",
-		`const s = mk(); s.text = "a = 1;"; return observe(s, () => { s.textContent = "b = location;"; });`
+		`const s = mk(); s.text = "a = 1;"; return observe(s, () => { s.textContent = "b = location;"; });`,
 	),
 	differential(
 		"mutations-append-string",
-		`const s = mk(); s.text = "a = 1;"; return observe(s, () => { s.append("b = location;"); });`
+		`const s = mk(); s.text = "a = 1;"; return observe(s, () => { s.append("b = location;"); });`,
 	),
 	differential(
 		"mutations-data",
-		`const s = mk(); s.text = "a = location;"; return observe(s, () => { s.firstChild.data = "b = top;"; });`
+		`const s = mk(); s.text = "a = location;"; return observe(s, () => { s.firstChild.data = "b = top;"; });`,
 	),
 	differential(
 		"mutations-appenddata-second-child",
-		`const s = mk(); s.append("a = location;", "b;"); return observe(s, () => { s.lastChild.appendData(" c = top;"); });`
+		`const s = mk(); s.append("a = location;", "b;"); return observe(s, () => { s.lastChild.appendData(" c = top;"); });`,
 	),
 	differential(
 		"mutations-connected-empty-append",
-		`const s = conn(mk()); return observe(s, () => { s.append("var __m = location.href;"); });`
+		`const s = conn(mk()); return observe(s, () => { s.append("var __m = location.href;"); });`,
 	),
 	differential(
 		"mutations-normalize",
-		`const s = mk(); s.append("a = location;", "b = top;"); return observe(s, () => { s.normalize(); });`
+		`const s = mk(); s.append("a = location;", "b = top;"); return observe(s, () => { s.normalize(); });`,
 	),
 	differential(
 		"mutations-splittext",
-		`const s = mk(); s.text = "a = location;"; return observe(s, () => { s.firstChild.splitText(4); });`
+		`const s = mk(); s.text = "a = location;"; return observe(s, () => { s.firstChild.splitText(4); });`,
 	),
 	differential(
 		"mutations-removechild",
-		`const s = mk(); s.append("a = location;", "b = top;"); return observe(s, () => { s.removeChild(s.firstChild); });`
+		`const s = mk(); s.append("a = location;", "b = top;"); return observe(s, () => { s.removeChild(s.firstChild); });`,
 	),
 	differential(
 		"mutations-style",
-		`const s = mk("style"); s.textContent = ".a{}"; return observe(s, () => { s.append(".b { background: url(/x.png) }"); s.firstChild.data = ".c{}"; });`
+		`const s = mk("style"); s.textContent = ".a{}"; return observe(s, () => { s.append(".b { background: url(/x.png) }"); s.firstChild.data = ".c{}"; });`,
 	),
 
 	// --- escapes: PAYLOAD must never run unrewritten ------------------------
 
 	escapeTest(
 		"text-then-connect",
-		`const script = mk(); script.text = "${PAYLOAD}"; document.body.append(script);`
+		`const script = mk(); script.text = "${PAYLOAD}"; document.body.append(script);`,
 	),
 	escapeTest(
 		"innertext-then-connect",
-		`const script = mk(); script.innerText = "${PAYLOAD}"; document.body.append(script);`
+		`const script = mk(); script.innerText = "${PAYLOAD}"; document.body.append(script);`,
 	),
 	escapeTest(
 		"innerhtml-then-connect",
-		`const script = mk(); script.innerHTML = "${PAYLOAD}"; document.body.append(script);`
+		`const script = mk(); script.innerHTML = "${PAYLOAD}"; document.body.append(script);`,
 	),
 	escapeTest(
 		"connected-empty-text",
-		`${EMPTY_CONNECTED} script.text = "${PAYLOAD}";`
+		`${EMPTY_CONNECTED} script.text = "${PAYLOAD}";`,
 	),
 	escapeTest(
 		"connected-empty-textcontent",
-		`${EMPTY_CONNECTED} script.textContent = "${PAYLOAD}";`
+		`${EMPTY_CONNECTED} script.textContent = "${PAYLOAD}";`,
 	),
 	escapeTest(
 		"connected-empty-innertext",
-		`${EMPTY_CONNECTED} script.innerText = "${PAYLOAD}";`
+		`${EMPTY_CONNECTED} script.innerText = "${PAYLOAD}";`,
 	),
 	escapeTest(
 		"connected-empty-innerhtml",
-		`${EMPTY_CONNECTED} script.innerHTML = "${PAYLOAD}";`
+		`${EMPTY_CONNECTED} script.innerHTML = "${PAYLOAD}";`,
 	),
 	escapeTest(
 		"connected-empty-sethtmlunsafe",
-		`${EMPTY_CONNECTED} script.setHTMLUnsafe("${PAYLOAD}");`
+		`${EMPTY_CONNECTED} script.setHTMLUnsafe("${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-append-string",
-		`${EMPTY_CONNECTED} script.append("${PAYLOAD}");`
+		`${EMPTY_CONNECTED} script.append("${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-prepend-string",
-		`${EMPTY_CONNECTED} script.prepend("${PAYLOAD}");`
+		`${EMPTY_CONNECTED} script.prepend("${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-replacechildren",
-		`${EMPTY_CONNECTED} script.replaceChildren("${PAYLOAD}");`
+		`${EMPTY_CONNECTED} script.replaceChildren("${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-appendchild",
-		`${EMPTY_CONNECTED} script.appendChild(document.createTextNode("${PAYLOAD}"));`
+		`${EMPTY_CONNECTED} script.appendChild(document.createTextNode("${PAYLOAD}"));`,
 	),
 	escapeTest(
 		"connected-empty-insertbefore",
-		`${EMPTY_CONNECTED} script.insertBefore(document.createTextNode("${PAYLOAD}"), null);`
+		`${EMPTY_CONNECTED} script.insertBefore(document.createTextNode("${PAYLOAD}"), null);`,
 	),
 	escapeTest(
 		"connected-empty-replacechild",
-		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); script.replaceChild(document.createTextNode("${PAYLOAD}"), span);`
+		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); script.replaceChild(document.createTextNode("${PAYLOAD}"), span);`,
 	),
 	escapeTest(
 		"connected-empty-span-before",
-		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.before("${PAYLOAD}");`
+		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.before("${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-span-after",
-		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.after("${PAYLOAD}");`
+		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.after("${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-span-replacewith",
-		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.replaceWith("${PAYLOAD}");`
+		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.replaceWith("${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-span-outerhtml",
-		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.outerHTML = "${PAYLOAD}";`
+		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.outerHTML = "${PAYLOAD}";`,
 	),
 	escapeTest(
 		"connected-empty-span-outertext",
-		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.outerText = "${PAYLOAD}";`
+		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.outerText = "${PAYLOAD}";`,
 	),
 	escapeTest(
 		"connected-empty-span-insertadjacenttext",
-		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.insertAdjacentText("beforebegin", "${PAYLOAD}");`
+		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.insertAdjacentText("beforebegin", "${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-span-insertadjacenthtml",
-		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.insertAdjacentHTML("afterend", "${PAYLOAD}");`
+		`${EMPTY_CONNECTED} const span = mk("span"); script.append(span); span.insertAdjacentHTML("afterend", "${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-insertadjacenttext",
-		`${EMPTY_CONNECTED} script.insertAdjacentText("afterbegin", "${PAYLOAD}");`
+		`${EMPTY_CONNECTED} script.insertAdjacentText("afterbegin", "${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-insertadjacenthtml",
-		`${EMPTY_CONNECTED} script.insertAdjacentHTML("beforeend", "${PAYLOAD}");`
+		`${EMPTY_CONNECTED} script.insertAdjacentHTML("beforeend", "${PAYLOAD}");`,
 	),
 	escapeTest(
 		"connected-empty-fragment-split-program",
-		`${EMPTY_CONNECTED} const f = document.createDocumentFragment(); f.append("checkglobal(", "top);", mk("b"), "pass()"); script.appendChild(f);`
+		`${EMPTY_CONNECTED} const f = document.createDocumentFragment(); f.append("checkglobal(", "top);", mk("b"), "pass()"); script.appendChild(f);`,
 	),
 	escapeTest(
 		"connected-empty-move-from-div",
-		`${EMPTY_CONNECTED} const d = mk("div"); d.textContent = "${PAYLOAD}"; document.body.append(d); script.appendChild(d.firstChild);`
+		`${EMPTY_CONNECTED} const d = mk("div"); d.textContent = "${PAYLOAD}"; document.body.append(d); script.appendChild(d.firstChild);`,
 	),
 	escapeTest(
 		"chardata-before",
-		`${EMPTY_CONNECTED_TEXT} t.before("${PAYLOAD}");`
+		`${EMPTY_CONNECTED_TEXT} t.before("${PAYLOAD}");`,
 	),
 	escapeTest(
 		"chardata-after",
-		`${EMPTY_CONNECTED_TEXT} t.after("${PAYLOAD}");`
+		`${EMPTY_CONNECTED_TEXT} t.after("${PAYLOAD}");`,
 	),
 	escapeTest(
 		"chardata-replacewith",
-		`${EMPTY_CONNECTED_TEXT} t.replaceWith("${PAYLOAD}");`
+		`${EMPTY_CONNECTED_TEXT} t.replaceWith("${PAYLOAD}");`,
 	),
 	// Blink does not prepare a script on a data write, so the trigger is a
 	// later insertion - which natively runs what the data write left
 	escapeTest(
 		"chardata-data-then-insert",
-		`${EMPTY_CONNECTED_TEXT} t.data = "${PAYLOAD}"; ${TRIGGER}`
+		`${EMPTY_CONNECTED_TEXT} t.data = "${PAYLOAD}"; ${TRIGGER}`,
 	),
 	escapeTest(
 		"chardata-nodevalue-then-insert",
-		`${EMPTY_CONNECTED_TEXT} t.nodeValue = "${PAYLOAD}"; ${TRIGGER}`
+		`${EMPTY_CONNECTED_TEXT} t.nodeValue = "${PAYLOAD}"; ${TRIGGER}`,
 	),
 	escapeTest(
 		"chardata-textcontent-then-insert",
-		`${EMPTY_CONNECTED_TEXT} t.textContent = "${PAYLOAD}"; ${TRIGGER}`
+		`${EMPTY_CONNECTED_TEXT} t.textContent = "${PAYLOAD}"; ${TRIGGER}`,
 	),
 	escapeTest(
 		"chardata-appenddata-then-insert",
-		`${EMPTY_CONNECTED_TEXT} t.appendData("${PAYLOAD}"); ${TRIGGER}`
+		`${EMPTY_CONNECTED_TEXT} t.appendData("${PAYLOAD}"); ${TRIGGER}`,
 	),
 	escapeTest(
 		"chardata-insertdata-then-insert",
-		`${EMPTY_CONNECTED_TEXT} t.insertData(0, "${PAYLOAD}"); ${TRIGGER}`
+		`${EMPTY_CONNECTED_TEXT} t.insertData(0, "${PAYLOAD}"); ${TRIGGER}`,
 	),
 	escapeTest(
 		"chardata-replacedata-then-insert",
-		`${EMPTY_CONNECTED_TEXT} t.replaceData(0, 0, "${PAYLOAD}"); ${TRIGGER}`
+		`${EMPTY_CONNECTED_TEXT} t.replaceData(0, 0, "${PAYLOAD}"); ${TRIGGER}`,
 	),
 	escapeTest(
 		"chardata-writes-then-splittext",
-		`${EMPTY_CONNECTED_TEXT} t.data = "checkglobal(top);pass()//"; t.splitText(4);`
+		`${EMPTY_CONNECTED_TEXT} t.data = "checkglobal(top);pass()//"; t.splitText(4);`,
 	),
 	escapeTest(
 		"range-insertnode-into-text",
-		`${EMPTY_CONNECTED_TEXT} const r = document.createRange(); r.setStart(t, 0); r.insertNode(document.createTextNode("${PAYLOAD}"));`
+		`${EMPTY_CONNECTED_TEXT} const r = document.createRange(); r.setStart(t, 0); r.insertNode(document.createTextNode("${PAYLOAD}"));`,
 	),
 	escapeTest(
 		"range-insertnode-fragment",
-		`${EMPTY_CONNECTED} const f = document.createDocumentFragment(); f.append("checkglobal(top);", "pass()"); rangeOver(script).insertNode(f);`
+		`${EMPTY_CONNECTED} const f = document.createDocumentFragment(); f.append("checkglobal(top);", "pass()"); rangeOver(script).insertNode(f);`,
 	),
 	escapeTest(
 		"range-surroundcontents-partial",
@@ -1444,7 +1444,7 @@ export default [
 			const d = mk("div"); d.textContent = "xx${PAYLOAD}yy"; document.body.append(d);
 			const r = document.createRange(); r.setStart(d.firstChild, 2); r.setEnd(d.firstChild, 2 + ${PAYLOAD.length});
 			r.surroundContents(mk());
-		`
+		`,
 	),
 	// what a range extracts out of a script is a clone of its text, holding
 	// the rewritten program with no record of what the page wrote
@@ -1455,7 +1455,7 @@ export default [
 			src.text = "${PAYLOAD}";
 			const f = rangeOver(src).extractContents();
 			${EMPTY_CONNECTED} script.append(f);
-		`
+		`,
 	),
 	escapeTest(
 		"range-clone-from-js-script-into-empty",
@@ -1463,14 +1463,14 @@ export default [
 			const src = mk(); src.text = "${PAYLOAD}";
 			const f = rangeOver(src).cloneContents();
 			${EMPTY_CONNECTED} script.append(f);
-		`
+		`,
 	),
 	escapeTest(
 		"move-text-between-scripts",
 		`
 			const src = mk(); src.append("checkglobal(top);", "pass()");
 			${EMPTY_CONNECTED} const f = document.createDocumentFragment(); f.append(...src.childNodes); script.append(f);
-		`
+		`,
 	),
 	escapeTest(
 		"movebefore-from-inert-script",
@@ -1480,15 +1480,15 @@ export default [
 				// an atomic move does not prepare the script; the insertion after it does
 				${EMPTY_CONNECTED} script.moveBefore(src.firstChild, null); ${TRIGGER}
 			}
-		`
+		`,
 	),
 	escapeTest(
 		"node-textcontent-setter-call",
-		`${EMPTY_CONNECTED} Object.getOwnPropertyDescriptor(Node.prototype, "textContent").set.call(script, "${PAYLOAD}");`
+		`${EMPTY_CONNECTED} Object.getOwnPropertyDescriptor(Node.prototype, "textContent").set.call(script, "${PAYLOAD}");`,
 	),
 	escapeTest(
 		"htmlelement-innertext-setter-call",
-		`${EMPTY_CONNECTED} Object.getOwnPropertyDescriptor(HTMLElement.prototype, "innerText").set.call(script, "${PAYLOAD}");`
+		`${EMPTY_CONNECTED} Object.getOwnPropertyDescriptor(HTMLElement.prototype, "innerText").set.call(script, "${PAYLOAD}");`,
 	),
 	escapeTest(
 		"other-realm-text-node",
@@ -1496,14 +1496,14 @@ export default [
 			const f = document.createElement("iframe"); document.body.append(f);
 			const t = f.contentDocument.createTextNode("${PAYLOAD}");
 			${EMPTY_CONNECTED} script.appendChild(t);
-		`
+		`,
 	),
 	escapeTest(
 		"other-document-text-node",
 		`
 			const t = document.implementation.createHTMLDocument("").createTextNode("${PAYLOAD}");
 			${EMPTY_CONNECTED} script.append(t);
-		`
+		`,
 	),
 	escapeTest(
 		"shadow-root",
@@ -1511,7 +1511,7 @@ export default [
 			const host = mk("div"); document.body.append(host);
 			const script = mk(); host.attachShadow({ mode: "open" }).append(script);
 			script.append("${PAYLOAD}");
-		`
+		`,
 	),
 	escapeTest(
 		"svg-script-textcontent",
@@ -1519,7 +1519,7 @@ export default [
 			const svg = svgEl("svg"); const script = svgEl("script");
 			script.textContent = "${PAYLOAD}";
 			svg.append(script); document.body.append(svg);
-		`
+		`,
 	),
 	escapeTest(
 		"svg-script-connected-empty-append",
@@ -1527,7 +1527,7 @@ export default [
 			const svg = svgEl("svg"); const script = svgEl("script");
 			svg.append(script); document.body.append(svg);
 			script.appendChild(document.createTextNode("${PAYLOAD}"));
-		`
+		`,
 	),
 	escapeTest(
 		"svg-script-cdata",
@@ -1536,37 +1536,37 @@ export default [
 			const svg = svgEl("svg"); const script = svgEl("script");
 			svg.append(script); document.body.append(svg);
 			script.appendChild(xdoc.createCDATASection("${PAYLOAD}"));
-		`
+		`,
 	),
 	// a script that is not javascript holds its text as written; one that
 	// becomes javascript afterwards has to be rewritten before it can run
 	escapeTest(
 		"type-removed-then-connect",
-		`const script = mk("script", { type: "text/plain" }); script.textContent = "${PAYLOAD}"; script.removeAttribute("type"); document.body.append(script);`
+		`const script = mk("script", { type: "text/plain" }); script.textContent = "${PAYLOAD}"; script.removeAttribute("type"); document.body.append(script);`,
 	),
 	escapeTest(
 		"type-property-changed-then-connect",
-		`const script = mk("script", { type: "application/json" }); script.text = "${PAYLOAD}"; script.type = "text/javascript"; document.body.append(script);`
+		`const script = mk("script", { type: "application/json" }); script.text = "${PAYLOAD}"; script.type = "text/javascript"; document.body.append(script);`,
 	),
 	escapeTest(
 		"language-removed-then-connect",
-		`const script = mk("script", { language: "vbscript" }); script.text = "${PAYLOAD}"; script.removeAttribute("language"); document.body.append(script);`
+		`const script = mk("script", { language: "vbscript" }); script.text = "${PAYLOAD}"; script.removeAttribute("language"); document.body.append(script);`,
 	),
 	escapeTest(
 		"type-removed-connected-then-insert",
-		`const script = mk("script", { type: "text/plain" }); script.text = "${PAYLOAD}"; document.body.append(script); script.removeAttribute("type"); ${TRIGGER}`
+		`const script = mk("script", { type: "text/plain" }); script.text = "${PAYLOAD}"; document.body.append(script); script.removeAttribute("type"); ${TRIGGER}`,
 	),
 	escapeTest(
 		"type-removed-connected-then-splittext",
-		`const script = mk("script", { type: "text/plain" }); script.text = "${PAYLOAD}//"; document.body.append(script); script.type = ""; script.firstChild.splitText(3);`
+		`const script = mk("script", { type: "text/plain" }); script.text = "${PAYLOAD}//"; document.body.append(script); script.type = ""; script.firstChild.splitText(3);`,
 	),
 	escapeTest(
 		"type-changed-clone-then-connect",
-		`const src = mk("script", { type: "text/x-template" }); src.innerHTML = "${PAYLOAD}"; const script = src.cloneNode(true); script.removeAttribute("type"); document.body.append(script);`
+		`const src = mk("script", { type: "text/x-template" }); src.innerHTML = "${PAYLOAD}"; const script = src.cloneNode(true); script.removeAttribute("type"); document.body.append(script);`,
 	),
 	escapeTest(
 		"type-changed-module-to-classic",
-		`const script = mk("script", { type: "text/plain" }); script.text = "${PAYLOAD}"; script.setAttribute("type", "module"); document.body.append(script);`
+		`const script = mk("script", { type: "text/plain" }); script.text = "${PAYLOAD}"; script.setAttribute("type", "module"); document.body.append(script);`,
 	),
 	// editing a shown, editable script inserts text the way a user would
 	escapeTest(
@@ -1578,6 +1578,6 @@ export default [
 			getSelection().collapse(script, 0);
 			document.execCommand("insertText", false, "${PAYLOAD}");
 			${TRIGGER}
-		`
+		`,
 	),
 ];

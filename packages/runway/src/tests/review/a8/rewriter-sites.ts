@@ -38,16 +38,16 @@ export default sites.map((url, i) =>
 				? errs
 				: errs.filter((e) =>
 						/scramjet|registerrealm|pushsourcemap|SyntaxError|is not defined|is not a function|Unexpected|tempreceiver|wrapPostMessage/i.test(
-							e
-						)
+							e,
+						),
 					);
 			const fs = await import("node:fs");
 			fs.appendFileSync(
 				"/home/velzie/.cache/sjreview/scratch-a8/sites-" +
 					(process.cwd().includes("/dev/") ? "dev" : "main") +
 					".log",
-				`=== ${url}\n${interesting.join("\n")}\n(total errors ${errs.length})\n`
+				`=== ${url}\n${interesting.join("\n")}\n(total errors ${errs.length})\n`,
 			);
 		},
-	})
+	}),
 );

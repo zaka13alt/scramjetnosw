@@ -70,7 +70,7 @@ export class ProcessingInstruction extends DataNode {
 
 	constructor(
 		public name: string,
-		data: string
+		data: string,
 	) {
 		super(data);
 	}
@@ -134,7 +134,7 @@ export class Element extends NodeWithChildren {
 	constructor(
 		public name: string,
 		attribs: { [name: string]: string } = {},
-		children?: ArrayLike<ChildNode>
+		children?: ArrayLike<ChildNode>,
 	) {
 		super(children);
 		this.attribs = toNullRecord(attribs);

@@ -83,9 +83,9 @@ function sfList(value: unknown): string | null {
 		.map((entry) =>
 			entry && typeof entry === "object" && "brand" in entry
 				? `${sfString((entry as { brand: string }).brand)};v=${sfString(
-						(entry as { version: string }).version
+						(entry as { version: string }).version,
 					)}`
-				: sfString(String(entry))
+				: sfString(String(entry)),
 		)
 		.join(", ");
 }
@@ -185,7 +185,7 @@ export function acceptClientHints(url: URL, headers: ScramjetHeaders) {
 		header
 			.split(",")
 			.map((token) => token.trim().toLowerCase())
-			.filter((token) => token in HIGH_ENTROPY)
+			.filter((token) => token in HIGH_ENTROPY),
 	);
 	accepted.set(url.origin, wanted);
 }
@@ -241,7 +241,7 @@ export function clientHintsAllowed(parsed: ScramjetFetchParsed): boolean {
 export function applyClientHints(
 	headers: ScramjetHeaders,
 	url: URL,
-	allowed = true
+	allowed = true,
 ) {
 	if (!hintsReachable(url)) {
 		// not even the low-entropy three, which the browser put on the
@@ -283,7 +283,7 @@ export function applyClientHints(
  */
 export function needsCriticalRestart(
 	responseHeaders: ScramjetHeaders,
-	requestHeaders: ScramjetHeaders
+	requestHeaders: ScramjetHeaders,
 ): boolean {
 	const critical = responseHeaders.get("critical-ch");
 	const accept = responseHeaders.get("accept-ch");

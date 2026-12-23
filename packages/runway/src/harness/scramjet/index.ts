@@ -23,7 +23,7 @@ const controllerDist = distRoot
 	? path.join(distRoot, "packages/controller/dist")
 	: path.join(
 			packageRoot,
-			"node_modules/@mercuryworkshop/scramjet-controller/dist"
+			"node_modules/@mercuryworkshop/scramjet-controller/dist",
 		);
 
 export async function startHarness() {
@@ -38,9 +38,9 @@ export async function startHarness() {
 		express.static(
 			path.join(
 				packageRoot,
-				"node_modules/@mercuryworkshop/libcurl-transport/dist"
-			)
-		)
+				"node_modules/@mercuryworkshop/libcurl-transport/dist",
+			),
+		),
 	);
 
 	app.use(express.static(path.join(__dirname, "public")));

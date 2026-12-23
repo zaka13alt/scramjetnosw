@@ -59,7 +59,7 @@ export default Object.entries(CASES).map(([name, body]) =>
 					}
 					const escaped = top !== harness;
 					console.log(
-						`RV13TARGET ${name} escaped=${escaped} top=${top.slice(0, 120)} frame=${JSON.stringify(inFrame)}`
+						`RV13TARGET ${name} escaped=${escaped} top=${top.slice(0, 120)} frame=${JSON.stringify(inFrame)}`,
 					);
 					if (escaped) throw new Error(`real top navigated: ${top}`);
 				} finally {
@@ -69,6 +69,6 @@ export default Object.entries(CASES).map(([name, body]) =>
 		}),
 		{
 			reloadHarness: true,
-		}
-	)
+		},
+	),
 );

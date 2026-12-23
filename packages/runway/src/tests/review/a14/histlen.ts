@@ -63,10 +63,10 @@ export default [
 						.find(
 							(f: any) =>
 								f.url().includes("localhost%3A" + port) &&
-								!f.url().includes("c.html")
+								!f.url().includes("c.html"),
 						);
 				console.log(
-					"RV14HIST " + (await collect(async (s) => fr()!.evaluate(s)))
+					"RV14HIST " + (await collect(async (s) => fr()!.evaluate(s))),
 				);
 			} finally {
 				server.closeAllConnections();

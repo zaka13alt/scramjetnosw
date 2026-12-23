@@ -78,73 +78,75 @@ export default function (client: ScramjetClient, self: Self) {
 	// not a Storage still reaches the native and still gets its "Illegal
 	// invocation". The lint rule only recognises a literal `this`, so it cannot
 	// see a receiver that went through a helper - hence a disable per member.
-	client.Intercept(class extends Storage {
-		@Type("unsigned long")
-		// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
-		get length(): number {
-			const area = areaOf(this);
-			// reached on every path, so a receiver that is not a Storage gets
-			// the native's own "Illegal invocation" rather than a count
-			void new client.native.Storage(area).length;
+	client.Intercept(
+		class extends Storage {
+			@Type("unsigned long")
+			// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
+			get length(): number {
+				const area = areaOf(this);
+				// reached on every path, so a receiver that is not a Storage gets
+				// the native's own "Illegal invocation" rather than a count
+				void new client.native.Storage(area).length;
 
-			return scopedKeys(area).length;
-		}
-
-		@Arguments("unsigned long")
-		@Returns("DOMString?")
-		// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
-		key(index: number): string | null {
-			const area = areaOf(this);
-			// before the range test rather than inside it: a receiver that is
-			// not a Storage owes the native's "Illegal invocation" whatever the
-			// index is. Gated on the out-of-range branch,
-			// `key.call({ "https://a.example@x": 1 }, 0)` answered "x"
-			void new client.native.Storage(area).length;
-
-			// the *name*, not the value, and with the namespace taken off -
-			// this is what a page iterating `localStorage.key(i)` and feeding
-			// the result back to `getItem` needs. Out of range is null
-			const keys = scopedKeys(area);
-			if (index < 0 || index >= keys.length) return null;
-
-			return String_substring(keys[index], prefix().length);
-		}
-
-		@Arguments("DOMString")
-		@Returns("DOMString?")
-		// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
-		getItem(key: string): string | null {
-			return new client.native.Storage(areaOf(this)).getItem(prefix() + key);
-		}
-
-		@Arguments("DOMString", "DOMString")
-		@Returns("undefined")
-		// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
-		setItem(key: string, value: string): void {
-			new client.native.Storage(areaOf(this)).setItem(prefix() + key, value);
-		}
-
-		@Arguments("DOMString")
-		@Returns("undefined")
-		// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
-		removeItem(key: string): void {
-			new client.native.Storage(areaOf(this)).removeItem(prefix() + key);
-		}
-
-		@Arguments()
-		@Returns("undefined")
-		// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
-		clear(): void {
-			const area = areaOf(this);
-			const nArea = new client.native.Storage(area);
-
-			// this site's entries only, never the whole area. `Object_keys`
-			// snapshots, so removing while iterating is safe
-			for (const key of drain(scopedKeys(area))) {
-				nArea.removeItem(key);
+				return scopedKeys(area).length;
 			}
-		}
-	});
+
+			@Arguments("unsigned long")
+			@Returns("DOMString?")
+			// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
+			key(index: number): string | null {
+				const area = areaOf(this);
+				// before the range test rather than inside it: a receiver that is
+				// not a Storage owes the native's "Illegal invocation" whatever the
+				// index is. Gated on the out-of-range branch,
+				// `key.call({ "https://a.example@x": 1 }, 0)` answered "x"
+				void new client.native.Storage(area).length;
+
+				// the *name*, not the value, and with the namespace taken off -
+				// this is what a page iterating `localStorage.key(i)` and feeding
+				// the result back to `getItem` needs. Out of range is null
+				const keys = scopedKeys(area);
+				if (index < 0 || index >= keys.length) return null;
+
+				return String_substring(keys[index], prefix().length);
+			}
+
+			@Arguments("DOMString")
+			@Returns("DOMString?")
+			// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
+			getItem(key: string): string | null {
+				return new client.native.Storage(areaOf(this)).getItem(prefix() + key);
+			}
+
+			@Arguments("DOMString", "DOMString")
+			@Returns("undefined")
+			// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
+			setItem(key: string, value: string): void {
+				new client.native.Storage(areaOf(this)).setItem(prefix() + key, value);
+			}
+
+			@Arguments("DOMString")
+			@Returns("undefined")
+			// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
+			removeItem(key: string): void {
+				new client.native.Storage(areaOf(this)).removeItem(prefix() + key);
+			}
+
+			@Arguments()
+			@Returns("undefined")
+			// eslint-disable-next-line scramjet-core/intercept-brand-check -- reaches the native through `areaOf(this)`
+			clear(): void {
+				const area = areaOf(this);
+				const nArea = new client.native.Storage(area);
+
+				// this site's entries only, never the whole area. `Object_keys`
+				// snapshots, so removing while iterating is safe
+				for (const key of drain(scopedKeys(area))) {
+					nArea.removeItem(key);
+				}
+			}
+		},
+	);
 
 	/**
 	 * Whether `prop` is a member of the interface rather than a stored item.
@@ -194,7 +196,7 @@ export default function (client: ScramjetClient, self: Self) {
 
 			new client.native.Storage(target).setItem(
 				prefix() + (prop as string),
-				value
+				value,
 			);
 
 			return true;
@@ -263,7 +265,7 @@ export default function (client: ScramjetClient, self: Self) {
 
 			new client.native.Storage(target).setItem(
 				prefix() + (property as string),
-				attributes.value
+				attributes.value,
 			);
 
 			return true;

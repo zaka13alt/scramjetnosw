@@ -6,7 +6,7 @@ type TrustedType = "TrustedHTML" | "TrustedScript" | "TrustedScriptURL";
 
 function required(client: ScramjetClient): boolean {
 	return policiesFor(client).some((policy) =>
-		policy.get("require-trusted-types-for")?.includes("'script'")
+		policy.get("require-trusted-types-for")?.includes("'script'"),
 	);
 }
 
@@ -17,7 +17,7 @@ export function nodeClient(client: ScramjetClient, node: Node): ScramjetClient {
 
 export function isTrustedScript(
 	client: ScramjetClient,
-	value: unknown
+	value: unknown,
 ): boolean {
 	const factory = new client.native.window(client.global).trustedTypes;
 	return (
@@ -28,7 +28,7 @@ export function isTrustedScript(
 
 export function trustedEvalString(
 	client: ScramjetClient,
-	value: unknown
+	value: unknown,
 ): string {
 	// CSP's string-compilation check rejects a policy that changes the source,
 	// and converts callback failures to EvalError rather than leaking them.
@@ -39,7 +39,7 @@ export function trustedEvalString(
 	} catch {}
 	const global = new client.native.window(client.global);
 	throw new global.EvalError(
-		"Evaluating a string as JavaScript violates this document's Trusted Type assignment requirements."
+		"Evaluating a string as JavaScript violates this document's Trusted Type assignment requirements.",
 	);
 }
 
@@ -48,7 +48,7 @@ export function trustedString(
 	client: ScramjetClient,
 	value: unknown,
 	type: TrustedType,
-	sink: string
+	sink: string,
 ): string {
 	const global = new client.native.window(client.global);
 	const factory = global.trustedTypes;

@@ -39,8 +39,8 @@ export default [
 					n.nodeName === "IMG" &&
 					(n.attributes ?? []).some((a: string) =>
 						/http%3A%2F%2Flocalhost|http:\/\/localhost:\d+\/~\/sj\/[^"]*http:\/\/localhost/.test(
-							a
-						)
+							a,
+						),
 					)
 				) {
 					const parent = n.parentId
@@ -51,8 +51,8 @@ export default [
 					found.push(
 						((parent as any)?.outerHTML ?? JSON.stringify(n.attributes)).slice(
 							0,
-							1500
-						)
+							1500,
+						),
 					);
 				}
 				for (const c of [
@@ -71,16 +71,16 @@ export default [
 						.map(
 							(h) =>
 								`${h.type} ${h.initiator?.type} ${h.url}\n    ` +
-								frames(h).join("\n    ")
+								frames(h).join("\n    "),
 						)
-						.join("\n")
+						.join("\n"),
 			);
 			const frames = (h: any) =>
 				(h.initiator?.stack?.callFrames ?? [])
 					.slice(0, 8)
 					.map(
 						(f: any) =>
-							`${f.functionName || "?"} ${decodeURIComponent(f.url).slice(-90)}:${f.lineNumber}:${f.columnNumber}`
+							`${f.functionName || "?"} ${decodeURIComponent(f.url).slice(-90)}:${f.lineNumber}:${f.columnNumber}`,
 					);
 			throw new Error(
 				"PROBE " +
@@ -91,9 +91,9 @@ export default [
 						.map(
 							(h) =>
 								`${h.type} ${h.initiator?.type} ${h.url}\n    ` +
-								frames(h).join("\n    ")
+								frames(h).join("\n    "),
 						)
-						.join("\n")
+						.join("\n"),
 			);
 		},
 	}),

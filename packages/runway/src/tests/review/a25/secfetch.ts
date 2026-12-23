@@ -6,7 +6,7 @@ import type { Test } from "../../../testcommon.ts";
 function logTest(
 	name: string,
 	pageHtml: string,
-	pageHeaders: Record<string, string> = {}
+	pageHeaders: Record<string, string> = {},
 ): Test {
 	let server: http.Server;
 	let logs: Record<string, any[]> = {};
@@ -67,7 +67,7 @@ function logTest(
 					res.end(
 						p.includes("worker")
 							? "postMessage(1)"
-							: "window.__loaded=(window.__loaded||0)+1"
+							: "window.__loaded=(window.__loaded||0)+1",
 					);
 				} else if (p.endsWith(".css")) {
 					res.writeHead(200, {
@@ -99,7 +99,7 @@ function logTest(
 				server.listen(0, () => {
 					test.port = (server.address() as AddressInfo).port;
 					r();
-				})
+				}),
 			);
 		},
 		async stop() {
@@ -160,17 +160,17 @@ runTest(async () => {
 export default [
 	logTest(
 		"rv25-secfetch",
-		`<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script>${js}</script></body></html>`
+		`<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script>${js}</script></body></html>`,
 	),
 	logTest(
 		"rv25-secfetch-refpolhdr",
 		`<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script>${js}</script></body></html>`,
 		{
 			"referrer-policy": "no-referrer",
-		}
+		},
 	),
 	logTest(
 		"rv25-secfetch-refpolmeta",
-		`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="referrer" content="origin"></head><body><script>${js}</script></body></html>`
+		`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="referrer" content="origin"></head><body><script>${js}</script></body></html>`,
 	),
 ];

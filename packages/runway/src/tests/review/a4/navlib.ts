@@ -36,7 +36,7 @@ export const page = (body: string) =>
 
 function listen(server: http.Server): Promise<number> {
 	return new Promise((resolve) =>
-		server.listen(0, () => resolve((server.address() as AddressInfo).port))
+		server.listen(0, () => resolve((server.address() as AddressInfo).port)),
 	);
 }
 
@@ -115,7 +115,7 @@ export function nav(props: {
 									reports,
 									log: ctx.log.map(
 										(l) =>
-											`${l.server} ${l.method} ${l.url} ref=${l.headers.referer ?? "-"} cookie=${l.headers.cookie ?? "-"} ct=${l.headers["content-type"] ?? "-"} body=${l.body.slice(0, 200)}`
+											`${l.server} ${l.method} ${l.url} ref=${l.headers.referer ?? "-"} cookie=${l.headers.cookie ?? "-"} ct=${l.headers["content-type"] ?? "-"} body=${l.body.slice(0, 200)}`,
 									),
 								});
 							}
@@ -166,7 +166,7 @@ export function nav(props: {
 					reports,
 					log: ctx.log.map(
 						(l) =>
-							`${l.server} ${l.method} ${l.url} ref=${l.headers.referer ?? "-"}`
+							`${l.server} ${l.method} ${l.url} ref=${l.headers.referer ?? "-"}`,
 					),
 				});
 			}, 12000);
@@ -196,7 +196,7 @@ export function expect(cond: boolean, msg: string): asserts cond {
 export const chk =
 	(
 		ready: (reports: any[], ctx: Ctx) => boolean,
-		fn: (reports: any[], ctx: Ctx) => void
+		fn: (reports: any[], ctx: Ctx) => void,
 	) =>
 	(reports: any[], ctx: Ctx): true | string | undefined => {
 		const err = find(reports, (r) => r.error);

@@ -77,26 +77,26 @@ runTest(async () => {
 </script></body></html>`);
 					} else if (u.pathname === "/child.html") {
 						html(
-							`<!DOCTYPE html><body>child<script>window.__child = "child:" + location.href; window.__name = window.name;</script></body>`
+							`<!DOCTYPE html><body>child<script>window.__child = "child:" + location.href; window.__name = window.name;</script></body>`,
 						);
 					} else if (u.pathname === "/nest.html") {
 						html(
-							`<!DOCTYPE html><body><iframe src="/nest2.html"></iframe></body>`
+							`<!DOCTYPE html><body><iframe src="/nest2.html"></iframe></body>`,
 						);
 					} else if (u.pathname === "/nest2.html") {
 						html(
-							`<!DOCTYPE html><body><script>top.__nested = (parent.parent === top && top.location.href === top.__expectTop) ? "ok" : "bad:" + top.location.href; if (top.__nested !== "ok" && top.location.href === parent.parent.location.href) top.__nested = "ok";</script></body>`
+							`<!DOCTYPE html><body><script>top.__nested = (parent.parent === top && top.location.href === top.__expectTop) ? "ok" : "bad:" + top.location.href; if (top.__nested !== "ok" && top.location.href === parent.parent.location.href) top.__nested = "ok";</script></body>`,
 						);
 					} else if (u.pathname === "/pm.html") {
 						html(
-							`<!DOCTYPE html><body><script>parent.postMessage({ rv8: location.href }, "*");</script></body>`
+							`<!DOCTYPE html><body><script>parent.postMessage({ rv8: location.href }, "*");</script></body>`,
 						);
 					} else if (u.pathname === "/ytapi.js") {
 						res.writeHead(200, {
 							"Content-Type": "application/javascript",
 						});
 						res.end(
-							`window.YT = { Player: function(){} }; if (window.onYouTubeIframeAPIReady) onYouTubeIframeAPIReady();`
+							`window.YT = { Player: function(){} }; if (window.onYouTubeIframeAPIReady) onYouTubeIframeAPIReady();`,
 						);
 					} else if (u.pathname === "/data.txt") {
 						res.writeHead(200, {
@@ -109,7 +109,7 @@ runTest(async () => {
 					}
 				});
 			},
-		})
+		}),
 	);
 }
 export default tests;

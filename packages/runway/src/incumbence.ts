@@ -344,7 +344,7 @@ export const PATTERNS: Pattern[] = [
 		name: "argument-coercion",
 		build: (c) => ({
 			frame: `parent.setTimeout(() => {}, parent.eval(${str(
-				`({ valueOf() { ${c("window")}; return 0 } })`
+				`({ valueOf() { ${c("window")}; return 0 } })`,
 			)}))`,
 		}),
 	},
@@ -541,7 +541,7 @@ export function incumbenceTest(props: {
 						base(docs.topbase) +
 							(docs.tophtml ?? "") +
 							script(prelude + ";" + (docs.top ?? "")) +
-							`<iframe src="/dir/frame.html">`
+							`<iframe src="/dir/frame.html">`,
 					);
 				} else if (url === "/dir/frame.html") {
 					html(
@@ -550,14 +550,14 @@ export function incumbenceTest(props: {
 							script(prelude + ";" + (docs.frame ?? "")) +
 							(docs.sub !== undefined
 								? `<iframe src="/dir/sub/frame2.html">`
-								: "")
+								: ""),
 					);
 				} else if (url === "/dir/sub/frame2.html") {
 					html(script(prelude + ";" + (docs.sub ?? "")));
 				} else if (docs.files && url in docs.files) {
 					res.setHeader(
 						"Content-Type",
-						url.endsWith(".js") ? "text/javascript" : "text/html"
+						url.endsWith(".js") ? "text/javascript" : "text/html",
 					);
 					res.end(docs.files[url]);
 				} else if (url in REALM_OF_PATH) {
@@ -615,7 +615,7 @@ export function incumbenceMatrix(props: {
 
 		if (pattern.needsfn && !props.sinkfn) {
 			throw new Error(
-				`${props.prefix}: pattern ${pattern.name} needs a \`sinkfn\`, which this sink does not have`
+				`${props.prefix}: pattern ${pattern.name} needs a \`sinkfn\`, which this sink does not have`,
 			);
 		}
 
@@ -633,16 +633,16 @@ export function incumbenceMatrix(props: {
 		}
 
 		tests.push(
-			incumbenceTest({ name: `${props.prefix}-${pattern.name}`, docs, expect })
+			incumbenceTest({ name: `${props.prefix}-${pattern.name}`, docs, expect }),
 		);
 	}
 
 	const missing = Object.keys(props.expect).filter(
-		(name) => !patterns.some((p) => p.name === name)
+		(name) => !patterns.some((p) => p.name === name),
 	);
 	if (missing.length) {
 		throw new Error(
-			`${props.prefix}: no such pattern: ${missing.join(", ")}. Answer sheets name patterns, and a typo would silently drop a test`
+			`${props.prefix}: no such pattern: ${missing.join(", ")}. Answer sheets name patterns, and a typo would silently drop a test`,
 		);
 	}
 

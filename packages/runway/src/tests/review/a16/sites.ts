@@ -8,7 +8,7 @@ const site = (name: string, url: string, waitMs = 12000) =>
 		fn: async ({ page, navigate }) => {
 			const errs: string[] = [];
 			page.on("pageerror", (e) =>
-				errs.push("pageerror: " + String(e.message).slice(0, 160))
+				errs.push("pageerror: " + String(e.message).slice(0, 160)),
 			);
 			page.on("console", (m) => {
 				if (m.type() === "error")
@@ -20,7 +20,7 @@ const site = (name: string, url: string, waitMs = 12000) =>
 						"http " +
 							r.status() +
 							" " +
-							decodeURIComponent(r.url()).slice(0, 160)
+							decodeURIComponent(r.url()).slice(0, 160),
 					);
 			});
 			await navigate(url);
@@ -30,7 +30,8 @@ const site = (name: string, url: string, waitMs = 12000) =>
 				.frames()
 				.find(
 					(f) =>
-						f.url().includes(encodeURIComponent(host)) || f.url().includes(host)
+						f.url().includes(encodeURIComponent(host)) ||
+						f.url().includes(host),
 				);
 			let res: any = "no frame";
 			if (fr) {
@@ -42,7 +43,7 @@ const site = (name: string, url: string, waitMs = 12000) =>
 			}
 			console.log("SITE " + name + " RESULT " + JSON.stringify(res));
 			console.log(
-				"SITE " + name + " ERRORS " + JSON.stringify(errs.slice(0, 20))
+				"SITE " + name + " ERRORS " + JSON.stringify(errs.slice(0, 20)),
 			);
 		},
 	});
@@ -50,11 +51,11 @@ const site = (name: string, url: string, waitMs = 12000) =>
 export default [
 	site(
 		"rv16-site-three-bloom",
-		"https://threejs.org/examples/webgl_postprocessing_unreal_bloom.html"
+		"https://threejs.org/examples/webgl_postprocessing_unreal_bloom.html",
 	),
 	site(
 		"rv16-site-three-keyframes",
-		"https://threejs.org/examples/webgl_animation_keyframes.html"
+		"https://threejs.org/examples/webgl_animation_keyframes.html",
 	),
 	site("rv16-site-jspm", "https://jspm.org/"),
 	site("rv16-site-jspm-generator", "https://generator.jspm.io/"),

@@ -177,7 +177,7 @@ export function getScriptBlockTypeString(
 	type: string | null | undefined,
 	language: string | null | undefined,
 	hasTypeAttribute = type != null,
-	hasLanguageAttribute = language != null
+	hasLanguageAttribute = language != null,
 ): string {
 	if (
 		(hasTypeAttribute && (type ?? "") === "") ||
@@ -219,7 +219,7 @@ export function isModuleScriptType(type: string | null | undefined): boolean {
  * as opposed to triggering a download when Content-Disposition is absent.
  */
 export function isInlineDisplayableMimeType(
-	mime: string | ParsedMimeType
+	mime: string | ParsedMimeType,
 ): boolean {
 	const p = asParsed(mime);
 	if (!p) return false;

@@ -81,7 +81,7 @@ const workerTest = (name: string, js: string) =>
 					res.end(
 						JSON.stringify({
 							path,
-						})
+						}),
 					);
 					return;
 				}
@@ -121,7 +121,7 @@ export default [
 			assertEqual(d.hasWindow, false, "no window in a worker");
 			assertEqual(d.ua, "string", "navigator.userAgent");
 			w.terminate();
-		`
+		`,
 	),
 	workerTest(
 		"workers-structured-clone",
@@ -141,7 +141,7 @@ export default [
 			assertEqual(d.got.dt instanceof Date, true, "Date survived");
 			assertEqual(d.got.buf instanceof Uint8Array, true, "typed array survived");
 			w.terminate();
-		`
+		`,
 	),
 	workerTest(
 		"workers-fetch-and-xhr-inside",
@@ -155,7 +155,7 @@ export default [
 			assertEqual(d.xhrUrl, location.origin + "/echo", "xhr.responseURL inside a worker");
 			assertEqual(d.xhrStatus, 200, "xhr status");
 			w.terminate();
-		`
+		`,
 	),
 	workerTest(
 		"workers-importscripts",
@@ -166,7 +166,7 @@ export default [
 			assertEqual(d.kind, "ok", "worker ran: " + JSON.stringify(d));
 			assertEqual(d.lib, "fromlib", "importScripts loaded and ran the library");
 			w.terminate();
-		`
+		`,
 	),
 	workerTest(
 		"workers-module-without-imports",
@@ -177,7 +177,7 @@ export default [
 			assertEqual(d.kind, "ok", "module worker ran: " + JSON.stringify(d));
 			assertEqual(d.metaUrl, location.origin + "/wmod.js", "import.meta.url in a module worker");
 			w.terminate();
-		`
+		`,
 	),
 	workerTest(
 		"workers-url-argument",
@@ -188,7 +188,7 @@ export default [
 			assertEqual(d.kind, "ok", "new Worker(URL) works");
 			assertEqual(d.href, location.origin + "/w.js", "resolved URL");
 			w.terminate();
-		`
+		`,
 	),
 	workerTest(
 		"workers-error-event",
@@ -202,7 +202,7 @@ export default [
 			assert(!(e.filename || "").includes("/~/sj/"), "error filename must not expose the proxy URL: " + e.filename);
 			assertEqual(e.filename, location.origin + "/wthrow.js", "error filename");
 			w.terminate();
-		`
+		`,
 	),
 	workerTest(
 		"workers-terminate",
@@ -216,7 +216,7 @@ export default [
 			w.postMessage("after-terminate");
 			await new Promise((r) => setTimeout(r, 300));
 			assertEqual(replied, false, "a terminated worker stops replying");
-		`
+		`,
 	),
 
 	// ------------------------------------------------------------------
@@ -233,7 +233,7 @@ export default [
 			assert(!String(d.origin).includes(":4500"), "self.origin must not expose the proxy origin: " + d.origin);
 			assertEqual(d.origin, location.origin, "self.origin");
 			w.terminate();
-		`
+		`,
 	),
 	workerTest(
 		// KNOWN FAILURE: a module worker that statically imports anything never
@@ -249,7 +249,7 @@ export default [
 			assertEqual(d.kind, "ok", "module worker with a static import: " + JSON.stringify(d));
 			assertEqual(d.v, "frommodule", "the imported binding");
 			w.terminate();
-		`
+		`,
 	),
 	workerTest(
 		"workers-shared-worker",
@@ -264,6 +264,6 @@ export default [
 			});
 			assertEqual(d.kind, "ok", "the SharedWorker replied: " + JSON.stringify(d));
 			assertEqual(d.href, location.origin + "/sharedw.js", "self.location.href in a SharedWorker");
-		`
+		`,
 	),
 ];

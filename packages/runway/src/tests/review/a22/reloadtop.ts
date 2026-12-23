@@ -11,7 +11,7 @@ const js = {
 };
 const mk = (pushes: string[], reloadHow: string) => ({
 	"/": page(
-		`<script>setTimeout(() => { location.href = "/app"; }, 50);</script>`
+		`<script>setTimeout(() => { location.href = "/app"; }, 50);</script>`,
 	),
 	"/app": (req: any) =>
 		page(`<script type="module" src="/entry.js"></script><script>
@@ -30,7 +30,7 @@ const mk = (pushes: string[], reloadHow: string) => ({
 // chunk, and the chunk statically imports shared code back from the entry
 const vite = (pushes: string[]) => ({
 	"/": page(
-		`<script>setTimeout(() => { location.href = "/app"; }, 50);</script>`
+		`<script>setTimeout(() => { location.href = "/app"; }, 50);</script>`,
 	),
 	"/app": page(`<script type="module" src="/assets/index.js"></script><script>
 		const k = "rv22rlv";
@@ -58,7 +58,7 @@ const vite = (pushes: string[]) => ({
 // back to the SPA from the next page (iframes have no bfcache, so this is a fresh load of the entry URL)
 const back = {
 	"/": page(
-		`<script>setTimeout(() => { location.href = "/app"; }, 50);</script>`
+		`<script>setTimeout(() => { location.href = "/app"; }, 50);</script>`,
 	),
 	"/app": page(`<script type="module" src="/assets/index.js"></script><script>
 		const k = "rv22bk";
@@ -89,9 +89,9 @@ export default [
 						" times, mounted " +
 						d.mounts +
 						" times after back to " +
-						d.at
+						d.at,
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -108,9 +108,9 @@ export default [
 						" times, mounted " +
 						d.mounts +
 						" times after reload at " +
-						d.at
+						d.at,
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -130,9 +130,9 @@ export default [
 						" times, mounted " +
 						d.mounts +
 						" times after reload at " +
-						d.at
+						d.at,
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -149,9 +149,9 @@ export default [
 						" times, mounted " +
 						d.mounts +
 						" times after reload at " +
-						d.at
+						d.at,
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -165,9 +165,12 @@ export default [
 				const d = find(r, (x) => x.done);
 				expect(
 					d.count === 1,
-					"entry module evaluated " + d.count + " times after reload at " + d.at
+					"entry module evaluated " +
+						d.count +
+						" times after reload at " +
+						d.at,
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -181,9 +184,12 @@ export default [
 				const d = find(r, (x) => x.done);
 				expect(
 					d.count === 1,
-					"entry module evaluated " + d.count + " times after reload at " + d.at
+					"entry module evaluated " +
+						d.count +
+						" times after reload at " +
+						d.at,
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -197,9 +203,12 @@ export default [
 				const d = find(r, (x) => x.done);
 				expect(
 					d.count === 1,
-					"entry module evaluated " + d.count + " times after reload at " + d.at
+					"entry module evaluated " +
+						d.count +
+						" times after reload at " +
+						d.at,
 				);
-			}
+			},
 		),
 	}),
 ];

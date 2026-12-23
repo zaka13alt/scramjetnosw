@@ -2,7 +2,7 @@ import { serverTest } from "../../../testcommon.ts";
 
 export const PNG = Buffer.from(
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==",
-	"base64"
+	"base64",
 );
 
 const page = (name: string) => `<!doctype html><html><head>
@@ -28,7 +28,7 @@ export function probeTest(
 	opts: {
 		timeout?: number;
 		settle?: number;
-	} = {}
+	} = {},
 ) {
 	return serverTest({
 		name: testName,
@@ -59,14 +59,14 @@ export function probeTest(
 						"Content-Type": "text/css",
 					});
 					res.end(
-						".e1{width:4px} .e2{width:4px} .e3{width:4px} .e4{background-image:url(img/e4.png)}"
+						".e1{width:4px} .e2{width:4px} .e3{width:4px} .e4{background-image:url(img/e4.png)}",
 					);
 				} else if (u === "/ns.css") {
 					res.writeHead(200, {
 						"Content-Type": "text/css",
 					});
 					res.end(
-						"@namespace url(http://www.w3.org/1999/xhtml);\n.nse{color:rgb(7,8,9)}"
+						"@namespace url(http://www.w3.org/1999/xhtml);\n.nse{color:rgb(7,8,9)}",
 					);
 				} else if (u.startsWith("/css/")) {
 					res.writeHead(200, {

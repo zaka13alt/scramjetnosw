@@ -47,7 +47,7 @@ const proxiedFrame = (page: any) =>
 		.frames()
 		.find(
 			(f: any) =>
-				f.parentFrame() === page.mainFrame() && f.url().includes("/~/sj/")
+				f.parentFrame() === page.mainFrame() && f.url().includes("/~/sj/"),
 		);
 
 const site = (name: string, url: string, o: SiteOpts = {}) => {
@@ -58,14 +58,14 @@ const site = (name: string, url: string, o: SiteOpts = {}) => {
 			const notes: string[] = [];
 			const log = (s: string) => notes.push(s);
 			page.on("pageerror", (e: any) =>
-				errs.push("PE " + String(e.message).slice(0, 160))
+				errs.push("PE " + String(e.message).slice(0, 160)),
 			);
 			page.on("console", (m: any) => {
 				if (m.type() === "error") {
 					const txt = m.text();
 					if (
 						/Failed to load resource|ERR_|net::|Refused to execute script|^Request "|Syncing cannot|controller request handler|Request failed with error code|CORS policy|Content Security Policy|Access-Control/.test(
-							txt
+							txt,
 						)
 					)
 						return;
@@ -86,13 +86,13 @@ const site = (name: string, url: string, o: SiteOpts = {}) => {
 				const txt = f0
 					? await f0
 							.evaluate(
-								`document.body ? document.body.innerText.slice(0, 200) : ""`
+								`document.body ? document.body.innerText.slice(0, 200) : ""`,
 							)
 							.catch(() => "")
 					: "";
 				if (
 					!/Internal Service Worker Error|Request failed with error code/.test(
-						txt
+						txt,
 					)
 				) {
 					swErr = "";
@@ -126,7 +126,7 @@ const site = (name: string, url: string, o: SiteOpts = {}) => {
 				try {
 					probe = await cur.evaluate(
 						o.probe ??
-							`(() => ({ title: document.title.slice(0, 50), canvases: [...document.querySelectorAll("canvas")].filter(c => c.width * c.height > 10000).length, text: document.body ? document.body.innerText.length : -1 }))()`
+							`(() => ({ title: document.title.slice(0, 50), canvases: [...document.querySelectorAll("canvas")].filter(c => c.width * c.height > 10000).length, text: document.body ? document.body.innerText.length : -1 }))()`,
 					);
 				} catch (e) {
 					probe = "probe threw: " + String(e).slice(0, 100);
@@ -157,7 +157,7 @@ const site = (name: string, url: string, o: SiteOpts = {}) => {
 						notes,
 						nerr: uniq.length,
 						errs: uniq.slice(0, 12),
-					})
+					}),
 			);
 		},
 	});
@@ -321,7 +321,7 @@ export default [
 		"https://play.unity.com/en/games/c6aafe95-1ce0-4d2d-943c-4a34f6efa4d1/getting-started-playground",
 		{
 			wait: 30000,
-		}
+		},
 	),
 	site("rv5-game-godot-demo", "https://godotengine.org/showcase/", {
 		wait: 10000,
@@ -364,7 +364,7 @@ export default [
 					b.y + b.height / 2 + 80,
 					{
 						steps: 10,
-					}
+					},
 				);
 				await c.page.mouse.up();
 				await c.page.mouse.wheel(0, -400);
@@ -378,7 +378,7 @@ export default [
 		{
 			wait: 12000,
 			probe: `(() => ({ out: [...document.querySelectorAll("[lang=fr], span[jsname]")].map(e => e.textContent).filter(t => /bonjour/i.test(t)).slice(0, 2) }))()`,
-		}
+		},
 	),
 	site("rv5-app-photopea", "https://www.photopea.com/", {
 		wait: 25000,
@@ -413,7 +413,7 @@ export default [
 			await clickSel(
 				c,
 				".dcg-mq-root-block, .dcg-expressionitem .dcg-math-field, .dcg-mq-editable-field",
-				10000
+				10000,
 			);
 			await c.page.keyboard.type("y=x^2", {
 				delay: 80,
@@ -437,7 +437,7 @@ export default [
 			await clickSel(
 				c,
 				".sc-button-play, .playButton, button[title=Play]",
-				10000
+				10000,
 			);
 		},
 		after: 8000,
@@ -451,11 +451,11 @@ export default [
 		wait: 15000,
 		act: async (c) => {
 			const t1 = await c.fr.evaluate(
-				`(() => { const v = document.querySelector("video"); if (v) { v.muted = true; v.play().catch(()=>{}); } return v ? v.currentTime : -1; })()`
+				`(() => { const v = document.querySelector("video"); if (v) { v.muted = true; v.play().catch(()=>{}); } return v ? v.currentTime : -1; })()`,
 			);
 			await new Promise((r) => setTimeout(r, 6000));
 			const t2 = await c.fr.evaluate(
-				`(() => { const v = document.querySelector("video"); return v ? v.currentTime : -1; })()`
+				`(() => { const v = document.querySelector("video"); return v ? v.currentTime : -1; })()`,
 			);
 			c.log("yt currentTime " + t1 + " -> " + t2);
 		},

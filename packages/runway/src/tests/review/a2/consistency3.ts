@@ -19,7 +19,7 @@ export default [
 			const el = document.createElement(tag);
 			await rec(tag + " set", () => { el.innerHTML = "<a href='/x'>&lt;b&gt; &amp;</a><img src=/i.png>"; return [el.innerHTML, el.textContent, el.childNodes.length, tag === "textarea" ? el.value : ""]; });
 		}
-		`
+		`,
 	),
 	probe(
 		"sandbox",
@@ -43,7 +43,7 @@ export default [
 		await rec("classList", () => [l.className, l.classList.value]);
 		const rl = document.createElement("link"); rl.relList.add("preload");
 		await rec("relList", () => rl.rel);
-		`
+		`,
 	),
 	probe(
 		"meta-script-type",
@@ -71,7 +71,7 @@ export default [
 		s3.text = "a < b";
 		s3.type = "";
 		await rec("retype", () => [s3.text, s3.textContent]);
-		`
+		`,
 	),
 	probe(
 		"range-select",
@@ -94,7 +94,7 @@ export default [
 		await rec("script range", () => [r2.toString(), r2.startOffset, r2.endOffset]);
 		const sr = new StaticRange({ startContainer: p.firstChild, startOffset: 1, endContainer: p.firstChild, endOffset: 3 });
 		await rec("static", () => [sr.startOffset, sr.endOffset]);
-		`
+		`,
 	),
 	probe(
 		"text-edits",
@@ -128,6 +128,6 @@ export default [
 		await rec("insertBefore bad", () => { cd.insertBefore(document.createElement("i"), document.body); return "noerr"; });
 		await rec("removeChild bad", () => { cd.removeChild(document.body); return "noerr"; });
 		await rec("append doc", () => { cd.append(document); return "noerr"; });
-		`
+		`,
 	),
 ];

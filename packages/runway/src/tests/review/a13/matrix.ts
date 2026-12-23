@@ -480,7 +480,7 @@ function page(): string {
 	cells.forEach((c, i) =>
 		WRITES.forEach((_, j) => {
 			body += `<div id="P_${i}_${j}">${markup(c, c.old)}</div>\n`;
-		})
+		}),
 	);
 	return `<!DOCTYPE html><html><head><meta charset=utf-8></head><body>
 ${body}

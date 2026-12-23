@@ -27,7 +27,7 @@ const dbg = (name: string, url: string, probe: string) =>
 					" ERRS " +
 					JSON.stringify(errs) +
 					"\nPROBE " +
-					JSON.stringify(out, null, 1)
+					JSON.stringify(out, null, 1),
 			);
 		},
 	});
@@ -36,11 +36,11 @@ export default [
 	dbg(
 		"rv5-ctrl-soundcloud-direct",
 		"https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/293",
-		`(() => ({ title: document.title, btn: !!document.querySelector(".playButton, .sc-button-play, button"), text: document.body.innerText.slice(0, 100), sw: typeof navigator.serviceWorker, cookie: typeof document.cookie }))()`
+		`(() => ({ title: document.title, btn: !!document.querySelector(".playButton, .sc-button-play, button"), text: document.body.innerText.slice(0, 100), sw: typeof navigator.serviceWorker, cookie: typeof document.cookie }))()`,
 	),
 	dbg(
 		"rv5-ctrl-recaptcha-demo",
 		"https://www.google.com/recaptcha/api2/demo",
-		`(() => ({ title: document.title, iframes: document.querySelectorAll("iframe").length, anchor: !!document.querySelector("#recaptcha-anchor"), text: document.body.innerText.slice(0, 80) }))()`
+		`(() => ({ title: document.title, iframes: document.querySelectorAll("iframe").length, anchor: !!document.querySelector("#recaptcha-anchor"), text: document.body.innerText.slice(0, 80) }))()`,
 	),
 ];

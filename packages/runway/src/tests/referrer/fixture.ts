@@ -39,7 +39,7 @@ import type { Test } from "../../testcommon.ts";
 
 const GIF = Buffer.from(
 	"R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
-	"base64"
+	"base64",
 );
 
 const PAGE_PATH = "/page/main.html?q=1";
@@ -295,7 +295,7 @@ export function referrerTest(props: ReferrerTestProps): Test {
 						count: (prev?.count ?? 0) + 1,
 						// anything of the proxy's own that reached the site
 						scramjetHeaders: Object.keys(req.headers).filter((name) =>
-							name.startsWith("x-scramjet-")
+							name.startsWith("x-scramjet-"),
 						),
 						cookie: req.headers.cookie ?? null,
 						origin: req.headers.origin ?? null,
@@ -334,7 +334,7 @@ export function referrerTest(props: ReferrerTestProps): Test {
 							scramjetHeaders: entry?.scramjetHeaders ?? [],
 							cookie: entry?.cookie ?? null,
 							origin: entry?.origin ?? null,
-						})
+						}),
 					);
 					return;
 				}
@@ -386,8 +386,8 @@ export function referrerTest(props: ReferrerTestProps): Test {
 						docHtml(
 							id,
 							url.searchParams.get("js") ?? "",
-							url.searchParams.get("head") ?? ""
-						)
+							url.searchParams.get("head") ?? "",
+						),
 					);
 					return;
 				}
@@ -419,8 +419,8 @@ export function referrerTest(props: ReferrerTestProps): Test {
 						new Promise<void>((resolve) => {
 							server.closeAllConnections?.();
 							server.close(() => resolve());
-						})
-				)
+						}),
+				),
 			);
 		},
 	};

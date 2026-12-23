@@ -26,7 +26,7 @@ export default [
 		await new Promise(r => setTimeout(r, 100));
 		assertEqual(window.__d2, "z");
 		document.body.removeAttribute("onmessage");
-	`
+	`,
 	),
 	t(
 		"wrapped-event-setters",
@@ -42,7 +42,7 @@ export default [
 			}, { once: true });
 			postMessage("s", "*");
 		});
-	`
+	`,
 	),
 	t(
 		"storage-event-other-frame",
@@ -58,7 +58,7 @@ export default [
 		assertEqual(e.newValue, "v1");
 		assertEqual(e.url, location.href, "url");
 		localStorage.removeItem("rv6k");
-	`
+	`,
 	),
 	t(
 		"storage-event-clear",
@@ -73,7 +73,7 @@ export default [
 		localStorage.clear();
 		await new Promise(r => setTimeout(r, 200));
 		assert(got.length >= 1, "clear produced events: " + JSON.stringify(got));
-	`
+	`,
 	),
 	t(
 		"listener-throw-reports",
@@ -88,7 +88,7 @@ export default [
 		removeEventListener("error", onerr);
 		assertEqual(errs.length, 1, "non-callable handleEvent reports one error");
 		assert(/handleEvent|not a function/.test(errs[0]), errs[0]);
-	`
+	`,
 	),
 	t(
 		"handleEvent-reassigned",
@@ -102,7 +102,7 @@ export default [
 		document.body.removeEventListener("click", h);
 		document.body.click();
 		assertEqual(out.join(","), "1,2");
-	`
+	`,
 	),
 	t(
 		"listener-cross-realm-remove",
@@ -118,7 +118,7 @@ export default [
 		EventTarget.prototype.removeEventListener.call(w, "rv6y", fn);
 		w.dispatchEvent(new w.Event("rv6y"));
 		assertEqual(n, 0, "add via child realm, remove via parent realm");
-	`
+	`,
 	),
 	t(
 		"once-then-remove-readd",
@@ -132,7 +132,7 @@ export default [
 		el.removeEventListener("click", fn);
 		el.click();
 		assertEqual(n, 2);
-	`
+	`,
 	),
 	t(
 		"event-in-other-frame-message",
@@ -145,6 +145,6 @@ export default [
 		assertEqual(JSON.stringify(r[0]), '{"q":1}');
 		assertEqual(r[1], location.origin);
 		assert(r[2], "source is parent");
-	`
+	`,
 	),
 ] as Test[];

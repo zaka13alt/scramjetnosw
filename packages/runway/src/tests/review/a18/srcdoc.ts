@@ -2,7 +2,7 @@ import { probeTest } from "./harness.ts";
 
 // CSSOM URL writes from inside srcdoc and about:blank documents.
 const inner = (
-	R: string
+	R: string,
 ) => `<div id=a style="width:4px;height:4px"></div><div id=b style="width:4px;height:4px"></div><img id=i><style id=s></style><script>
 const a=document.getElementById('a'), b=document.getElementById('b');
 a.style.backgroundImage='url(/img/'+${R}+'-sd_abs.png)';

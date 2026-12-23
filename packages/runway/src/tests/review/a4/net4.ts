@@ -43,7 +43,7 @@ export default [
 		const f = await axios.get("/echo", { adapter: "fetch" });
 		assertEqual(f.headers.get ? f.headers.get("x-custom") : f.headers["x-custom"], "custom-value", "fetch adapter header");
 	`,
-		libs
+		libs,
 	),
 	t(
 		"rv4-d-jquery",
@@ -70,7 +70,7 @@ export default [
 		try { $.ajax({ url: "/text", async: false, success(d) { syncData = d; }, error(x, s, e) { syncErr = s + ":" + e; } }); } catch (e) { syncErr = "threw " + e; }
 		console.log("jquery sync", syncErr, syncData);
 	`,
-		libs
+		libs,
 	),
 	serverTest({
 		name: "rv4-d-socketio",
@@ -116,7 +116,7 @@ export default [
 			x.send();
 			setTimeout(() => rej(new Error("timeout")), 5000);
 		});
-	`
+	`,
 	),
 	t(
 		"rv4-d-response-statics",
@@ -131,7 +131,7 @@ export default [
 		const rr = new Response(null, { status: 204, statusText: "No" });
 		assertEqual(rr.statusText, "No", "statusText");
 		assertEqual(rr.url, "", "empty url");
-	`
+	`,
 	),
 	t(
 		"rv4-d-cookiestore-change",
@@ -143,7 +143,7 @@ export default [
 		await new Promise(r => setTimeout(r, 300));
 		assert(changes.length > 0, "change event fired for cookieStore.set");
 		assert(!changes.some(c => /sj|scramjet/i.test(c)), "no proxy cookies");
-	`
+	`,
 	),
 	t(
 		"rv4-d-cookiestore-onchange-docookie",
@@ -154,6 +154,6 @@ export default [
 		document.cookie = "dcchg=1";
 		await new Promise(r => setTimeout(r, 300));
 		assert(changes > 0, "change event fired for document.cookie write");
-	`
+	`,
 	),
 ];

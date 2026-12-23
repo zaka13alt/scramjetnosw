@@ -37,7 +37,7 @@ function parseArgs(argv: string[]): Cli {
 			(process.env.CV_PREBUILT ?? "")
 				.split(",")
 				.map((s) => s.trim())
-				.filter(Boolean)
+				.filter(Boolean),
 		),
 	};
 	for (let i = 0; i < argv.length; i++) {
@@ -131,7 +131,7 @@ function resolveTarget(loaded: Loaded, target: string): string[] {
 	if (loaded.nodes.has(`${target}:build`)) return [`${target}:build`];
 	if (loaded.nodes.has(target)) return [target];
 	const known = [...loaded.targets.keys(), ...loaded.packages.keys()].join(
-		", "
+		", ",
 	);
 	throw new CvError(`unknown build target "${target}"\n  known: all, ${known}`);
 }
@@ -140,7 +140,7 @@ function list(loaded: Loaded) {
 	for (const project of loaded.projects) {
 		log.info(
 			c.bold(project.name) +
-				c.dim(`  ${relative(loaded.root, project.dir) || "."}`)
+				c.dim(`  ${relative(loaded.root, project.dir) || "."}`),
 		);
 		for (const [name, def] of Object.entries(project.commands ?? {})) {
 			log.info(`  cv ${name.padEnd(16)} ${c.dim(def.desc ?? "")}`);
@@ -148,7 +148,7 @@ function list(loaded: Loaded) {
 	}
 	for (const [name, pkg] of loaded.packages) {
 		log.info(
-			c.bold(name) + c.dim(`  ${relative(loaded.root, pkg.dir) || "."}`)
+			c.bold(name) + c.dim(`  ${relative(loaded.root, pkg.dir) || "."}`),
 		);
 		for (const [task, def] of Object.entries(pkg.tasks)) {
 			const deps = def.deps?.length ? c.dim(`  <- ${def.deps.join(", ")}`) : "";
@@ -220,7 +220,7 @@ async function main() {
 		for (const node of runner.closure(ids)) {
 			const deps = depsOf(loaded, node);
 			log.info(
-				`${node.id.padEnd(24)}${deps.length ? c.dim("<- " + deps.join(", ")) : ""}`
+				`${node.id.padEnd(24)}${deps.length ? c.dim("<- " + deps.join(", ")) : ""}`,
 			);
 		}
 		return;
@@ -245,8 +245,8 @@ async function main() {
 	if (!loaded.nodes.get(ids[0])?.def.persistent) {
 		log.info(
 			c.dim(
-				`${summary.ran} ran, ${summary.skipped} up to date, ${fmtTime(Date.now() - started)}`
-			)
+				`${summary.ran} ran, ${summary.skipped} up to date, ${fmtTime(Date.now() - started)}`,
+			),
 		);
 	}
 }

@@ -100,7 +100,7 @@ export function encodeXML(input: string): string {
  */
 function getEscaper(
 	regex: RegExp,
-	map: SafeMap<number, string>
+	map: SafeMap<number, string>,
 ): (data: string) => string {
 	return function escape(data: string): string {
 		let match: RegExpExecArray | null;
@@ -134,7 +134,7 @@ export const escapeAttribute: (data: string) => string = getEscaper(
 		[34, "&quot;"],
 		[38, "&amp;"],
 		[160, "&nbsp;"],
-	])
+	]),
 );
 
 /**
@@ -149,7 +149,7 @@ export const escapeText: (data: string) => string = getEscaper(
 		[60, "&lt;"],
 		[62, "&gt;"],
 		[160, "&nbsp;"],
-	])
+	]),
 );
 
 function caseMap(names: string[]): SafeMap<string, string> {
@@ -287,7 +287,7 @@ const unencodedElements = new SafeSet([
  */
 function formatAttributes(
 	attributes: { [name: string]: unknown },
-	xmlMode: XmlMode
+	xmlMode: XmlMode,
 ) {
 	const encode = xmlMode ? encodeXML : escapeAttribute;
 
@@ -358,7 +358,7 @@ const singleTag = new SafeSet([
  */
 export function render(
 	node: AnyNode | ArrayLike<AnyNode>,
-	xmlMode: XmlMode = false
+	xmlMode: XmlMode = false,
 ): string {
 	const nodes = "length" in node ? node : [node];
 

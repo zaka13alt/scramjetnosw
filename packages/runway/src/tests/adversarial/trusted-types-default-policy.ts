@@ -37,7 +37,7 @@ export default [
     script.src = trusted.createScriptURL("data:,0");
     assertEqual(script.src, "data:,0", "TrustedScriptURL accepted");
     assertEqual(child.eval(trusted.createScript("6 * 7")), 42, "TrustedScript accepted");
-  `
+  `,
 	),
 	policyTest(
 		"default-policy-without-requirement",
@@ -53,6 +53,6 @@ export default [
     const script = child.document.createElement("script");
     script.src = "data:,0";
   `,
-		false
+		false,
 	),
 ];

@@ -78,7 +78,7 @@ export default cases.map(([name, url, navSel, anchorSel]) =>
 				if (s1.m !== 1)
 					throw new Error(
 						"client-side nav reloaded (router did not intercept): " +
-							JSON.stringify(s1)
+							JSON.stringify(s1),
 					);
 				let a = false;
 				for (let i = 0; i < 10 && !a; i++) {
@@ -101,7 +101,7 @@ export default cases.map(([name, url, navSel, anchorSel]) =>
 						el.click();
 						return h;
 					},
-					[FINDA, anchorSel]
+					[FINDA, anchorSel],
 				);
 				await sleep(3000);
 				const s2 = await (
@@ -118,16 +118,19 @@ export default cases.map(([name, url, navSel, anchorSel]) =>
 							s1,
 							href,
 							s2,
-						})
+						}),
 				);
 				if (s2.m !== 1)
 					throw new Error(
-						"anchor click " + href + " reloaded the page: " + JSON.stringify(s2)
+						"anchor click " +
+							href +
+							" reloaded the page: " +
+							JSON.stringify(s2),
 					);
 			},
 		}),
 		{
 			timeoutMs: 120000,
-		}
-	)
+		},
+	),
 );

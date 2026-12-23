@@ -56,11 +56,11 @@ export function openWindowSteps(
 	nativeOpen: (
 		url?: string,
 		target?: string,
-		features?: string
+		features?: string,
 	) => Window | null,
 	url?: string,
 	target?: string,
-	features?: string
+	features?: string,
 ): Window | null {
 	// https://html.spec.whatwg.org/multipage/document-sequences.html#valid-navigable-target-name-or-keyword -
 	// the keywords are ASCII case-insensitive, so `_TOP` is `_top`, and would
@@ -77,7 +77,7 @@ export function openWindowSteps(
 			? url
 			: client.rewriteUrl(
 					url,
-					keyword === "_self" ? { navigateType: "location" } : undefined
+					keyword === "_self" ? { navigateType: "location" } : undefined,
 				);
 
 	if (keyword === "_top" || keyword === "_unfencedtop") {
@@ -145,7 +145,7 @@ export const readAddEventListenerOptions = dictionaryReader(
 		once: `boolean = false`,
 		passive: `boolean`,
 		signal: `AbortSignal`,
-	}
+	},
 );
 
 /** https://dom.spec.whatwg.org/#dictdef-eventlisteneroptions */
@@ -153,7 +153,7 @@ export const readEventListenerOptions = dictionaryReader(
 	"EventListenerOptions",
 	{
 		capture: `boolean = false`,
-	}
+	},
 );
 
 /** https://cookiestore.spec.whatwg.org/#dictdef-cookiestoregetoptions */
@@ -162,7 +162,7 @@ export const readCookieStoreGetOptions = dictionaryReader(
 	{
 		name: `USVString`,
 		url: `USVString`,
-	}
+	},
 );
 
 /** https://cookiestore.spec.whatwg.org/#dictdef-cookieinit */
@@ -184,5 +184,5 @@ export const readCookieStoreDeleteOptions = dictionaryReader(
 		name: `required USVString`,
 		partitioned: `boolean = false`,
 		path: `USVString = "/"`,
-	}
+	},
 );

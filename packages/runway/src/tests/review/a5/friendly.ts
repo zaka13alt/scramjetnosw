@@ -37,7 +37,7 @@ export default [
 					log.push("FAIL " + r.url() + " " + r.failure()?.errorText);
 			});
 			page.on("console", (m: any) =>
-				log.push("console." + m.type() + ": " + m.text().slice(0, 300))
+				log.push("console." + m.type() + ": " + m.text().slice(0, 300)),
 			);
 			try {
 				await navigate(`http://localhost:${A}/`);
@@ -47,7 +47,7 @@ export default [
 					.find((f: any) => f.url().includes(`localhost%3A${A}`));
 				const res = fr
 					? await fr.evaluate(
-							"Promise.all([window.__res, window.__srcprop, window.__srcattr])"
+							"Promise.all([window.__res, window.__srcprop, window.__srcattr])",
 						)
 					: "no frame";
 				console.log("FRIENDLY " + JSON.stringify(res) + "\n" + log.join("\n"));

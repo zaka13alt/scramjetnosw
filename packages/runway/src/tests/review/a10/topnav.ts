@@ -26,7 +26,7 @@ ${body}
 						"Content-Type": "application/javascript",
 					});
 					res.end(
-						`window.__count[${JSON.stringify(u)}]=(window.__count[${JSON.stringify(u)}]||0)+1; export const id = Math.random(); export const url = import.meta.url;`
+						`window.__count[${JSON.stringify(u)}]=(window.__count[${JSON.stringify(u)}]||0)+1; export const id = Math.random(); export const url = import.meta.url;`,
 					);
 				} else {
 					res.writeHead(200, {
@@ -50,7 +50,7 @@ const tests = [
 	assertEqual(window.__count['/mod-a.js'], 1, 'module evaluated once');
 	assert(a === b, 'same module namespace');
 	pass();
-	`
+	`,
 	),
 	page(
 		"rv10-topnav-import-after-hash",
@@ -61,7 +61,7 @@ const tests = [
 	console.log('RV10TOP ' + JSON.stringify({count: window.__count, same: a === b}));
 	assertEqual(window.__count['/mod-h.js'], 1, 'module evaluated once');
 	pass();
-	`
+	`,
 	),
 	page(
 		"rv10-topnav-script-module-after-pushstate",
@@ -73,7 +73,7 @@ const tests = [
 	console.log('RV10TOP ' + JSON.stringify({count: window.__count}));
 	assertEqual(window.__count['/mod-s.js'], 1, 'module script + later import() share one instance');
 	pass();
-	`
+	`,
 	),
 	page(
 		"rv10-topnav-url-shape",
@@ -89,7 +89,7 @@ const tests = [
 	console.log('RV10TOP ' + JSON.stringify({s1: w.serializeToString(i1), s2: w.serializeToString(i2)}));
 	assert(!w.serializeToString(i2).includes('%24top'), 'no $top after pushState in top frame');
 	pass();
-	`
+	`,
 	),
 ];
 
@@ -132,7 +132,7 @@ runTest(async () => {
 					"Content-Type": "application/javascript",
 				});
 				res.end(
-					`window.__entry = (window.__entry||0) + 1; export const e = 1;`
+					`window.__entry = (window.__entry||0) + 1; export const e = 1;`,
 				);
 			} else if (u === "/chunk.js") {
 				res.writeHead(200, {
@@ -182,7 +182,7 @@ runTest(async () => {
 					"Content-Type": "application/javascript",
 				});
 				res.end(
-					`window.__entry = (window.__entry||0) + 1; export const e = 1;`
+					`window.__entry = (window.__entry||0) + 1; export const e = 1;`,
 				);
 			} else if (u === "/chunk.js") {
 				res.writeHead(200, {
@@ -229,7 +229,7 @@ runTest(async () => {
 					"Content-Type": "application/javascript",
 				});
 				res.end(
-					`window.__entry = (window.__entry||0) + 1; export const e = 1;`
+					`window.__entry = (window.__entry||0) + 1; export const e = 1;`,
 				);
 			} else if (u === "/chunk.js") {
 				res.writeHead(200, {
@@ -278,7 +278,7 @@ runTest(async () => {
 					"Content-Type": "application/javascript",
 				});
 				res.end(
-					`window.__entry = (window.__entry||0) + 1; export const e = 1;`
+					`window.__entry = (window.__entry||0) + 1; export const e = 1;`,
 				);
 			} else if (u === "/chunk.js") {
 				res.writeHead(200, {

@@ -3,7 +3,7 @@ import { nav, page, find, req, expect, chk } from "./navlib.ts";
 /* eslint-disable quotes */
 
 const landing = page(
-	`<p>landing</p><script>rep({ landed: true, method: document.body.dataset.m });</script>`
+	`<p>landing</p><script>rep({ landed: true, method: document.body.dataset.m });</script>`,
 );
 const landed = (p: string) => (r: any[]) =>
 	!!find(r, (x) => x.landed && x.path.startsWith(p));
@@ -15,7 +15,7 @@ export default [
 		name: "rv4-form-get-relative",
 		routes: {
 			"/": page(
-				`<form id="f" action="search"><input name="q" value="a b&c"><input name="n" value="1"></form>${auto(`document.getElementById("f").submit()`)}`
+				`<form id="f" action="search"><input name="q" value="a b&c"><input name="n" value="1"></form>${auto(`document.getElementById("f").submit()`)}`,
 			),
 			"/search": landing,
 		},
@@ -30,7 +30,7 @@ export default [
 		name: "rv4-form-post-urlencoded-303",
 		routes: {
 			"/": page(
-				`<form id="f" method="post" action="/submit"><input name="a" value="1"><input name="b" value="é x"></form><script>document.cookie="fc=1";</script>${auto(`document.getElementById("f").submit()`)}`
+				`<form id="f" method="post" action="/submit"><input name="a" value="1"><input name="b" value="é x"></form><script>document.cookie="fc=1";</script>${auto(`document.getElementById("f").submit()`)}`,
 			),
 			"/submit": (l) =>
 				l.method === "POST"
@@ -50,13 +50,13 @@ export default [
 			expect(s.body === "a=1&b=%C3%A9+x", "body " + s.body);
 			expect(
 				(s.headers["content-type"] || "").startsWith(
-					"application/x-www-form-urlencoded"
+					"application/x-www-form-urlencoded",
 				),
-				"ct " + s.headers["content-type"]
+				"ct " + s.headers["content-type"],
 			);
 			expect(
 				(s.headers.cookie || "").includes("fc=1"),
-				"cookie on POST " + s.headers.cookie
+				"cookie on POST " + s.headers.cookie,
 			);
 			expect(s.headers.origin === ctx.A, "Origin header " + s.headers.origin);
 			const d = req(ctx, (l) => l.url.startsWith("/done"))!;
@@ -65,7 +65,7 @@ export default [
 			expect(p.href === ctx.A + "/done?ok=1", "final href " + p.href);
 			expect(
 				p.cookie.includes("after=2"),
-				"Set-Cookie on redirect visible " + p.cookie
+				"Set-Cookie on redirect visible " + p.cookie,
 			);
 		}),
 	}),
@@ -81,17 +81,17 @@ export default [
 			expect(s.method === "POST", "method");
 			expect(
 				(s.headers["content-type"] || "").startsWith(
-					"multipart/form-data; boundary="
+					"multipart/form-data; boundary=",
 				),
-				"ct " + s.headers["content-type"]
+				"ct " + s.headers["content-type"],
 			);
 			expect(
 				s.body.includes('filename="hello.txt"') && s.body.includes("FILEBODY"),
-				"file part " + s.body.slice(0, 300)
+				"file part " + s.body.slice(0, 300),
 			);
 			expect(
 				s.body.includes('name="t"') && s.body.includes("txt"),
-				"text part"
+				"text part",
 			);
 		}),
 	}),
@@ -99,7 +99,7 @@ export default [
 		name: "rv4-form-post-textplain",
 		routes: {
 			"/": page(
-				`<form id="f" method="post" enctype="text/plain" action="/tp"><input name="a" value="1"></form>${auto(`document.getElementById("f").submit()`)}`
+				`<form id="f" method="post" enctype="text/plain" action="/tp"><input name="a" value="1"></form>${auto(`document.getElementById("f").submit()`)}`,
 			),
 			"/tp": landing,
 		},
@@ -107,7 +107,7 @@ export default [
 			const s = req(ctx, (l) => l.url === "/tp")!;
 			expect(
 				s.body.replace(/\r?\n$/, "") === "a=1",
-				"body " + JSON.stringify(s.body)
+				"body " + JSON.stringify(s.body),
 			);
 			expect((s.headers["content-type"] || "").startsWith("text/plain"), "ct");
 		}),
@@ -121,7 +121,7 @@ export default [
 					? page(`<script>rep({ landed: true, posted: true });</script>`)
 					: l.url.includes("q=")
 						? page(
-								`<script>rep({ landed: true, gotget: true }); setTimeout(() => location.replace("/page?x=1"), 200);</script>`
+								`<script>rep({ landed: true, gotget: true }); setTimeout(() => location.replace("/page?x=1"), 200);</script>`,
 							)
 						: page(`<form id="e" action="" method="post"><input name="p" value="1"></form><form id="m"><input name="q" value="2"></form>
 							<script>
@@ -136,15 +136,15 @@ export default [
 				expect(!!g, "missing action GET landed");
 				expect(
 					g.href === ctx.A + "/page?q=2",
-					"missing action replaces query " + g.href
+					"missing action replaces query " + g.href,
 				);
 				const p = find(r, (x) => x.posted);
 				const pl = req(ctx, (l) => l.method === "POST")!;
 				expect(
 					pl.url === "/page?x=1",
-					"empty action posts to document URL " + pl.url
+					"empty action posts to document URL " + pl.url,
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -162,7 +162,7 @@ export default [
 				expect(s.url === "/right?z=9", "formaction url " + s.url);
 				expect(s.method === "POST", "formmethod " + s.method);
 				expect(s.body === "a=1&btn=bv", "submitter value in body " + s.body);
-			}
+			},
 		),
 	}),
 	nav({
@@ -172,7 +172,7 @@ export default [
 				<script>window.marker = 5;</script>
 				${auto(`document.getElementById("b").click(); setTimeout(() => rep({ parentStill: true, marker: window.marker }), 1500);`)}`),
 			"/intoframe": page(
-				`<script>rep({ landed: true, framed: window !== parent, pname: window.name });</script>`
+				`<script>rep({ landed: true, framed: window !== parent, pname: window.name });</script>`,
 			),
 		},
 		check: chk(
@@ -183,10 +183,10 @@ export default [
 				expect(p.framed && p.pname === "sink", "in frame sink " + p.pname);
 				expect(
 					find(r, (x) => x.parentStill).marker === 5,
-					"parent not navigated"
+					"parent not navigated",
 				);
 				expect(req(ctx, (l) => l.url === "/intoframe")!.body === "a=1", "body");
-			}
+			},
 		),
 	}),
 	nav({
@@ -220,17 +220,17 @@ export default [
 				const f = find(r, (x) => x.fetched);
 				expect(
 					f.action === ctx.A + "/never",
-					"form.action reads real URL " + f.action
+					"form.action reads real URL " + f.action,
 				);
 				expect(f.status === 200, "status");
 				expect(f.submitterIsButton === "b", "e.submitter");
 				const l = req(ctx, (l) => l.url === "/never")!;
 				expect(
 					(l.headers["content-type"] || "").startsWith("multipart/form-data"),
-					"multipart " + l.headers["content-type"]
+					"multipart " + l.headers["content-type"],
 				);
 				expect(!find(r, (x) => x.navigated), "preventDefault held");
-			}
+			},
 		),
 	}),
 	nav({
@@ -249,14 +249,14 @@ export default [
 				const c = find(r, (x) => x.closed);
 				expect(
 					!!c && !find(r, (x) => x.navigated),
-					"dialog form navigated instead of closing"
+					"dialog form navigated instead of closing",
 				);
 				expect(c.rv === "yes", "returnValue " + c.rv);
 				expect(
 					ctx.log.length === 1,
-					"no extra requests " + ctx.log.map((l) => l.url)
+					"no extra requests " + ctx.log.map((l) => l.url),
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -264,10 +264,10 @@ export default [
 		routes: {
 			"/": page(`<iframe src="/inner"></iframe>`),
 			"/inner": page(
-				`<form id="f" action="res"><input name="q" value="x"></form>${auto(`document.getElementById("f").submit()`)}`
+				`<form id="f" action="res"><input name="q" value="x"></form>${auto(`document.getElementById("f").submit()`)}`,
 			),
 			"/res": page(
-				`<script>rep({ landed: true, framed: window !== parent });</script>`
+				`<script>rep({ landed: true, framed: window !== parent });</script>`,
 			),
 		},
 		check: chk(landed("/res"), (r, ctx) => {
@@ -281,7 +281,7 @@ export default [
 		name: "rv4-form-post-crossorigin-307-body",
 		routes: {
 			"/": page(
-				`<form id="f" method="post" action="\${B}/x"><input name="a" value="1"></form>${auto(`document.getElementById("f").submit()`)}`
+				`<form id="f" method="post" action="\${B}/x"><input name="a" value="1"></form>${auto(`document.getElementById("f").submit()`)}`,
 			),
 			"/x": (l) =>
 				l.server === "B"

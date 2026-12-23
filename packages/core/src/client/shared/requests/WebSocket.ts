@@ -54,7 +54,7 @@ export const CLOSE_NO_STATUS = 1005;
 export function reportedClose(
 	code: number,
 	reason: string,
-	sent: { code: number; reason: string } | null
+	sent: { code: number; reason: string } | null,
 ): { code: number; reason: string } {
 	if (code !== 0) return { code, reason };
 
@@ -66,7 +66,7 @@ export const utf8Length = (reason: string): number =>
 	Reflect_apply(
 		TypedArray_prototype_byteLength,
 		TextEncoder_encode(reason),
-		[]
+		[],
 	);
 
 /**
@@ -77,7 +77,7 @@ export function validateClose(
 	client: ScramjetClient,
 	iface: "WebSocket" | "WebSocketStream",
 	code: number | undefined,
-	reason: string | undefined
+	reason: string | undefined,
 ) {
 	// the code is either absent, 1000, or in the registered private range
 	if (code !== undefined && code !== 1000 && (code < 3000 || code > 4999)) {
@@ -111,7 +111,7 @@ export function validateClose(
 export function parseWebSocketUrl(
 	client: ScramjetClient,
 	iface: "WebSocket" | "WebSocketStream",
-	url: string
+	url: string,
 ): _URL {
 	let parsed: _URL;
 	try {
@@ -172,7 +172,7 @@ const isToken = (s: string): boolean => {
 export function validateProtocols(
 	client: ScramjetClient,
 	iface: "WebSocket" | "WebSocketStream",
-	protocols: readonly string[]
+	protocols: readonly string[],
 ) {
 	for (let i = 0; i < protocols.length; i++) {
 		const protocol = protocols[i];
@@ -209,7 +209,7 @@ export function validateProtocols(
 export function webSocketHeaders(
 	client: ScramjetClient,
 	self: Self,
-	url: _URL
+	url: _URL,
 ): RawHeaders {
 	const origin = client.siteOrigin;
 	const opaque = origin === null || origin === "null";
@@ -227,7 +227,7 @@ export function webSocketHeaders(
 	const cookies = client.context.cookieJar.getCookies(
 		url,
 		false,
-		sameSite ? "strict" : "cross-site"
+		sameSite ? "strict" : "cross-site",
 	);
 	if (cookies !== "") headers[headers.length] = ["Cookie", cookies];
 
@@ -360,439 +360,441 @@ export default function (client: ScramjetClient, self: Self) {
 
 	const socketmap = client.box.socketmap;
 
-	client.Intercept(class extends WebSocket {
-		@Constructor("USVString", "optional (DOMString or sequence<DOMString>)")
-		static konstructor(url: string, protocols: string | string[] = []) {
-			// steps 1-6: a URL that cannot be a socket's is a SyntaxError here,
-			// before anything is created
-			const parsed = parseWebSocketUrl(client, "WebSocket", url);
-			// a single string is a list of one
-			if (typeof protocols === "string") protocols = [protocols];
-			validateProtocols(client, "WebSocket", protocols);
+	client.Intercept(
+		class extends WebSocket {
+			@Constructor("USVString", "optional (DOMString or sequence<DOMString>)")
+			static konstructor(url: string, protocols: string | string[] = []) {
+				// steps 1-6: a URL that cannot be a socket's is a SyntaxError here,
+				// before anything is created
+				const parsed = parseWebSocketUrl(client, "WebSocket", url);
+				// a single string is a list of one
+				if (typeof protocols === "string") protocols = [protocols];
+				validateProtocols(client, "WebSocket", protocols);
 
-			const fakeWebSocket = new EventTarget();
-			// the page's prototype, which it may have modified - intentional:
-			// that is what a real socket would inherit from too
-			Object_setPrototypeOf(fakeWebSocket, WebSocket_prototype);
-			// no own `constructor`: it used to be assigned here, which left an
-			// own property on every instance where a real WebSocket has none,
-			// so `Object.getOwnPropertyNames(ws)` answered ["constructor"].
-			// `WebSocket.prototype.constructor` already names the interface
-			// object, and this object's prototype *is* that prototype
+				const fakeWebSocket = new EventTarget();
+				// the page's prototype, which it may have modified - intentional:
+				// that is what a real socket would inherit from too
+				Object_setPrototypeOf(fakeWebSocket, WebSocket_prototype);
+				// no own `constructor`: it used to be assigned here, which left an
+				// own property on every instance where a real WebSocket has none,
+				// so `Object.getOwnPropertyNames(ws)` answered ["constructor"].
+				// `WebSocket.prototype.constructor` already names the interface
+				// object, and this object's prototype *is* that prototype
 
-			const barews = client.bare.createWebSocket(
-				parsed.href,
-				protocols,
-				webSocketHeaders(client, self, parsed)
-			);
-
-			const state: FakeWebSocketState = {
-				protocol: "",
-				extensions: "",
-				url: parsed.href,
-				binaryType: "blob",
-				barews,
-				readyState: WEBSOCKET_CONNECTING,
-				failed: false,
-				sentClose: null,
-				fail: () => {
-					setTimeout(() => {
-						state.steps.push(() => {
-							if (state.readyState === WEBSOCKET_CLOSED) return;
-							connectionClosed(CLOSE_ABNORMAL, "", true);
-						});
-					}, 0);
-				},
-				steps: new OrderedSteps(),
-				outgoing: new OrderedSteps(),
-
-				// the `on*` handlers are ordinary listeners on the socket, added
-				// when each is first set - see `EventHandlerSlot` - so they see
-				// the same stand-in the page's own listeners do, in the order
-				// they would run natively
-				handlers: {
-					open: new EventHandlerSlot(client, fakeWebSocket, "open"),
-					message: new EventHandlerSlot(client, fakeWebSocket, "message"),
-					close: new EventHandlerSlot(client, fakeWebSocket, "close"),
-					error: new EventHandlerSlot(client, fakeWebSocket, "error"),
-				},
-			};
-
-			// https://websockets.spec.whatwg.org/#feedback-from-the-protocol -
-			// "the WebSocket connection is closed". CLOSED first, then `error`
-			// if the connection failed, then `close`.
-			const connectionClosed = (
-				code: number,
-				reason: string,
-				failed: boolean
-			) => {
-				state.readyState = WEBSOCKET_CLOSED;
-				if (failed) client.dispatchEvent(fakeWebSocket, new Event("error"));
-				client.dispatchEvent(
-					fakeWebSocket,
-					new CloseEvent("close", {
-						code,
-						reason,
-						// 1006 is what a connection that ended without a closing
-						// handshake reports; anything else came with one
-						wasClean: !failed && code !== CLOSE_ABNORMAL,
-					})
+				const barews = client.bare.createWebSocket(
+					parsed.href,
+					protocols,
+					webSocketHeaders(client, self, parsed),
 				);
-			};
 
-			// true once the page has been told the socket is closed, after
-			// which nothing the transport says reaches it
-			const finished = () =>
-				state.failed || state.readyState === WEBSOCKET_CLOSED;
+				const state: FakeWebSocketState = {
+					protocol: "",
+					extensions: "",
+					url: parsed.href,
+					binaryType: "blob",
+					barews,
+					readyState: WEBSOCKET_CONNECTING,
+					failed: false,
+					sentClose: null,
+					fail: () => {
+						setTimeout(() => {
+							state.steps.push(() => {
+								if (state.readyState === WEBSOCKET_CLOSED) return;
+								connectionClosed(CLOSE_ABNORMAL, "", true);
+							});
+						}, 0);
+					},
+					steps: new OrderedSteps(),
+					outgoing: new OrderedSteps(),
 
-			barews.addEventListener("open", () => {
-				// failed while connecting: the handshake is complete, so there
-				// is finally something to close, and the page must not see an
-				// `open` for a socket it has already been told is closed
-				if (state.failed) {
-					try {
-						barews.close(1000, "");
-					} catch {}
+					// the `on*` handlers are ordinary listeners on the socket, added
+					// when each is first set - see `EventHandlerSlot` - so they see
+					// the same stand-in the page's own listeners do, in the order
+					// they would run natively
+					handlers: {
+						open: new EventHandlerSlot(client, fakeWebSocket, "open"),
+						message: new EventHandlerSlot(client, fakeWebSocket, "message"),
+						close: new EventHandlerSlot(client, fakeWebSocket, "close"),
+						error: new EventHandlerSlot(client, fakeWebSocket, "error"),
+					},
+				};
 
-					return;
-				}
-				if (finished()) return;
-
-				state.steps.push(() => {
-					state.readyState = WEBSOCKET_OPEN;
-					state.protocol = barews.protocol;
-					state.extensions = barews.extensions;
-					client.dispatchEvent(fakeWebSocket, new Event("open"));
-				});
-			});
-			barews.addEventListener("close", (ev: CloseEvent) => {
-				if (finished()) return;
-				// read now: the queue can hold this past the listener's return
-				const { code, reason } = ev;
-
-				state.steps.push(() => {
-					if (state.readyState === WEBSOCKET_CLOSED) return;
-					// a close before the handshake finished is a failed
-					// connection, whatever the transport put in it
-					if (state.readyState === WEBSOCKET_CONNECTING) {
-						connectionClosed(CLOSE_ABNORMAL, "", true);
-					} else {
-						const reported = reportedClose(code, reason, state.sentClose);
-						connectionClosed(reported.code, reported.reason, false);
-					}
-				});
-			});
-			barews.addEventListener("error", () => {
-				if (finished()) return;
-
-				// the transport reports a failure as an `error` and may never
-				// follow it with a `close`, so this is the connection closing,
-				// and a `close` from it afterwards is ignored
-				state.steps.push(() => {
-					if (state.readyState === WEBSOCKET_CLOSED) return;
-					connectionClosed(CLOSE_ABNORMAL, "", true);
-				});
-			});
-			barews.addEventListener("message", (ev: MessageEvent) => {
-				if (finished()) return;
-				// read now: the queue can hold this past the listener's return
-				const { data, lastEventId } = ev;
-
-				const deliver = (payload: unknown) => {
-					// messages still arrive while CLOSING, but not once closed
-					if (state.readyState === WEBSOCKET_CLOSED) return;
+				// https://websockets.spec.whatwg.org/#feedback-from-the-protocol -
+				// "the WebSocket connection is closed". CLOSED first, then `error`
+				// if the connection failed, then `close`.
+				const connectionClosed = (
+					code: number,
+					reason: string,
+					failed: boolean,
+				) => {
+					state.readyState = WEBSOCKET_CLOSED;
+					if (failed) client.dispatchEvent(fakeWebSocket, new Event("error"));
 					client.dispatchEvent(
 						fakeWebSocket,
-						new MessageEvent("message", {
-							data: payload,
-							// https://websockets.spec.whatwg.org/#feedback-from-the-protocol
-							// - the socket URL's origin, which the transport
-							// does not fill in
-							origin: parsed.origin,
-							lastEventId,
-						})
+						new CloseEvent("close", {
+							code,
+							reason,
+							// 1006 is what a connection that ended without a closing
+							// handshake reports; anything else came with one
+							wasClean: !failed && code !== CLOSE_ABNORMAL,
+						}),
 					);
 				};
 
-				if (typeof data === "string") {
-					state.steps.push(() => deliver(data));
-				} else if ("byteLength" in data) {
-					// arraybuffer, convert to blob if needed or set the proper prototype
-					if (state.binaryType === "blob") {
-						const blob = new Blob([data]);
-						state.steps.push(() => deliver(blob));
-					} else {
-						Object_setPrototypeOf(data, ArrayBuffer_prototype);
-						state.steps.push(() => deliver(data));
+				// true once the page has been told the socket is closed, after
+				// which nothing the transport says reaches it
+				const finished = () =>
+					state.failed || state.readyState === WEBSOCKET_CLOSED;
+
+				barews.addEventListener("open", () => {
+					// failed while connecting: the handshake is complete, so there
+					// is finally something to close, and the page must not see an
+					// `open` for a socket it has already been told is closed
+					if (state.failed) {
+						try {
+							barews.close(1000, "");
+						} catch {}
+
+						return;
 					}
-				} else if ("arrayBuffer" in data) {
-					// blob, convert to arraybuffer if neccesary - which takes a
-					// turn, so it holds its place in the queue while it does
-					if (state.binaryType === "arraybuffer") {
-						const ready = state.steps.reserve();
-						Promise_then(
-							new client.native.Blob(data).arrayBuffer(),
-							(buffer: ArrayBuffer) => {
-								Object_setPrototypeOf(buffer, ArrayBuffer_prototype);
-								ready(() => deliver(buffer));
-							},
-							() => ready(() => {})
-						);
-					} else {
-						state.steps.push(() => deliver(data));
-					}
-				}
-			});
+					if (finished()) return;
 
-			socketmap.set(fakeWebSocket as unknown as WebSocket, state);
-
-			return fakeWebSocket;
-		}
-
-		@Type("USVString")
-		get url() {
-			const ws = socketmap.get(this);
-			if (!ws) return super.url;
-
-			return ws.url;
-		}
-
-		@Type("unsigned short")
-		get readyState() {
-			const ws = socketmap.get(this);
-			if (!ws) return super.readyState;
-
-			return ws.readyState;
-		}
-
-		@Type("unsigned long long")
-		get bufferedAmount() {
-			const ws = socketmap.get(this);
-			if (!ws) return super.bufferedAmount;
-
-			return 0;
-		}
-
-		@Type("DOMString")
-		get extensions() {
-			const ws = socketmap.get(this);
-			if (!ws) return super.extensions;
-
-			return ws.extensions;
-		}
-
-		@Type("DOMString")
-		get protocol() {
-			const ws = socketmap.get(this);
-			if (!ws) return super.protocol;
-
-			return ws.protocol;
-		}
-
-		@Type("BinaryType")
-		get binaryType() {
-			const ws = socketmap.get(this);
-			if (!ws) return super.binaryType;
-
-			return ws.binaryType;
-		}
-
-		@Type("BinaryType")
-		set binaryType(v: BinaryType) {
-			const ws = socketmap.get(this);
-			if (!ws) {
-				super.binaryType = v;
-
-				return;
-			}
-
-			// anything outside the enum is ignored rather than thrown on, which
-			// is what the native setter does for a non-nullable enum attribute
-			if (v === "blob" || v === "arraybuffer") ws.binaryType = v;
-		}
-
-		@Type("EventHandler")
-		get onopen() {
-			const ws = socketmap.get(this);
-			if (!ws) return super.onopen;
-
-			return ws.handlers.open.get();
-		}
-
-		@Type("EventHandler")
-		set onopen(v: ((ev: Event) => any) | null) {
-			const ws = socketmap.get(this);
-			if (!ws) {
-				super.onopen = v;
-
-				return;
-			}
-
-			ws.handlers.open.set(v);
-		}
-
-		@Type("EventHandler")
-		get onmessage() {
-			const ws = socketmap.get(this);
-			if (!ws) return super.onmessage;
-
-			return ws.handlers.message.get();
-		}
-
-		@Type("EventHandler")
-		set onmessage(v: ((ev: MessageEvent) => any) | null) {
-			const ws = socketmap.get(this);
-			if (!ws) {
-				super.onmessage = v;
-
-				return;
-			}
-
-			ws.handlers.message.set(v);
-		}
-
-		@Type("EventHandler")
-		get onclose() {
-			const ws = socketmap.get(this);
-			if (!ws) return super.onclose;
-
-			return ws.handlers.close.get();
-		}
-
-		@Type("EventHandler")
-		set onclose(v: ((ev: CloseEvent) => any) | null) {
-			const ws = socketmap.get(this);
-			if (!ws) {
-				super.onclose = v;
-
-				return;
-			}
-
-			ws.handlers.close.set(v);
-		}
-
-		@Type("EventHandler")
-		get onerror() {
-			const ws = socketmap.get(this);
-			if (!ws) return super.onerror;
-
-			return ws.handlers.error.get();
-		}
-
-		@Type("EventHandler")
-		set onerror(v: ((ev: Event) => any) | null) {
-			const ws = socketmap.get(this);
-			if (!ws) {
-				super.onerror = v;
-
-				return;
-			}
-
-			ws.handlers.error.set(v);
-		}
-
-		@Arguments("(BufferSource or Blob or USVString)")
-		send(data) {
-			const ws = socketmap.get(this);
-			if (!ws) return super.send(data);
-
-			// https://websockets.spec.whatwg.org/#dom-websocket-send step 1.
-			// Only CONNECTING throws; a send on a CLOSING or CLOSED socket is
-			// discarded silently. This is how a page finds out it raced its own
-			// handshake, and without it that race just vanished
-			if (ws.readyState === WEBSOCKET_CONNECTING) {
-				throw client.errors.domException("InvalidStateError", {
-					execute: "send",
-					on: "WebSocket",
-					detail: "Still in CONNECTING state.",
+					state.steps.push(() => {
+						state.readyState = WEBSOCKET_OPEN;
+						state.protocol = barews.protocol;
+						state.extensions = barews.extensions;
+						client.dispatchEvent(fakeWebSocket, new Event("open"));
+					});
 				});
+				barews.addEventListener("close", (ev: CloseEvent) => {
+					if (finished()) return;
+					// read now: the queue can hold this past the listener's return
+					const { code, reason } = ev;
+
+					state.steps.push(() => {
+						if (state.readyState === WEBSOCKET_CLOSED) return;
+						// a close before the handshake finished is a failed
+						// connection, whatever the transport put in it
+						if (state.readyState === WEBSOCKET_CONNECTING) {
+							connectionClosed(CLOSE_ABNORMAL, "", true);
+						} else {
+							const reported = reportedClose(code, reason, state.sentClose);
+							connectionClosed(reported.code, reported.reason, false);
+						}
+					});
+				});
+				barews.addEventListener("error", () => {
+					if (finished()) return;
+
+					// the transport reports a failure as an `error` and may never
+					// follow it with a `close`, so this is the connection closing,
+					// and a `close` from it afterwards is ignored
+					state.steps.push(() => {
+						if (state.readyState === WEBSOCKET_CLOSED) return;
+						connectionClosed(CLOSE_ABNORMAL, "", true);
+					});
+				});
+				barews.addEventListener("message", (ev: MessageEvent) => {
+					if (finished()) return;
+					// read now: the queue can hold this past the listener's return
+					const { data, lastEventId } = ev;
+
+					const deliver = (payload: unknown) => {
+						// messages still arrive while CLOSING, but not once closed
+						if (state.readyState === WEBSOCKET_CLOSED) return;
+						client.dispatchEvent(
+							fakeWebSocket,
+							new MessageEvent("message", {
+								data: payload,
+								// https://websockets.spec.whatwg.org/#feedback-from-the-protocol
+								// - the socket URL's origin, which the transport
+								// does not fill in
+								origin: parsed.origin,
+								lastEventId,
+							}),
+						);
+					};
+
+					if (typeof data === "string") {
+						state.steps.push(() => deliver(data));
+					} else if ("byteLength" in data) {
+						// arraybuffer, convert to blob if needed or set the proper prototype
+						if (state.binaryType === "blob") {
+							const blob = new Blob([data]);
+							state.steps.push(() => deliver(blob));
+						} else {
+							Object_setPrototypeOf(data, ArrayBuffer_prototype);
+							state.steps.push(() => deliver(data));
+						}
+					} else if ("arrayBuffer" in data) {
+						// blob, convert to arraybuffer if neccesary - which takes a
+						// turn, so it holds its place in the queue while it does
+						if (state.binaryType === "arraybuffer") {
+							const ready = state.steps.reserve();
+							Promise_then(
+								new client.native.Blob(data).arrayBuffer(),
+								(buffer: ArrayBuffer) => {
+									Object_setPrototypeOf(buffer, ArrayBuffer_prototype);
+									ready(() => deliver(buffer));
+								},
+								() => ready(() => {}),
+							);
+						} else {
+							state.steps.push(() => deliver(data));
+						}
+					}
+				});
+
+				socketmap.set(fakeWebSocket as unknown as WebSocket, state);
+
+				return fakeWebSocket;
 			}
-			if (ws.readyState !== WEBSOCKET_OPEN) return;
 
-			// the transport's send is async: returning its promise handed the
-			// page a value where native returns undefined, and a failure in it
-			// became an unhandled rejection the page never asked for
-			const transmit = (payload: unknown) => {
-				Promise_then(ws.barews.send(payload as string), undefined, () => {});
-			};
+			@Type("USVString")
+			get url() {
+				const ws = socketmap.get(this);
+				if (!ws) return super.url;
 
-			// https://webidl.spec.whatwg.org/#es-union: a BufferSource goes as
-			// itself, a Blob as its bytes, and anything else is converted to a
-			// string. The transport only knows those three, and threw at a number
-			if (idlIsBufferSource(data)) {
-				ws.outgoing.push(() => transmit(data));
-
-				return;
+				return ws.url;
 			}
-			if (typeof data === "object" && data) {
-				// the `size` getter is the brand check: `arrayBuffer()` returns a
-				// promise, so on something that is not a Blob it rejects rather
-				// than throwing, and every object would have looked like one
-				let isBlob = false;
-				try {
-					void new client.native.Blob(data).size;
-					isBlob = true;
-				} catch {
-					// not a Blob
-				}
-				if (isBlob) {
-					const bytes: Promise<ArrayBuffer> = new client.native.Blob(
-						data
-					).arrayBuffer();
-					const ready = ws.outgoing.reserve();
-					Promise_then(
-						bytes,
-						(buffer: ArrayBuffer) => ready(() => transmit(buffer)),
-						() => ready(() => {})
-					);
+
+			@Type("unsigned short")
+			get readyState() {
+				const ws = socketmap.get(this);
+				if (!ws) return super.readyState;
+
+				return ws.readyState;
+			}
+
+			@Type("unsigned long long")
+			get bufferedAmount() {
+				const ws = socketmap.get(this);
+				if (!ws) return super.bufferedAmount;
+
+				return 0;
+			}
+
+			@Type("DOMString")
+			get extensions() {
+				const ws = socketmap.get(this);
+				if (!ws) return super.extensions;
+
+				return ws.extensions;
+			}
+
+			@Type("DOMString")
+			get protocol() {
+				const ws = socketmap.get(this);
+				if (!ws) return super.protocol;
+
+				return ws.protocol;
+			}
+
+			@Type("BinaryType")
+			get binaryType() {
+				const ws = socketmap.get(this);
+				if (!ws) return super.binaryType;
+
+				return ws.binaryType;
+			}
+
+			@Type("BinaryType")
+			set binaryType(v: BinaryType) {
+				const ws = socketmap.get(this);
+				if (!ws) {
+					super.binaryType = v;
 
 					return;
 				}
+
+				// anything outside the enum is ignored rather than thrown on, which
+				// is what the native setter does for a non-nullable enum attribute
+				if (v === "blob" || v === "arraybuffer") ws.binaryType = v;
 			}
 
-			const text = idlUSVString(data);
-			ws.outgoing.push(() => transmit(text));
-		}
+			@Type("EventHandler")
+			get onopen() {
+				const ws = socketmap.get(this);
+				if (!ws) return super.onopen;
 
-		// https://websockets.spec.whatwg.org/#dom-websocket-close
-		@Arguments("optional [Clamp] unsigned short", "optional USVString")
-		close(code?: number, reason?: string) {
-			const ws = socketmap.get(this);
-			if (!ws) return super.close(code, reason);
-
-			// steps 1 and 2. `[Clamp]` has already pinned the code to 0..65535
-			validateClose(client, "WebSocket", code, reason);
-
-			// step 3.1: already closing or closed, so there is nothing to do -
-			// and in particular no error to raise
-			if (
-				ws.readyState === WEBSOCKET_CLOSING ||
-				ws.readyState === WEBSOCKET_CLOSED
-			) {
-				return;
+				return ws.handlers.open.get();
 			}
 
-			const connecting = ws.readyState === WEBSOCKET_CONNECTING;
-			ws.readyState = WEBSOCKET_CLOSING;
+			@Type("EventHandler")
+			set onopen(v: ((ev: Event) => any) | null) {
+				const ws = socketmap.get(this);
+				if (!ws) {
+					super.onopen = v;
 
-			// step 3.2: closing during the handshake fails the connection:
-			// `error`, then a `close` with 1006 and wasClean false. The
-			// transport has no socket to close yet - reaching into it threw a
-			// TypeError naming its own private field at the page - so it is
-			// closed when it opens, and meanwhile the page hears the failure
-			// from a task of its own, as it would natively
-			if (connecting) {
-				ws.failed = true;
-				ws.fail();
+					return;
+				}
 
-				return;
+				ws.handlers.open.set(v);
 			}
 
-			// step 3.4: start the closing handshake
-			ws.sentClose = { code: code ?? 1000, reason: reason ?? "" };
-			try {
-				ws.barews.close(ws.sentClose.code, ws.sentClose.reason);
-			} catch {}
-		}
-	});
+			@Type("EventHandler")
+			get onmessage() {
+				const ws = socketmap.get(this);
+				if (!ws) return super.onmessage;
+
+				return ws.handlers.message.get();
+			}
+
+			@Type("EventHandler")
+			set onmessage(v: ((ev: MessageEvent) => any) | null) {
+				const ws = socketmap.get(this);
+				if (!ws) {
+					super.onmessage = v;
+
+					return;
+				}
+
+				ws.handlers.message.set(v);
+			}
+
+			@Type("EventHandler")
+			get onclose() {
+				const ws = socketmap.get(this);
+				if (!ws) return super.onclose;
+
+				return ws.handlers.close.get();
+			}
+
+			@Type("EventHandler")
+			set onclose(v: ((ev: CloseEvent) => any) | null) {
+				const ws = socketmap.get(this);
+				if (!ws) {
+					super.onclose = v;
+
+					return;
+				}
+
+				ws.handlers.close.set(v);
+			}
+
+			@Type("EventHandler")
+			get onerror() {
+				const ws = socketmap.get(this);
+				if (!ws) return super.onerror;
+
+				return ws.handlers.error.get();
+			}
+
+			@Type("EventHandler")
+			set onerror(v: ((ev: Event) => any) | null) {
+				const ws = socketmap.get(this);
+				if (!ws) {
+					super.onerror = v;
+
+					return;
+				}
+
+				ws.handlers.error.set(v);
+			}
+
+			@Arguments("(BufferSource or Blob or USVString)")
+			send(data) {
+				const ws = socketmap.get(this);
+				if (!ws) return super.send(data);
+
+				// https://websockets.spec.whatwg.org/#dom-websocket-send step 1.
+				// Only CONNECTING throws; a send on a CLOSING or CLOSED socket is
+				// discarded silently. This is how a page finds out it raced its own
+				// handshake, and without it that race just vanished
+				if (ws.readyState === WEBSOCKET_CONNECTING) {
+					throw client.errors.domException("InvalidStateError", {
+						execute: "send",
+						on: "WebSocket",
+						detail: "Still in CONNECTING state.",
+					});
+				}
+				if (ws.readyState !== WEBSOCKET_OPEN) return;
+
+				// the transport's send is async: returning its promise handed the
+				// page a value where native returns undefined, and a failure in it
+				// became an unhandled rejection the page never asked for
+				const transmit = (payload: unknown) => {
+					Promise_then(ws.barews.send(payload as string), undefined, () => {});
+				};
+
+				// https://webidl.spec.whatwg.org/#es-union: a BufferSource goes as
+				// itself, a Blob as its bytes, and anything else is converted to a
+				// string. The transport only knows those three, and threw at a number
+				if (idlIsBufferSource(data)) {
+					ws.outgoing.push(() => transmit(data));
+
+					return;
+				}
+				if (typeof data === "object" && data) {
+					// the `size` getter is the brand check: `arrayBuffer()` returns a
+					// promise, so on something that is not a Blob it rejects rather
+					// than throwing, and every object would have looked like one
+					let isBlob = false;
+					try {
+						void new client.native.Blob(data).size;
+						isBlob = true;
+					} catch {
+						// not a Blob
+					}
+					if (isBlob) {
+						const bytes: Promise<ArrayBuffer> = new client.native.Blob(
+							data,
+						).arrayBuffer();
+						const ready = ws.outgoing.reserve();
+						Promise_then(
+							bytes,
+							(buffer: ArrayBuffer) => ready(() => transmit(buffer)),
+							() => ready(() => {}),
+						);
+
+						return;
+					}
+				}
+
+				const text = idlUSVString(data);
+				ws.outgoing.push(() => transmit(text));
+			}
+
+			// https://websockets.spec.whatwg.org/#dom-websocket-close
+			@Arguments("optional [Clamp] unsigned short", "optional USVString")
+			close(code?: number, reason?: string) {
+				const ws = socketmap.get(this);
+				if (!ws) return super.close(code, reason);
+
+				// steps 1 and 2. `[Clamp]` has already pinned the code to 0..65535
+				validateClose(client, "WebSocket", code, reason);
+
+				// step 3.1: already closing or closed, so there is nothing to do -
+				// and in particular no error to raise
+				if (
+					ws.readyState === WEBSOCKET_CLOSING ||
+					ws.readyState === WEBSOCKET_CLOSED
+				) {
+					return;
+				}
+
+				const connecting = ws.readyState === WEBSOCKET_CONNECTING;
+				ws.readyState = WEBSOCKET_CLOSING;
+
+				// step 3.2: closing during the handshake fails the connection:
+				// `error`, then a `close` with 1006 and wasClean false. The
+				// transport has no socket to close yet - reaching into it threw a
+				// TypeError naming its own private field at the page - so it is
+				// closed when it opens, and meanwhile the page hears the failure
+				// from a task of its own, as it would natively
+				if (connecting) {
+					ws.failed = true;
+					ws.fail();
+
+					return;
+				}
+
+				// step 3.4: start the closing handshake
+				ws.sentClose = { code: code ?? 1000, reason: reason ?? "" };
+				try {
+					ws.barews.close(ws.sentClose.code, ws.sentClose.reason);
+				} catch {}
+			}
+		},
+	);
 }

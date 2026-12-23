@@ -26,7 +26,7 @@ export default [
 		await new Promise(r => setTimeout(r, 100));
 		await rec("after", () => clean(document.getElementById("ng").innerHTML));
 		await rec("href", () => document.getElementById("nga").href);
-		`
+		`,
 	),
 	fw(
 		"vue2",
@@ -40,7 +40,7 @@ export default [
 		await new Promise(r => setTimeout(r, 50));
 		await rec("after", () => document.getElementById("v2").innerHTML);
 		await rec("href", () => document.getElementById("v2a").href);
-		`
+		`,
 	),
 	fw(
 		"htmx",
@@ -53,6 +53,6 @@ export default [
 		f.innerHTML = "<a hx-boost='true' href='/b'>b</a>";
 		htmx.process(f);
 		await rec("processed", () => f.innerHTML);
-		`
+		`,
 	),
 ];

@@ -11,7 +11,7 @@ function server(s: any) {
 		res.end(
 			JSON.stringify({
 				path: req.url,
-			})
+			}),
 		);
 	});
 }

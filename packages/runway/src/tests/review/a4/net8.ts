@@ -31,13 +31,13 @@ export default [
 		assertEqual(XMLHttpRequest.DONE, 4, "xhr consts");
 		assert(Object.getOwnPropertyNames(window).includes("fetch"), "own fetch");
 		assert(!Object.getOwnPropertyDescriptor(window, "fetch").enumerable === false, "enumerable fetch");
-	`
+	`,
 	),
 	t(
 		"rv4-h-sentry-style-fetch-detect",
 		`
 		const isNative = (f) => /^function fetch\\(\\)\\s+\\{\\s+\\[native code\\]\\s+\\}$/.test(f.toString());
 		assert(isNative(window.fetch), "sentry isNativeFetch: " + window.fetch.toString());
-	`
+	`,
 	),
 ];

@@ -35,7 +35,7 @@ export const common: Handler = (req, res) => {
 					url: req.url,
 					headers: req.headers,
 					body,
-				})
+				}),
 			);
 		});
 		return;
@@ -101,7 +101,7 @@ export function t(name: string, js: string, extra?: (server: Server) => void) {
 		async start(server) {
 			extra?.(server);
 			api(server, (req, res) =>
-				res.headersSent ? undefined : common(req, res)
+				res.headersSent ? undefined : common(req, res),
 			);
 		},
 	});
@@ -124,7 +124,7 @@ export default [
 		assert(r5.ok, "call self");
 		const { fetch: f2 } = window;
 		assert((await f2("/echo")).ok, "destructured");
-	`
+	`,
 	),
 	t(
 		"rv4-fetch-input-shapes",
@@ -144,7 +144,7 @@ export default [
 		assertEqual(j.headers["x-a"], "1", "header");
 		r = await fetch({ toString() { return "/echo?obj"; } });
 		assertEqual(r.url, abs + "?obj", "stringifiable object");
-	`
+	`,
 	),
 	t(
 		"rv4-fetch-init-headers-shapes",
@@ -160,7 +160,7 @@ export default [
 		j = await (await fetch("/echo", { headers: resp.headers })).json();
 		assertEqual(j.headers["x-custom"], "abc", "fetched headers forwarded");
 		assert(!Object.keys(j.headers).some(k => k.startsWith("x-scramjet")), "no carrier leak: " + Object.keys(j.headers).join());
-	`
+	`,
 	),
 	t(
 		"rv4-fetch-init-is-request",
@@ -173,7 +173,7 @@ export default [
 		const r2 = new Request("/echo?two", new Request("/other", { method: "DELETE" }));
 		assertEqual(r2.method, "DELETE", "new Request(url, request)");
 		assertEqual(r2.url, location.origin + "/echo?two", "url");
-	`
+	`,
 	),
 	t(
 		"rv4-fetch-response-props",
@@ -198,7 +198,7 @@ export default [
 		assertEqual(h2.get("x-custom"), "abc", "copy");
 		const resp = new Response("x", { headers: t.headers });
 		assertEqual(resp.headers.get("x-custom"), "abc", "response copy");
-	`
+	`,
 	),
 	t(
 		"rv4-subclass-request-response-headers",
@@ -217,7 +217,7 @@ export default [
 		assertEqual(h.get("a"), "b", "get");
 		const resp = await fetch(r);
 		assert(resp.ok, "fetch subclassed request");
-	`
+	`,
 	),
 	t(
 		"rv4-xhr-jquery-open",
@@ -244,7 +244,7 @@ export default [
 			x.onerror = () => rej(new Error("xhr error 2"));
 			x.send("{}");
 		});
-	`
+	`,
 	),
 	t(
 		"rv4-xhr-headers-and-events",
@@ -273,7 +273,7 @@ export default [
 			x.send();
 		});
 		assertEqual(events.filter(e => e !== "progress").join(","), "rs1,loadstart,rs2,rs3,rs4,load,loadend", "event order");
-	`
+	`,
 	),
 	t(
 		"rv4-xhr-responsetypes",
@@ -294,7 +294,7 @@ export default [
 				x.send();
 			});
 		}
-	`
+	`,
 	),
 	t(
 		"rv4-xhr-upload-progress",
@@ -309,7 +309,7 @@ export default [
 			x.onerror = () => rej(new Error("err"));
 			x.send("a".repeat(100000));
 		});
-	`
+	`,
 	),
 	t(
 		"rv4-xhr-sync",
@@ -321,7 +321,7 @@ export default [
 			x.send();
 		} catch (e) { threw = e.name + ": " + e.message; }
 		assertEqual(threw, null, "sync xhr open/send should not throw");
-	`
+	`,
 	),
 	t(
 		"rv4-xhr-sync-undefined-async",
@@ -334,7 +334,7 @@ export default [
 		} catch (e) { threw = e.name + ": " + e.message; }
 		assertEqual(threw, null, "open with undefined async");
 		console.log("sync-undefined status", x.status, x.readyState, x.responseText);
-	`
+	`,
 	),
 	t(
 		"rv4-eventsource",
@@ -358,7 +358,7 @@ export default [
 		const es2 = new EventSource(new URL("/sse", location.href), { withCredentials: true });
 		assert(es2.withCredentials, "withCredentials");
 		es2.close();
-	`
+	`,
 	),
 	t(
 		"rv4-document-cookie",
@@ -377,7 +377,7 @@ export default [
 		const j = await (await fetch("/echo")).json();
 		assert((j.headers.cookie || "").includes("b=2"), "cookie sent: " + j.headers.cookie);
 		assert((j.headers.cookie || "").includes("srvhttp=2"), "httponly sent");
-	`
+	`,
 	),
 	t(
 		"rv4-cookiestore",
@@ -399,7 +399,7 @@ export default [
 		assert((j.headers.cookie || "").includes("cs2=x"), "sent to server: " + j.headers.cookie);
 		await new Promise(r => setTimeout(r, 200));
 		console.log("cookieStore change events:", changes);
-	`
+	`,
 	),
 	t(
 		"rv4-sendbeacon",
@@ -410,7 +410,7 @@ export default [
 		assertEqual(r, "beacondata", "beacon reached server");
 		const f = navigator.sendBeacon;
 		assert(f.call(navigator, "/beacon", "x"), "call");
-	`
+	`,
 	),
 	t(
 		"rv4-fetch-in-worker",
@@ -429,7 +429,7 @@ export default [
 		assertEqual(d.url, location.origin + "/text", "url");
 		assertEqual(d.custom, "abc", "custom");
 		assert(!d.keys.includes("x-scramjet"), "no carriers " + d.keys);
-	`
+	`,
 	),
 	t(
 		"rv4-fetch-iframe-realm",
@@ -449,7 +449,7 @@ export default [
 		const r3 = await fetch(req);
 		assert(r3.ok, "fetch foreign Request");
 		assertEqual(r3.url, location.origin + "/echo?x", "foreign request url");
-	`
+	`,
 	),
 	serverTest({
 		name: "rv4-ws-basics",
@@ -503,8 +503,8 @@ export default [
 				s.on("message", (m, bin) =>
 					s.send(m, {
 						binary: bin,
-					})
-				)
+					}),
+				),
 			);
 		},
 	}),

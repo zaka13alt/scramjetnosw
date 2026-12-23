@@ -244,21 +244,23 @@ export default function (client: ScramjetClient, _self: Self) {
 		return wrapper;
 	};
 
-	client.Intercept(class extends Element {
-		@Type("NamedNodeMap")
-		get attributes(): NamedNodeMap {
-			const map = super.attributes;
+	client.Intercept(
+		class extends Element {
+			@Type("NamedNodeMap")
+			get attributes(): NamedNodeMap {
+				const map = super.attributes;
 
-			let wrapper = client.box.attributeMaps.get(map);
-			if (!wrapper) {
-				wrapper = wrap(this, map);
-				client.box.attributeMaps.set(map, wrapper);
-				client.box.attributeOwners.set(map, this);
+				let wrapper = client.box.attributeMaps.get(map);
+				if (!wrapper) {
+					wrapper = wrap(this, map);
+					client.box.attributeMaps.set(map, wrapper);
+					client.box.attributeOwners.set(map, this);
+				}
+
+				return wrapper;
 			}
-
-			return wrapper;
-		}
-	});
+		},
+	);
 
 	/** The brand check every map member owes, run on the real map. */
 	const brand = (map: NamedNodeMap): NamedNodeMap => {
@@ -275,202 +277,209 @@ export default function (client: ScramjetClient, _self: Self) {
 	   was reached through `el.attributes`, and a Proxy fails every native's
 	   brand check. `brand(this)` runs the native `length` getter on the map
 	   behind it first thing on every path, which is the same check. */
-	client.Intercept(class extends NamedNodeMap {
-		@Type("unsigned long")
-		get length(): number {
-			const map = brand(this);
-			const element = ownerOf(map);
-			if (!element) return new client.native.NamedNodeMap(map).length;
+	client.Intercept(
+		class extends NamedNodeMap {
+			@Type("unsigned long")
+			get length(): number {
+				const map = brand(this);
+				const element = ownerOf(map);
+				if (!element) return new client.native.NamedNodeMap(map).length;
 
-			return attrs.names(element).length;
-		}
-
-		@Arguments("unsigned long")
-		@Returns("Attr?")
-		item(index: number): Attr | null {
-			return itemAt(brand(this), index);
-		}
-
-		@Arguments("DOMString")
-		@Returns("Attr?")
-		getNamedItem(qualifiedName: string): Attr | null {
-			const map = brand(this);
-			const element = ownerOf(map);
-			if (!element)
-				return new client.native.NamedNodeMap(map).getNamedItem(qualifiedName);
-
-			return attrs.node(element, attrs.qualify(element, qualifiedName));
-		}
-
-		@Arguments("DOMString?", "DOMString")
-		@Returns("Attr?")
-		getNamedItemNS(namespace: string | null, localName: string): Attr | null {
-			namespace = nullNamespace(namespace);
-			const map = brand(this);
-			const node: Attr | null = new client.native.NamedNodeMap(
-				map
-			).getNamedItemNS(namespace, localName);
-			if (node) return isInternalAttribute(attrs.attrName(node)) ? null : node;
-
-			const element = ownerOf(map);
-			if (!element || namespace) return null;
-
-			return attrs.strippedNode(element, localName);
-		}
-
-		@Arguments("Attr")
-		@Returns("Attr?")
-		setNamedItem(attr: Attr): Attr | null {
-			const map = brand(this);
-			const element = ownerOf(map);
-			if (!element)
-				return new client.native.NamedNodeMap(map).setNamedItem(attr);
-
-			// the same operation as `Element.setAttributeNode`, under another
-			// name, so it goes through the same rewrite
-			return attrs.insertNode(element, attr, false);
-		}
-
-		@Arguments("Attr")
-		@Returns("Attr?")
-		setNamedItemNS(attr: Attr): Attr | null {
-			const map = brand(this);
-			const element = ownerOf(map);
-			if (!element)
-				return new client.native.NamedNodeMap(map).setNamedItemNS(attr);
-
-			return attrs.insertNode(element, attr, true);
-		}
-
-		@Arguments("DOMString")
-		@Returns("Attr")
-		removeNamedItem(qualifiedName: string): Attr {
-			const map = brand(this);
-			const element = ownerOf(map);
-			if (!element)
-				return new client.native.NamedNodeMap(map).removeNamedItem(
-					qualifiedName
-				);
-			if (isInternalAttribute(qualifiedName)) {
-				return new client.native.NamedNodeMap(map).removeNamedItem(
-					"scramjet-attr"
-				);
+				return attrs.names(element).length;
 			}
 
-			const name = attrs.qualify(element, qualifiedName);
-			const node = attrs.node(element, name);
-			// nothing visible under that name: hand it to the native, which
-			// throws the spec's NotFoundError
-			if (!node)
-				return new client.native.NamedNodeMap(map).removeNamedItem(name);
-			// a stripped attribute, which only its mirror represents
-			if (
-				attrs.nativeOwner(node) === null ||
-				isInternalAttribute(attrs.attrName(node))
-			) {
-				return attrs.removeStripped(element, name)!;
+			@Arguments("unsigned long")
+			@Returns("Attr?")
+			item(index: number): Attr | null {
+				return itemAt(brand(this), index);
 			}
 
-			const mirror = attrs.raw.get(element, mirrorAttributeName(name));
-			const removed: Attr = new client.native.NamedNodeMap(map).removeNamedItem(
-				attrs.attrName(node)
-			);
-			attrs.raw.remove(element, mirrorAttributeName(name));
-			attrs.detached(removed, mirror);
-			attrs.changed(element, name, null);
+			@Arguments("DOMString")
+			@Returns("Attr?")
+			getNamedItem(qualifiedName: string): Attr | null {
+				const map = brand(this);
+				const element = ownerOf(map);
+				if (!element)
+					return new client.native.NamedNodeMap(map).getNamedItem(
+						qualifiedName,
+					);
 
-			return removed;
-		}
+				return attrs.node(element, attrs.qualify(element, qualifiedName));
+			}
 
-		@Arguments("DOMString?", "DOMString")
-		@Returns("Attr")
-		removeNamedItemNS(namespace: string | null, localName: string): Attr {
-			namespace = nullNamespace(namespace);
-			const map = brand(this);
-			const element = ownerOf(map);
-			const node: Attr | null = new client.native.NamedNodeMap(
-				map
-			).getNamedItemNS(namespace, localName);
+			@Arguments("DOMString?", "DOMString")
+			@Returns("Attr?")
+			getNamedItemNS(namespace: string | null, localName: string): Attr | null {
+				namespace = nullNamespace(namespace);
+				const map = brand(this);
+				const node: Attr | null = new client.native.NamedNodeMap(
+					map,
+				).getNamedItemNS(namespace, localName);
+				if (node)
+					return isInternalAttribute(attrs.attrName(node)) ? null : node;
 
-			if (element && node) {
-				const name = attrs.heldName(element, node);
-				if (!isInternalAttribute(name)) {
-					const mirror = attrs.mirrorOf(element, node);
-					if (mirror !== null) {
-						attrs.raw.remove(element, mirrorAttributeName(name));
+				const element = ownerOf(map);
+				if (!element || namespace) return null;
+
+				return attrs.strippedNode(element, localName);
+			}
+
+			@Arguments("Attr")
+			@Returns("Attr?")
+			setNamedItem(attr: Attr): Attr | null {
+				const map = brand(this);
+				const element = ownerOf(map);
+				if (!element)
+					return new client.native.NamedNodeMap(map).setNamedItem(attr);
+
+				// the same operation as `Element.setAttributeNode`, under another
+				// name, so it goes through the same rewrite
+				return attrs.insertNode(element, attr, false);
+			}
+
+			@Arguments("Attr")
+			@Returns("Attr?")
+			setNamedItemNS(attr: Attr): Attr | null {
+				const map = brand(this);
+				const element = ownerOf(map);
+				if (!element)
+					return new client.native.NamedNodeMap(map).setNamedItemNS(attr);
+
+				return attrs.insertNode(element, attr, true);
+			}
+
+			@Arguments("DOMString")
+			@Returns("Attr")
+			removeNamedItem(qualifiedName: string): Attr {
+				const map = brand(this);
+				const element = ownerOf(map);
+				if (!element)
+					return new client.native.NamedNodeMap(map).removeNamedItem(
+						qualifiedName,
+					);
+				if (isInternalAttribute(qualifiedName)) {
+					return new client.native.NamedNodeMap(map).removeNamedItem(
+						"scramjet-attr",
+					);
+				}
+
+				const name = attrs.qualify(element, qualifiedName);
+				const node = attrs.node(element, name);
+				// nothing visible under that name: hand it to the native, which
+				// throws the spec's NotFoundError
+				if (!node)
+					return new client.native.NamedNodeMap(map).removeNamedItem(name);
+				// a stripped attribute, which only its mirror represents
+				if (
+					attrs.nativeOwner(node) === null ||
+					isInternalAttribute(attrs.attrName(node))
+				) {
+					return attrs.removeStripped(element, name)!;
+				}
+
+				const mirror = attrs.raw.get(element, mirrorAttributeName(name));
+				const removed: Attr = new client.native.NamedNodeMap(
+					map,
+				).removeNamedItem(attrs.attrName(node));
+				attrs.raw.remove(element, mirrorAttributeName(name));
+				attrs.detached(removed, mirror);
+				attrs.changed(element, name, null);
+
+				return removed;
+			}
+
+			@Arguments("DOMString?", "DOMString")
+			@Returns("Attr")
+			removeNamedItemNS(namespace: string | null, localName: string): Attr {
+				namespace = nullNamespace(namespace);
+				const map = brand(this);
+				const element = ownerOf(map);
+				const node: Attr | null = new client.native.NamedNodeMap(
+					map,
+				).getNamedItemNS(namespace, localName);
+
+				if (element && node) {
+					const name = attrs.heldName(element, node);
+					if (!isInternalAttribute(name)) {
+						const mirror = attrs.mirrorOf(element, node);
+						if (mirror !== null) {
+							attrs.raw.remove(element, mirrorAttributeName(name));
+						}
+						const removed: Attr = new client.native.NamedNodeMap(
+							map,
+						).removeNamedItemNS(namespace, localName);
+						attrs.detached(removed, mirror);
+						if (namespace === null) attrs.changed(element, name, null);
+
+						return removed;
 					}
-					const removed: Attr = new client.native.NamedNodeMap(
-						map
-					).removeNamedItemNS(namespace, localName);
-					attrs.detached(removed, mirror);
-					if (namespace === null) attrs.changed(element, name, null);
-
-					return removed;
 				}
-			}
 
-			// a stripped attribute is represented by its mirror alone, which has
-			// no namespace and a name the native would never match
-			if (element && !node && namespace === null) {
-				if (attrs.strippedNode(element, localName)) {
-					return attrs.removeStripped(element, localName)!;
+				// a stripped attribute is represented by its mirror alone, which has
+				// no namespace and a name the native would never match
+				if (element && !node && namespace === null) {
+					if (attrs.strippedNode(element, localName)) {
+						return attrs.removeStripped(element, localName)!;
+					}
 				}
-			}
 
-			// an internal attribute, or nothing at all: either way the page is
-			// owed the NotFoundError for a name it cannot see
-			return new client.native.NamedNodeMap(map).removeNamedItemNS(
-				namespace,
-				isInternalAttribute(localName) ? "" : localName
-			);
-		}
-	});
+				// an internal attribute, or nothing at all: either way the page is
+				// owed the NotFoundError for a name it cannot see
+				return new client.native.NamedNodeMap(map).removeNamedItemNS(
+					namespace,
+					isInternalAttribute(localName) ? "" : localName,
+				);
+			}
+		},
+	);
 	/* eslint-enable scramjet-core/intercept-brand-check */
 
 	// https://dom.spec.whatwg.org/#interface-attr
-	client.Intercept(class extends Attr {
-		@Type("DOMString")
-		get name(): string {
-			const name = super.name;
-			const mirrored = mirroredAttributeName(name);
+	client.Intercept(
+		class extends Attr {
+			@Type("DOMString")
+			get name(): string {
+				const name = super.name;
+				const mirrored = mirroredAttributeName(name);
 
-			// "" is an internal attribute standing in for nothing, which is never
-			// handed to the page in the first place; renaming it would only make
-			// it harder to recognize in a debugger
-			return mirrored ? mirrored : name;
-		}
+				// "" is an internal attribute standing in for nothing, which is never
+				// handed to the page in the first place; renaming it would only make
+				// it harder to recognize in a debugger
+				return mirrored ? mirrored : name;
+			}
 
-		@Type("DOMString")
-		get localName(): string {
-			const name = super.name;
-			const mirrored = mirroredAttributeName(name);
+			@Type("DOMString")
+			get localName(): string {
+				const name = super.name;
+				const mirrored = mirroredAttributeName(name);
 
-			// a mirror is written without a namespace, so its local name and its
-			// qualified name are the same string
-			return mirrored ? mirrored : super.localName;
-		}
+				// a mirror is written without a namespace, so its local name and its
+				// qualified name are the same string
+				return mirrored ? mirrored : super.localName;
+			}
 
-		// a stripped attribute the page inserted as a node never reaches the
-		// document, and belongs to its element only as far as the page can tell
-		@Type("Element?")
-		get ownerElement(): Element | null {
-			void super.name;
+			// a stripped attribute the page inserted as a node never reaches the
+			// document, and belongs to its element only as far as the page can tell
+			@Type("Element?")
+			get ownerElement(): Element | null {
+				void super.name;
 
-			return attrs.owner(this);
-		}
+				return attrs.owner(this);
+			}
 
-		@Type("DOMString")
-		get value(): string {
-			void super.name;
+			@Type("DOMString")
+			get value(): string {
+				void super.name;
 
-			return attrs.visibleValue(this);
-		}
+				return attrs.visibleValue(this);
+			}
 
-		@Type("DOMString")
-		set value(value: string) {
-			void super.name;
+			@Type("DOMString")
+			set value(value: string) {
+				void super.name;
 
-			attrs.setVisibleValue(this, String(value));
-		}
-	});
+				attrs.setVisibleValue(this, String(value));
+			}
+		},
+	);
 }

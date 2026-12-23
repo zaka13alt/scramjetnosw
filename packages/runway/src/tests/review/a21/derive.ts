@@ -81,7 +81,7 @@ export default [
 		}),
 		{
 			mainFiles: (mp, ports) => ({}),
-		}
+		},
 	),
 	// about:blank / srcdoc / document.write children posting with their own location-derived origins
 	withOrigins(
@@ -108,6 +108,6 @@ export default [
 		for (const k of Object.keys(got).sort()) R["got_" + k] = got[k].sort().join(",");
 		${report}
 	`,
-		() => ({})
+		() => ({}),
 	),
 ] as Test[];

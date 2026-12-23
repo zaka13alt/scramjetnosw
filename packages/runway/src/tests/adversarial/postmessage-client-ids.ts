@@ -76,7 +76,7 @@ export default [
 			await cdp.send("Page.enable");
 			const { identifier } = await cdp.send(
 				"Page.addScriptToEvaluateOnNewDocument",
-				{ source: PIN_MATH_RANDOM }
+				{ source: PIN_MATH_RANDOM },
 			);
 
 			try {
@@ -87,7 +87,7 @@ export default [
 				const seen = await out.textContent();
 				if (seen !== "frame0,frame1,self") {
 					throw new Error(
-						`e.source named ${seen}, expected frame0,frame1,self`
+						`e.source named ${seen}, expected frame0,frame1,self`,
 					);
 				}
 			} finally {

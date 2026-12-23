@@ -77,7 +77,7 @@ export const SCRAMJET_SCRIPT_URL: string | null = (() => {
  */
 export function isOwnScript(
 	url: string,
-	maskedfiles: string[] | undefined
+	maskedfiles: string[] | undefined,
 ): boolean {
 	if (url === SCRAMJET_SCRIPT_URL) return true;
 	if (!maskedfiles) return false;
@@ -134,7 +134,7 @@ export class NativeErrors {
 	private readonly RangeError: typeof RangeError;
 	private readonly captureStackTrace?: (
 		target: object,
-		caller?: AnyFunction
+		caller?: AnyFunction,
 	) => void;
 
 	/**
@@ -180,21 +180,21 @@ export class NativeErrors {
 	domException(name: string, init: NativeErrorInit): DOMException {
 		return this.stamp(
 			new this.DOMException(this.message(init, init.detail), name),
-			init.caller ?? this.domException
+			init.caller ?? this.domException,
 		);
 	}
 
 	typeError(init: NativeErrorInit): TypeError {
 		return this.stamp(
 			new this.TypeError(this.message(init, init.detail)),
-			init.caller ?? this.typeError
+			init.caller ?? this.typeError,
 		);
 	}
 
 	rangeError(init: NativeErrorInit): RangeError {
 		return this.stamp(
 			new this.RangeError(this.message(init, init.detail)),
-			init.caller ?? this.rangeError
+			init.caller ?? this.rangeError,
 		);
 	}
 
@@ -202,7 +202,7 @@ export class NativeErrors {
 	illegalInvocation(caller?: AnyFunction): TypeError {
 		return this.stamp(
 			new this.TypeError("Illegal invocation"),
-			caller ?? this.illegalInvocation
+			caller ?? this.illegalInvocation,
 		);
 	}
 

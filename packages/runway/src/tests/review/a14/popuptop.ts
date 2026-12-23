@@ -16,7 +16,7 @@ export default [
 						"Content-Type": "text/javascript",
 					});
 					res.end(
-						"window.__count = (window.__count || 0) + 1; export const v = 1;"
+						"window.__count = (window.__count || 0) + 1; export const v = 1;",
 					);
 					return;
 				}
@@ -40,7 +40,7 @@ export default [
 				</script></body>`);
 				else
 					res.end(
-						`<body><button id=b>open</button><script>document.getElementById("b").onclick = () => { window.__w = ${process.env.RV14_POPNAV ? '(() => { const w = window.open("", "_blank"); w.location.href = "/pop.html"; return w; })()' : 'window.open("/pop.html", "_blank")'}; };</script></body>`
+						`<body><button id=b>open</button><script>document.getElementById("b").onclick = () => { window.__w = ${process.env.RV14_POPNAV ? '(() => { const w = window.open("", "_blank"); w.location.href = "/pop.html"; return w; })()' : 'window.open("/pop.html", "_blank")'}; };</script></body>`,
 					);
 			});
 			await new Promise<void>((r) => server.listen(0, r));
@@ -54,7 +54,7 @@ export default [
 				await frame.locator("#b").click();
 				const popup = await popupP;
 				popup.on("request", (r: any) =>
-					reqs.push(decodeURIComponent(r.url()).replace(/localhost:\d+/g, "H"))
+					reqs.push(decodeURIComponent(r.url()).replace(/localhost:\d+/g, "H")),
 				);
 				popup.on("pageerror", (e: Error) => errs.push(e.message));
 				await popup.waitForLoadState("load");
@@ -66,7 +66,7 @@ export default [
 						"\nREQS\n" +
 						reqs.filter((u) => /m\.js|x\.txt/.test(u)).join("\n") +
 						"\nERRS " +
-						JSON.stringify(errs)
+						JSON.stringify(errs),
 				);
 			} finally {
 				server.closeAllConnections();

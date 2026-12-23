@@ -17,7 +17,7 @@ export default [
 							e.message +
 							" | " +
 							(e.stack ?? "").split("\n").slice(0, 4).join(" / ")
-						).slice(0, 600)
+						).slice(0, 600),
 					);
 				const onCon = (m: any) => {
 					if (m.type() === "error" || m.type() === "warning")
@@ -33,7 +33,7 @@ export default [
 							pd = "<binary>";
 						}
 						net.push(
-							`REQ ${r.method()} ${decodeURIComponent(r.url()).slice(0, 250)} hdrs=${JSON.stringify(r.headers()).slice(0, 400)} body=${pd}`
+							`REQ ${r.method()} ${decodeURIComponent(r.url()).slice(0, 250)} hdrs=${JSON.stringify(r.headers()).slice(0, 400)} body=${pd}`,
 						);
 					}
 				};
@@ -52,7 +52,7 @@ export default [
 								} catch {
 									return "worker?";
 								}
-							})()}`
+							})()}`,
 						);
 				};
 				page.context().on("request", onReq);
@@ -63,7 +63,7 @@ export default [
 					net.push("WORKER " + decodeURIComponent(w.url()).slice(0, 300));
 					try {
 						w.on("console", (m: any) =>
-							net.push("WCON " + m.text().slice(0, 300))
+							net.push("WCON " + m.text().slice(0, 300)),
 						);
 					} catch {}
 				};
@@ -82,7 +82,7 @@ export default [
 							ev.message.includes('"msg"')
 						)
 							wsrc.push(
-								"WMSG " + ev.targetId + " " + ev.message.slice(0, 20000)
+								"WMSG " + ev.targetId + " " + ev.message.slice(0, 20000),
 							);
 					});
 					cdp.on("Target.attachedToTarget", async (ev: any) => {
@@ -90,7 +90,7 @@ export default [
 							"TARGET " +
 								ev.targetInfo.type +
 								" " +
-								ev.targetInfo.url.slice(0, 200)
+								ev.targetInfo.url.slice(0, 200),
 						);
 						const sid = ev.sessionId;
 						const conn: any = cdp as any;
@@ -118,20 +118,20 @@ export default [
 										expression: `JSON.stringify(self.__log)`,
 										returnByValue: true,
 									}),
-								t
+								t,
 							);
 					});
 					page.on("worker", async (w: any) => {
 						try {
 							const blobId = decodeURIComponent(w.url()).match(
-								/blob:https?:\/\/[^/]+\/([0-9a-f-]+)/
+								/blob:https?:\/\/[^/]+\/([0-9a-f-]+)/,
 							);
 							if (blobId) {
 								const frames = page.frames();
 								for (const fr of frames) {
 									try {
 										const t = await fr.evaluate(
-											`fetch("blob:" + location.origin + "/${blobId[1]}").then(r => r.text()).catch(e => "ERR " + e)`
+											`fetch("blob:" + location.origin + "/${blobId[1]}").then(r => r.text()).catch(e => "ERR " + e)`,
 										);
 										wsrc.push(String(t));
 										break;
@@ -150,7 +150,7 @@ export default [
 					navErr = String(e).slice(0, 200);
 				}
 				await new Promise((r) =>
-					setTimeout(r, Number(process.env.SITE_WAIT ?? 8000))
+					setTimeout(r, Number(process.env.SITE_WAIT ?? 8000)),
 				);
 				let info: any = null;
 				try {
@@ -160,11 +160,11 @@ export default [
 						frames[frames.length - 1];
 					if (process.env.SITES_EVAL)
 						info = await f.evaluate(
-							fs.readFileSync(process.env.SITES_EVAL, "utf8")
+							fs.readFileSync(process.env.SITES_EVAL, "utf8"),
 						);
 					else
 						info = await f.evaluate(
-							`({ title: document.title, textLen: document.body ? document.body.innerText.length : -1, els: document.getElementsByTagName("*").length })`
+							`({ title: document.title, textLen: document.body ? document.body.innerText.length : -1, els: document.getElementsByTagName("*").length })`,
 						);
 				} catch (e: any) {
 					info = "EVAL-ERR " + String(e).slice(0, 200);
@@ -175,7 +175,7 @@ export default [
 						let v: any;
 						try {
 							v = await fr.evaluate(
-								`[typeof $scramjetController, typeof $scramjet, document.readyState, location.href.slice(0, 200), document.querySelectorAll("script").length]`
+								`[typeof $scramjetController, typeof $scramjet, document.readyState, location.href.slice(0, 200), document.querySelectorAll("script").length]`,
 							);
 						} catch (e: any) {
 							v = "ERR " + String(e).slice(0, 100);
@@ -199,7 +199,7 @@ export default [
 			}
 			fs.writeFileSync(
 				process.env.SITES_OUT ?? "/tmp/sites.json",
-				JSON.stringify(out, null, 1)
+				JSON.stringify(out, null, 1),
 			);
 		},
 	}),

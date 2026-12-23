@@ -88,8 +88,8 @@ runTest(async () => {
 						res.end(
 							Buffer.from(
 								"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
-								"base64"
-							)
+								"base64",
+							),
 						);
 					} else {
 						res.writeHead(404);
@@ -97,7 +97,7 @@ runTest(async () => {
 					}
 				});
 			},
-		})
+		}),
 	);
 }
 export default tests;

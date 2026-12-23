@@ -40,7 +40,7 @@ export default sites.map(([name, url]) =>
 						} catch {}
 					}
 					const proxied = [...document.querySelectorAll("[style]")].filter(
-						(e) => (e.getAttribute("style") || "").includes("/~/sj/")
+						(e) => (e.getAttribute("style") || "").includes("/~/sj/"),
 					).length;
 					return {
 						title: document.title,
@@ -58,12 +58,12 @@ export default sites.map(([name, url]) =>
 							facts,
 							errors: errors.slice(0, 25),
 							nerr: errors.length,
-						})
+						}),
 				);
 			} finally {
 				page.off("pageerror", onErr);
 				page.off("console", onCon);
 			}
 		},
-	})
+	}),
 );

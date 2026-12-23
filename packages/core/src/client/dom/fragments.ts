@@ -20,7 +20,7 @@ const DOCUMENT_FRAGMENT_NODE = 11;
 
 function foreignContextForRange(
 	client: ScramjetClient,
-	range: Range
+	range: Range,
 ): ForeignContext {
 	const nRange = new client.native.Range(range);
 	const node = nRange.startContainer;
@@ -87,7 +87,7 @@ export default function (client: ScramjetClient, _self: Self) {
 		if (start === inserted) {
 			throw hierarchyRequest(
 				member,
-				"The node to be inserted is the start node."
+				"The node to be inserted is the start node.",
 			);
 		}
 
@@ -105,7 +105,7 @@ export default function (client: ScramjetClient, _self: Self) {
 		if (new client.native.Node(inserted).contains(parent)) {
 			throw hierarchyRequest(
 				member,
-				"The new child element contains the parent."
+				"The new child element contains the parent.",
 			);
 		}
 
@@ -129,7 +129,7 @@ export default function (client: ScramjetClient, _self: Self) {
 
 		// 9, 12. remove it from where it was and insert it, blanked
 		text.around(parent, [inserted], () =>
-			new client.native.Node(parent).insertBefore(inserted, reference)
+			new client.native.Node(parent).insertBefore(inserted, reference),
 		);
 
 		// 13. If range is collapsed, set range's end to (parent, newOffset)
@@ -261,198 +261,202 @@ export default function (client: ScramjetClient, _self: Self) {
 		return offset > length ? length : offset;
 	};
 
-	client.Intercept(class extends AbstractRange {
-		@Type("unsigned long")
-		get startOffset(): number {
-			try {
-				return pageOffset(super.startContainer, super.startOffset);
-			} catch {
-				return super.startOffset;
-			}
-		}
-
-		@Type("unsigned long")
-		get endOffset(): number {
-			try {
-				return pageOffset(super.endContainer, super.endOffset);
-			} catch {
-				return super.endOffset;
-			}
-		}
-	});
-
-	client.Intercept(class extends Range {
-		@Arguments()
-		@Returns("DOMString")
-		toString(): string {
-			const native = super.toString();
-			const root = super.commonAncestorContainer;
-			if (!reachesRawText(root)) return native;
-
-			const parts = covered(this, intersecting(this, root));
-			let out = "";
-			for (const part of drain(parts)) out += part;
-
-			return out;
-		}
-
-		@Arguments()
-		@Returns("DocumentFragment")
-		cloneContents(): DocumentFragment {
-			const root = super.commonAncestorContainer;
-			if (super.collapsed || !reachesRawText(root)) {
-				return super.cloneContents();
-			}
-
-			const nodes = intersecting(this, root);
-			const parts = covered(this, nodes);
-			const fragment = super.cloneContents();
-
-			// every intersected Text node comes out as exactly one copy, in the
-			// same order - so the two lists line up
-			const copies = textsOf(fragment);
-			if (copies.length === nodes.length) {
-				for (let i = 0; i < copies.length; i++) {
-					text.copied(copies[i], parts[i]);
+	client.Intercept(
+		class extends AbstractRange {
+			@Type("unsigned long")
+			get startOffset(): number {
+				try {
+					return pageOffset(super.startContainer, super.startOffset);
+				} catch {
+					return super.startOffset;
 				}
 			}
 
-			return fragment;
-		}
-
-		@Arguments()
-		@Returns("DocumentFragment")
-		extractContents(): DocumentFragment {
-			const root = super.commonAncestorContainer;
-			if (super.collapsed || !reachesRawText(root)) {
-				return super.extractContents();
-			}
-
-			const start: Node = super.startContainer;
-			const end: Node = super.endContainer;
-			const startOffset: number = super.startOffset;
-			const endOffset: number = super.endOffset;
-			const nodes = intersecting(this, root);
-			const parts = covered(this, nodes);
-
-			// the scripts and styles about to lose text, each recorded while
-			// its children still are what the records describe
-			const owners: Element[] = [];
-			const pages: string[] = [];
-			for (let i = 0; i < nodes.length; i++) {
-				pages[i] = text.data(nodes[i]);
-				const owner = parentOf(nodes[i]);
-				if (isRawText(owner) && Array_indexOf(owners, owner) === -1) {
-					text.adopt(owner);
-					owners[owners.length] = owner;
+			@Type("unsigned long")
+			get endOffset(): number {
+				try {
+					return pageOffset(super.endContainer, super.endOffset);
+				} catch {
+					return super.endOffset;
 				}
 			}
+		},
+	);
 
-			const fragment = super.extractContents();
+	client.Intercept(
+		class extends Range {
+			@Arguments()
+			@Returns("DOMString")
+			toString(): string {
+				const native = super.toString();
+				const root = super.commonAncestorContainer;
+				if (!reachesRawText(root)) return native;
 
-			const out = textsOf(fragment);
-			if (out.length === nodes.length) {
-				for (let i = 0; i < out.length; i++) {
-					// a node moved whole keeps its identity and its record; one
-					// only partly covered stayed put, and this is its copy
-					if (out[i] === nodes[i]) {
-						if (!isRawText(parentOf(out[i]))) text.restore(out[i]);
-					} else {
-						text.copied(out[i], parts[i]);
+				const parts = covered(this, intersecting(this, root));
+				let out = "";
+				for (const part of drain(parts)) out += part;
+
+				return out;
+			}
+
+			@Arguments()
+			@Returns("DocumentFragment")
+			cloneContents(): DocumentFragment {
+				const root = super.commonAncestorContainer;
+				if (super.collapsed || !reachesRawText(root)) {
+					return super.cloneContents();
+				}
+
+				const nodes = intersecting(this, root);
+				const parts = covered(this, nodes);
+				const fragment = super.cloneContents();
+
+				// every intersected Text node comes out as exactly one copy, in the
+				// same order - so the two lists line up
+				const copies = textsOf(fragment);
+				if (copies.length === nodes.length) {
+					for (let i = 0; i < copies.length; i++) {
+						text.copied(copies[i], parts[i]);
 					}
 				}
+
+				return fragment;
 			}
 
-			// what a partly covered boundary node has left, in the page's text
-			for (let i = 0; i < nodes.length; i++) {
-				if (out[i] === nodes[i] || !isRawText(parentOf(nodes[i]))) continue;
-				const page = pages[i];
-				if (nodes[i] === start && nodes[i] === end) {
-					text.record(
-						nodes[i],
-						String_substring(page, 0, startOffset) +
-							String_substring(page, endOffset)
-					);
-				} else if (nodes[i] === start) {
-					text.record(nodes[i], String_substring(page, 0, startOffset));
-				} else if (nodes[i] === end) {
-					text.record(nodes[i], String_substring(page, endOffset));
+			@Arguments()
+			@Returns("DocumentFragment")
+			extractContents(): DocumentFragment {
+				const root = super.commonAncestorContainer;
+				if (super.collapsed || !reachesRawText(root)) {
+					return super.extractContents();
 				}
+
+				const start: Node = super.startContainer;
+				const end: Node = super.endContainer;
+				const startOffset: number = super.startOffset;
+				const endOffset: number = super.endOffset;
+				const nodes = intersecting(this, root);
+				const parts = covered(this, nodes);
+
+				// the scripts and styles about to lose text, each recorded while
+				// its children still are what the records describe
+				const owners: Element[] = [];
+				const pages: string[] = [];
+				for (let i = 0; i < nodes.length; i++) {
+					pages[i] = text.data(nodes[i]);
+					const owner = parentOf(nodes[i]);
+					if (isRawText(owner) && Array_indexOf(owners, owner) === -1) {
+						text.adopt(owner);
+						owners[owners.length] = owner;
+					}
+				}
+
+				const fragment = super.extractContents();
+
+				const out = textsOf(fragment);
+				if (out.length === nodes.length) {
+					for (let i = 0; i < out.length; i++) {
+						// a node moved whole keeps its identity and its record; one
+						// only partly covered stayed put, and this is its copy
+						if (out[i] === nodes[i]) {
+							if (!isRawText(parentOf(out[i]))) text.restore(out[i]);
+						} else {
+							text.copied(out[i], parts[i]);
+						}
+					}
+				}
+
+				// what a partly covered boundary node has left, in the page's text
+				for (let i = 0; i < nodes.length; i++) {
+					if (out[i] === nodes[i] || !isRawText(parentOf(nodes[i]))) continue;
+					const page = pages[i];
+					if (nodes[i] === start && nodes[i] === end) {
+						text.record(
+							nodes[i],
+							String_substring(page, 0, startOffset) +
+								String_substring(page, endOffset),
+						);
+					} else if (nodes[i] === start) {
+						text.record(nodes[i], String_substring(page, 0, startOffset));
+					} else if (nodes[i] === end) {
+						text.record(nodes[i], String_substring(page, endOffset));
+					}
+				}
+				for (const owner of drain(owners)) text.sync(owner);
+
+				return fragment;
 			}
-			for (const owner of drain(owners)) text.sync(owner);
 
-			return fragment;
-		}
-
-		@Returns("DocumentFragment")
-		@Arguments("(TrustedHTML or DOMString)")
-		createContextualFragment(string: string | TrustedHTML): DocumentFragment {
-			const html = String(string);
-			const rewritten = rewriteHtml(html, client.context, client.meta, {
-				loadScripts: false,
-				inline: true,
-				source: client.url.href,
-				apisource: "Range.prototype.createContextualFragment",
-				foreignContext: foreignContextForRange(client, this),
-			});
-
-			return super.createContextualFragment(rewritten);
-		}
-
-		// an insertion like any other, and one that can land Text in a script
-		@Arguments("Node")
-		@Returns("undefined")
-		insertNode(node: Node): void {
-			void super.collapsed;
-			if (insertIntoRawText(this, node, "insertNode")) return;
-
-			// the parent the native will insert into: the start node, or the
-			// parent of the Text it splits
-			const start = super.startContainer;
-			const parent = isText(start) ? parentOf(start) : start;
-
-			text.around(parent, [node], () => super.insertNode(node));
-		}
-
-		// https://dom.spec.whatwg.org/#dom-range-surroundcontents - the native
-		// appends the extracted text to `newParent` *after* inserting it, so a
-		// script or a style as the new parent is connected - and prepared - by
-		// the time its text lands. Done step by step for those, so that the
-		// append goes through the blanking every other insertion does
-		@Arguments("Node")
-		@Returns("undefined")
-		surroundContents(newParent: Node): void {
-			void super.collapsed;
-			if (!isRawText(newParent)) return super.surroundContents(newParent);
-
-			// 1. a partially contained non-Text node is an InvalidStateError
-			if (hasPartiallyContainedNonText(this)) {
-				throw client.errors.domException("InvalidStateError", {
-					execute: "surroundContents",
-					on: "Range",
-					detail: "The Range has partially selected a non-Text node.",
+			@Returns("DocumentFragment")
+			@Arguments("(TrustedHTML or DOMString)")
+			createContextualFragment(string: string | TrustedHTML): DocumentFragment {
+				const html = String(string);
+				const rewritten = rewriteHtml(html, client.context, client.meta, {
+					loadScripts: false,
+					inline: true,
+					source: client.url.href,
+					apisource: "Range.prototype.createContextualFragment",
+					foreignContext: foreignContextForRange(client, this),
 				});
-			}
-			// 2. newParent is an element, so it is never the wrong type
 
-			// 3. Let fragment be the result of extracting this
-			const fragment: DocumentFragment = new client.native.Range(
-				this
-			).extractContents();
-			// 4. If newParent has children, replace all with null within it
-			new client.native.Element(newParent).replaceChildren();
-			// 5. Insert newParent into this
-			if (!insertIntoRawText(this, newParent, "surroundContents")) {
+				return super.createContextualFragment(rewritten);
+			}
+
+			// an insertion like any other, and one that can land Text in a script
+			@Arguments("Node")
+			@Returns("undefined")
+			insertNode(node: Node): void {
+				void super.collapsed;
+				if (insertIntoRawText(this, node, "insertNode")) return;
+
+				// the parent the native will insert into: the start node, or the
+				// parent of the Text it splits
 				const start = super.startContainer;
 				const parent = isText(start) ? parentOf(start) : start;
-				text.around(parent, [newParent], () => super.insertNode(newParent));
+
+				text.around(parent, [node], () => super.insertNode(node));
 			}
-			// 6. Append fragment to newParent - blanked on the way in
-			text.around(newParent, [fragment], () =>
-				new client.native.Node(newParent).appendChild(fragment)
-			);
-			// 7. Select newParent within this
-			new client.native.Range(this).selectNode(newParent);
-		}
-	});
+
+			// https://dom.spec.whatwg.org/#dom-range-surroundcontents - the native
+			// appends the extracted text to `newParent` *after* inserting it, so a
+			// script or a style as the new parent is connected - and prepared - by
+			// the time its text lands. Done step by step for those, so that the
+			// append goes through the blanking every other insertion does
+			@Arguments("Node")
+			@Returns("undefined")
+			surroundContents(newParent: Node): void {
+				void super.collapsed;
+				if (!isRawText(newParent)) return super.surroundContents(newParent);
+
+				// 1. a partially contained non-Text node is an InvalidStateError
+				if (hasPartiallyContainedNonText(this)) {
+					throw client.errors.domException("InvalidStateError", {
+						execute: "surroundContents",
+						on: "Range",
+						detail: "The Range has partially selected a non-Text node.",
+					});
+				}
+				// 2. newParent is an element, so it is never the wrong type
+
+				// 3. Let fragment be the result of extracting this
+				const fragment: DocumentFragment = new client.native.Range(
+					this,
+				).extractContents();
+				// 4. If newParent has children, replace all with null within it
+				new client.native.Element(newParent).replaceChildren();
+				// 5. Insert newParent into this
+				if (!insertIntoRawText(this, newParent, "surroundContents")) {
+					const start = super.startContainer;
+					const parent = isText(start) ? parentOf(start) : start;
+					text.around(parent, [newParent], () => super.insertNode(newParent));
+				}
+				// 6. Append fragment to newParent - blanked on the way in
+				text.around(newParent, [fragment], () =>
+					new client.native.Node(newParent).appendChild(fragment),
+				);
+				// 7. Select newParent within this
+				new client.native.Range(this).selectNode(newParent);
+			}
+		},
+	);
 }

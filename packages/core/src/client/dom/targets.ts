@@ -32,7 +32,7 @@ export default function (client: ScramjetClient, self: Self) {
 	/** Settle `element`'s target; whether it has one of its own. */
 	const settle = (
 		element: Element | null | undefined,
-		name: string
+		name: string,
 	): boolean => {
 		if (!element) return false;
 		const value = client.attributes.get(element, name);
@@ -63,7 +63,7 @@ export default function (client: ScramjetClient, self: Self) {
 		const document = new client.native.Node(node).ownerDocument;
 		if (!document) return;
 		const bases = new client.native.Document(document).querySelectorAll(
-			"base[target]"
+			"base[target]",
 		);
 		for (let i = 0; i < bases.length; i++) settle(bases[i], "target");
 	};
@@ -102,7 +102,7 @@ export default function (client: ScramjetClient, self: Self) {
 			const link = linkAround(new client.native.Event(event).composedPath()[0]);
 			if (link && !settle(link, "target")) settleBase(link);
 		},
-		true
+		true,
 	);
 
 	// and a form's target is chosen after its submit event
@@ -116,7 +116,7 @@ export default function (client: ScramjetClient, self: Self) {
 			settle(form, "target");
 			settleBase(form);
 		},
-		true
+		true,
 	);
 
 	// which `form.submit()` does not fire

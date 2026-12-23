@@ -11,7 +11,7 @@ export function withOrigins(
 	js: string,
 	files: (
 		mainPort: number,
-		ports: number[]
+		ports: number[],
 	) => Record<string, [string, string]>,
 	opts: {
 		n?: number;
@@ -19,9 +19,9 @@ export function withOrigins(
 		scramjetOnly?: boolean;
 		mainFiles?: (
 			mainPort: number,
-			ports: number[]
+			ports: number[],
 		) => Record<string, [string, string]>;
-	} = {}
+	} = {},
 ): Test {
 	const n = opts.n ?? 1;
 	const servers: http.Server[] = [];

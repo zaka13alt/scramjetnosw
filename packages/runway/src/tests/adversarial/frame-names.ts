@@ -116,7 +116,7 @@ async function startSite(): Promise<Site> {
 		page(path, html) {
 			pages.set(
 				path,
-				`<!doctype html><html><head><script>${REPORT_JS}</script></head><body>${html}</body></html>`
+				`<!doctype html><html><head><script>${REPORT_JS}</script></head><body>${html}</body></html>`,
 			);
 		},
 		hit: (id) => hits.get(id),
@@ -125,7 +125,7 @@ async function startSite(): Promise<Site> {
 			return new Promise((resolve, reject) => {
 				const t = setTimeout(
 					() => reject(new Error(`timed out waiting for "${id}"`)),
-					timeout
+					timeout,
 				);
 				const list = waiters.get(id) ?? [];
 				list.push((d) => {
@@ -157,7 +157,7 @@ function assertEqual(actual: unknown, expected: unknown, msg: string) {
 		JSON.stringify(actual) !== JSON.stringify(expected)
 	) {
 		throw new Error(
-			`${msg}\n  expected: ${JSON.stringify(expected)}\n  actual:   ${JSON.stringify(actual)}`
+			`${msg}\n  expected: ${JSON.stringify(expected)}\n  actual:   ${JSON.stringify(actual)}`,
 		);
 	}
 }
@@ -167,7 +167,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 async function waitFor<T>(
 	fn: () => Promise<T>,
 	msg: string,
-	timeout = 10000
+	timeout = 10000,
 ): Promise<T> {
 	const end = Date.now() + timeout;
 	let last: unknown;
@@ -200,7 +200,7 @@ async function topFrame(page: Page, selector = "#testframe"): Promise<Frame> {
 async function pv<A, R>(
 	frame: Frame,
 	fn: (arg: A) => R,
-	arg?: A
+	arg?: A,
 ): Promise<Awaited<R>> {
 	return frame.evaluate(([src, a]) => (window as any).__pv(src, a), [
 		String(fn),
@@ -239,7 +239,7 @@ async function child(frame: Frame, path: string): Promise<Frame> {
 async function open(
 	page: Page,
 	navigate: (u: string) => Promise<void>,
-	url: string
+	url: string,
 ) {
 	await navigate(url);
 	const path = new URL(url).pathname + new URL(url).search;
@@ -263,12 +263,12 @@ async function assertHarnessIntact(page: Page) {
 		.evaluate(
 			() =>
 				typeof (window as any).__runwayNavigate === "function" &&
-				!!document.getElementById("testframe")
+				!!document.getElementById("testframe"),
 		)
 		.catch(() => false);
 	assert(
 		ok,
-		"the harness page itself was navigated - a target escaped the emulated top-level"
+		"the harness page itself was navigated - a target escaped the emulated top-level",
 	);
 }
 
@@ -276,7 +276,7 @@ async function assertHarnessIntact(page: Page) {
 async function assertNameInvisible(
 	frame: Frame,
 	expected: string,
-	where: string
+	where: string,
 ) {
 	const seen = await pv(frame, () => {
 		const d = Object.getOwnPropertyDescriptor(window, "name")!;
@@ -295,7 +295,7 @@ async function assertNameInvisible(
 			viaGetter: expected,
 			viaGlobalThis: expected,
 		},
-		`${where}: window.name as the page reads it`
+		`${where}: window.name as the page reads it`,
 	);
 }
 
@@ -323,7 +323,7 @@ function nameTest(name: string, fn: (ctx: Ctx) => Promise<void>) {
 				await page
 					.evaluate(() => {
 						for (const el of document.querySelectorAll(
-							"iframe[data-extra-tab]"
+							"iframe[data-extra-tab]",
 						))
 							el.remove();
 					})
@@ -376,7 +376,7 @@ export default [
 			const t = await open(page, navigate, site.a + "/");
 			// a top-level traversable nobody named has the empty string
 			await assertNameInvisible(t, "", "fresh top-level");
-		}
+		},
 	),
 
 	nameTest(
@@ -384,7 +384,7 @@ export default [
 		async ({ page, navigate, site }) => {
 			site.page(
 				"/",
-				`<iframe id="f" src="/child"></iframe><iframe id="g" src="/child2"></iframe>`
+				`<iframe id="f" src="/child"></iframe><iframe id="g" src="/child2"></iframe>`,
 			);
 			site.page("/child", "<p>child</p>");
 			site.page("/child2", `<iframe src="/child3"></iframe>`);
@@ -406,7 +406,7 @@ export default [
 					// the index a frame is reachable by is its own key natively; only a
 					// name would add another
 					named: Object.keys(window).filter(
-						(k) => !/^\d+$/.test(k) && (window as any)[k] === f.contentWindow
+						(k) => !/^\d+$/.test(k) && (window as any)[k] === f.contentWindow,
 					),
 				};
 			});
@@ -420,9 +420,9 @@ export default [
 					contentName: "",
 					named: [],
 				},
-				"the page's iframe element and its window"
+				"the page's iframe element and its window",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -454,9 +454,9 @@ export default [
 			assertEqual(
 				r,
 				{ blank: ["", null], srcdoc: ["", null], src: ["", null] },
-				"window.name and name attribute of page-made frames"
+				"window.name and name attribute of page-made frames",
 			);
-		}
+		},
 	),
 
 	nameTest("framename-named-iframe", async ({ page, navigate, site }) => {
@@ -477,7 +477,7 @@ export default [
 		assertEqual(
 			r,
 			{ byFrames: true, byWindow: true, inWindow: true, open: true },
-			"the name as a named property and a window.open target"
+			"the name as a named property and a window.open target",
 		);
 	}),
 
@@ -531,7 +531,7 @@ export default [
 				"TypeError",
 				"_blank",
 			],
-			"window.name conversions"
+			"window.name conversions",
 		);
 	}),
 
@@ -556,7 +556,7 @@ export default [
 		assertEqual(
 			r,
 			{ fromParent: "renamed", attr: null, named: true, open: true },
-			"a subframe's own rename, seen from its parent"
+			"a subframe's own rename, seen from its parent",
 		);
 	}),
 
@@ -579,7 +579,7 @@ export default [
 					crossGetter: get.call(parent),
 					parentsGetter: Object.getOwnPropertyDescriptor(
 						parent,
-						"name"
+						"name",
 					)!.get!.call(window),
 				};
 				set.call(parent, "setFromChild");
@@ -594,14 +594,14 @@ export default [
 					parentsGetter: "kid",
 					afterCrossSet: "setFromChild",
 				},
-				"window.name read and written across windows"
+				"window.name read and written across windows",
 			);
 			await assertNameInvisible(
 				t,
 				"setFromChild",
-				"top after a child set its name"
+				"top after a child set its name",
 			);
-		}
+		},
 	),
 
 	// --- persistence of the emulated top-level's name -------------------------
@@ -611,19 +611,19 @@ export default [
 		async ({ page, navigate, site }) => {
 			site.page(
 				"/",
-				`<script>window.name = "keep"; location.href = "/next";</script>`
+				`<script>window.name = "keep"; location.href = "/next";</script>`,
 			);
 			site.page(
 				"/next",
-				`<script>report("next", { name: window.name })</script>`
+				`<script>report("next", { name: window.name })</script>`,
 			);
 			await navigate(site.a + "/");
 			assertEqual(
 				(await site.waitHit("next")).name,
 				"keep",
-				"a same-origin navigation keeps the name"
+				"a same-origin navigation keeps the name",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -631,23 +631,23 @@ export default [
 		async ({ page, navigate, site }) => {
 			site.page(
 				"/",
-				`<script>window.name = "keep";</script>${LINK("", "/next")}`
+				`<script>window.name = "keep";</script>${LINK("", "/next")}`,
 			);
 			site.page(
 				"/next",
 				`<script>report("next", { name: window.name })</script>
-			<form id="f" action="/third"><button id="b">go</button></form>`
+			<form id="f" action="/third"><button id="b">go</button></form>`,
 			);
 			site.page(
 				"/third",
-				`<script>report("third", { name: window.name })</script>`
+				`<script>report("third", { name: window.name })</script>`,
 			);
 			const t = await open(page, navigate, site.a + "/");
 			await click(t);
 			assertEqual((await site.waitHit("next")).name, "keep", "after a link");
 			await click(await topFrame(page), "#b");
 			assertEqual((await site.waitHit("third")).name, "keep", "after a form");
-		}
+		},
 	),
 
 	nameTest(
@@ -657,20 +657,20 @@ export default [
 			// with no opener loses its name when the origin changes
 			site.page(
 				"/",
-				`<script>window.name = "secret"; location.href = ${JSON.stringify(site.b + "/other")};</script>`
+				`<script>window.name = "secret"; location.href = ${JSON.stringify(site.b + "/other")};</script>`,
 			);
 			site.page(
 				"/other",
-				`<script>report("other", { name: window.name, origin: location.origin })</script>`
+				`<script>report("other", { name: window.name, origin: location.origin })</script>`,
 			);
 			await navigate(site.a + "/");
 			const r = await site.waitHit("other");
 			assertEqual(
 				r,
 				{ name: "", origin: site.b },
-				"cross-origin navigation clears the name"
+				"cross-origin navigation clears the name",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -681,15 +681,15 @@ export default [
 				`<script>
 			if (performance.getEntriesByType("navigation")[0].type === "reload") report("reloaded", { name: window.name });
 			else { window.name = "kept"; location.reload(); }
-		</script>`
+		</script>`,
 			);
 			await navigate(site.a + "/");
 			assertEqual(
 				(await site.waitHit("reloaded")).name,
 				"kept",
-				"a reload keeps the name"
+				"a reload keeps the name",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -717,9 +717,9 @@ export default [
 			assertEqual(
 				r,
 				["one", "two", "two", "two"],
-				"the name across same-document history"
+				"the name across same-document history",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -729,19 +729,19 @@ export default [
 			site.page("/", `<iframe id="f" src="/child"></iframe>`);
 			site.page(
 				"/child",
-				`<script>window.name = "sticky"; location.href = ${JSON.stringify(site.b + "/far")};</script>`
+				`<script>window.name = "sticky"; location.href = ${JSON.stringify(site.b + "/far")};</script>`,
 			);
 			site.page(
 				"/far",
-				`<script>report("far", { name: window.name, origin: location.origin })</script>`
+				`<script>report("far", { name: window.name, origin: location.origin })</script>`,
 			);
 			await navigate(site.a + "/");
 			assertEqual(
 				await site.waitHit("far"),
 				{ name: "sticky", origin: site.b },
-				"a subframe keeps its name across origins"
+				"a subframe keeps its name across origins",
 			);
-		}
+		},
 	),
 
 	// --- keyword targets from the emulated top-level -------------------------
@@ -757,16 +757,16 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the test frame navigated"
+				"the test frame navigated",
 			);
-		})
+		}),
 	),
 
 	...["_top", "_parent"].map((kw) =>
 		nameTest(`framename-top-form-${kw}`, async ({ page, navigate, site }) => {
 			site.page(
 				"/",
-				`<form id="f" target="${kw}" action="/land/hit"><button id="b">go</button></form>`
+				`<form id="f" target="${kw}" action="/land/hit"><button id="b">go</button></form>`,
 			);
 			const t = await open(page, navigate, site.a + "/");
 			await click(t, "#b");
@@ -775,9 +775,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the test frame navigated"
+				"the test frame navigated",
 			);
-		})
+		}),
 	),
 
 	...["_top", "_parent"].map((kw) =>
@@ -789,7 +789,7 @@ export default [
 					`<form action="/land/wrong">
 				<button id="b" formtarget="${kw}" formaction="/land/hit">go</button>
 				<input id="i" type="submit" formtarget="${kw}" formaction="/land/hit2">
-			</form>`
+			</form>`,
 				);
 				let t = await open(page, navigate, site.a + "/");
 				await click(t, "#b");
@@ -802,10 +802,10 @@ export default [
 				assertEqual(
 					await pathOf(await topFrame(page)),
 					"/land/hit2",
-					"the test frame navigated"
+					"the test frame navigated",
 				);
-			}
-		)
+			},
+		),
 	),
 
 	...["_top", "_parent"].map((kw) =>
@@ -814,7 +814,7 @@ export default [
 			async ({ page, navigate, site }) => {
 				site.page(
 					"/",
-					`<base target="${kw}"><a id="l" href="/land/hit">go</a>`
+					`<base target="${kw}"><a id="l" href="/land/hit">go</a>`,
 				);
 				const t = await open(page, navigate, site.a + "/");
 				await click(t);
@@ -823,10 +823,10 @@ export default [
 				assertEqual(
 					await pathOf(await topFrame(page)),
 					"/land/hit",
-					"the test frame navigated"
+					"the test frame navigated",
 				);
-			}
-		)
+			},
+		),
 	),
 
 	// a keyword that means this frame is `_self`, not a missing target: the
@@ -837,7 +837,7 @@ export default [
 			site.page(
 				"/",
 				`<iframe name="receipt"></iframe>
-			<form target="receipt" action="/land/form"><button id="b" formtarget="_top">pay</button></form>`
+			<form target="receipt" action="/land/form"><button id="b" formtarget="_top">pay</button></form>`,
 			);
 			let t = await open(page, navigate, site.a + "/");
 			await click(t, "#b");
@@ -846,12 +846,12 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/form",
-				"formtarget _top over the form's target"
+				"formtarget _top over the form's target",
 			);
 
 			site.page(
 				"/base",
-				`<base target="_blank"><a id="l" href="/land/link">go</a>`
+				`<base target="_blank"><a id="l" href="/land/link">go</a>`,
 			);
 			t = await open(page, navigate, site.a + "/base");
 			await pv(t, () => {
@@ -863,9 +863,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/link",
-				"_parent over the base target"
+				"_parent over the base target",
 			);
-		}
+		},
 	),
 
 	// a target a script wrote before the page renamed its window still means
@@ -885,9 +885,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the top-level navigated"
+				"the top-level navigated",
 			);
-		}
+		},
 	),
 
 	// `noopener` makes a target a lookup by name, which a keyword is not
@@ -904,9 +904,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the top-level navigated"
+				"the top-level navigated",
 			);
-		}
+		},
 	),
 
 	nameTest("framename-top-area-and-svg", async ({ page, navigate, site }) => {
@@ -915,7 +915,7 @@ export default [
 			`
 			<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" usemap="#m" width="50" height="50" id="img">
 			<map name="m"><area id="area" shape="rect" coords="0,0,50,50" href="/land/area" target="_top"></map>
-			<svg width="50" height="50"><a id="svga" href="/land/svg" target="_parent"><rect width="50" height="50"/></a></svg>`
+			<svg width="50" height="50"><a id="svga" href="/land/svg" target="_parent"><rect width="50" height="50"/></a></svg>`,
 		);
 		let t = await open(page, navigate, site.a + "/");
 		await click(t, "#img");
@@ -952,7 +952,7 @@ export default [
 						(0, eval)(fn)(a);
 						document.getElementById("host")!.appendChild(a);
 					},
-					[paths[i], i] as const
+					[paths[i], i] as const,
 				);
 				await click(t);
 				await site.waitHit("dyn" + i);
@@ -969,7 +969,7 @@ export default [
 					(m) => {
 						document.getElementById("host")!.innerHTML = m;
 					},
-					markup
+					markup,
 				);
 				await click(t);
 				await site.waitHit("m" + i);
@@ -981,12 +981,12 @@ export default [
 					.getElementById("host")!
 					.insertAdjacentHTML(
 						"beforeend",
-						'<form id="f" target="_top" action="/land/m2"><button id="b">go</button></form>'
+						'<form id="f" target="_top" action="/land/m2"><button id="b">go</button></form>',
 					);
 			});
 			await click(t, "#b");
 			await site.waitHit("m2");
-		}
+		},
 	),
 
 	nameTest(
@@ -996,7 +996,7 @@ export default [
 			site.page(
 				"/",
 				`<form id="f" target="_parent" action="/land/sub"></form>
-			<script>setTimeout(() => document.getElementById("f").submit(), 50)</script>`
+			<script>setTimeout(() => document.getElementById("f").submit(), 50)</script>`,
 			);
 			await navigate(site.a + "/");
 			await site.waitHit("sub");
@@ -1004,12 +1004,12 @@ export default [
 			site.page(
 				"/2",
 				`<form id="f" target="_top" action="/land/req"><button>x</button></form>
-			<script>setTimeout(() => document.getElementById("f").requestSubmit(), 50)</script>`
+			<script>setTimeout(() => document.getElementById("f").requestSubmit(), 50)</script>`,
 			);
 			await navigate(site.a + "/2");
 			await site.waitHit("req");
 			await assertHarnessIntact(page);
-		}
+		},
 	),
 
 	nameTest(
@@ -1022,12 +1022,12 @@ export default [
 				const same = await pv(
 					t,
 					([kw, i]) => window.open("/land/w" + i, kw as string) === window,
-					[kw, i] as const
+					[kw, i] as const,
 				);
 				assertEqual(
 					same,
 					true,
-					`window.open(url, ${JSON.stringify(kw)}) returns the top-level itself`
+					`window.open(url, ${JSON.stringify(kw)}) returns the top-level itself`,
 				);
 				await site.waitHit("w" + i);
 				await assertHarnessIntact(page);
@@ -1036,15 +1036,15 @@ export default [
 			const t = await open(page, navigate, site.a + "/");
 			const same = await pv(
 				t,
-				() => document.open("/land/dopen", "_parent", "") === window
+				() => document.open("/land/dopen", "_parent", "") === window,
 			);
 			assertEqual(
 				same,
 				true,
-				"document.open(url, '_parent', '') returns the top-level"
+				"document.open(url, '_parent', '') returns the top-level",
 			);
 			await site.waitHit("dopen");
-		}
+		},
 	),
 
 	// --- keyword targets from subframes ---------------------------------------
@@ -1060,9 +1060,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the top-level navigated"
+				"the top-level navigated",
 			);
-		})
+		}),
 	),
 
 	...CLIMB_PARENT.map((kw) =>
@@ -1076,9 +1076,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the parent (the top-level) navigated"
+				"the parent (the top-level) navigated",
 			);
-		})
+		}),
 	),
 
 	// a link around a custom element, clicked on what its shadow root renders
@@ -1094,7 +1094,7 @@ export default [
 					super();
 					this.attachShadow({ mode: "open" }).innerHTML = '<span style="display:inline-block;width:60px;height:20px">go</span>';
 				}
-			});</script>`
+			});</script>`,
 			);
 			const t = await open(page, navigate, site.a + "/");
 			await click(await child(t, "/child"), "x-label");
@@ -1103,9 +1103,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the top-level navigated"
+				"the top-level navigated",
 			);
-		}
+		},
 	),
 
 	// an empty target is none: the base element's applies
@@ -1121,9 +1121,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the parent (the top-level) navigated"
+				"the parent (the top-level) navigated",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -1134,7 +1134,7 @@ export default [
 			site.page(
 				"/leaf",
 				LINK("_parent", "/land/hit") +
-					`<form id="f" target="_parent" action="/land/form"><button id="b">x</button></form>`
+					`<form id="f" target="_parent" action="/land/form"><button id="b">x</button></form>`,
 			);
 			let t = await open(page, navigate, site.a + "/");
 			await click(await child(await child(t, "/mid"), "/leaf"));
@@ -1149,26 +1149,26 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/",
-				"the top-level stayed put for the form"
+				"the top-level stayed put for the form",
 			);
 			t = await open(page, navigate, site.a + "/");
 			const leaf = await child(await child(t, "/mid"), "/leaf");
 			const r = await pv(
 				leaf,
-				() => window.open("/land/wo", "_parent") === parent
+				() => window.open("/land/wo", "_parent") === parent,
 			);
 			assertEqual(
 				r,
 				true,
-				"window.open(url, '_parent') returns the middle frame"
+				"window.open(url, '_parent') returns the middle frame",
 			);
 			await site.waitHit("wo");
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/",
-				"the top-level stayed put for window.open"
+				"the top-level stayed put for window.open",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -1193,7 +1193,7 @@ export default [
 				await pv(
 					c,
 					(fn) => (0, eval)(fn)(document.getElementById("host")),
-					paths[i]
+					paths[i],
 				);
 				await click(c);
 				await site.waitHit("a" + i);
@@ -1201,10 +1201,10 @@ export default [
 				assertEqual(
 					await pathOf(await topFrame(page)),
 					"/land/a" + i,
-					`path ${i}: the top-level navigated`
+					`path ${i}: the top-level navigated`,
 				);
 			}
-		}
+		},
 	),
 
 	...(
@@ -1252,7 +1252,7 @@ export default [
 				"many",
 				Array.from(
 					{ length: 300 },
-					(_, i) => `<a target="_top" href="/land/n${i}">${i}</a>`
+					(_, i) => `<a target="_top" href="/land/n${i}">${i}</a>`,
 				).join("") + `<a id="l" target="_top" href="/land/HIT">go</a>`,
 			],
 		] as const
@@ -1265,7 +1265,7 @@ export default [
 				const id = "p" + i;
 				site.page(
 					"/",
-					`<iframe src="/child" style="width:400px;height:300px"></iframe>`
+					`<iframe src="/child" style="width:400px;height:300px"></iframe>`,
 				);
 				const html = `<!doctype html><html><head><script>${REPORT_JS}</script>${head ?? ""}</head><body>${body.replace(/HIT/g, id)}</body></html>`;
 				// served whole, not through the page wrapper, so the head is ours
@@ -1279,10 +1279,10 @@ export default [
 				assertEqual(
 					await pathOf(await topFrame(page)),
 					"/land/" + id,
-					`${what}: the top-level navigated`
+					`${what}: the top-level navigated`,
 				);
-			}
-		)
+			},
+		),
 	),
 
 	nameTest("framename-grandchild-top", async ({ page, navigate, site }) => {
@@ -1299,7 +1299,7 @@ export default [
 		assertEqual(
 			r,
 			true,
-			"window.open('', '_top') from two levels down returns the top-level"
+			"window.open('', '_top') from two levels down returns the top-level",
 		);
 		await click(leaf);
 		await site.waitHit("hit");
@@ -1307,7 +1307,7 @@ export default [
 		assertEqual(
 			await pathOf(await topFrame(page)),
 			"/land/hit",
-			"the top-level navigated"
+			"the top-level navigated",
 		);
 	}),
 
@@ -1320,7 +1320,7 @@ export default [
 			site.page("/child", LINK("", "/child2"));
 			site.page(
 				"/child2",
-				`<a id="t" target="_top" href="/land/top">t</a><a id="p" target="_parent" href="/land/parent">p</a>`
+				`<a id="t" target="_top" href="/land/top">t</a><a id="p" target="_parent" href="/land/parent">p</a>`,
 			);
 			let t = await open(page, navigate, site.a + "/");
 			await click(await child(t, "/child"));
@@ -1330,7 +1330,7 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/top",
-				"_top after an in-frame navigation"
+				"_top after an in-frame navigation",
 			);
 			t = await open(page, navigate, site.a + "/");
 			await click(await child(t, "/child"));
@@ -1340,9 +1340,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/parent",
-				"_parent after an in-frame navigation"
+				"_parent after an in-frame navigation",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -1358,9 +1358,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/top",
-				"the top-level navigated"
+				"the top-level navigated",
 			);
-		}
+		},
 	),
 
 	nameTest("framename-srcdoc-targets", async ({ page, navigate, site }) => {
@@ -1368,7 +1368,7 @@ export default [
 			"/",
 			`<iframe id="f"></iframe><script>
 			document.getElementById("f").srcdoc = '<a id="t" target="_top" href="/land/top">t</a><a id="p" target="_parent" href="/land/parent">p</a>';
-		</script>`
+		</script>`,
 		);
 		let t = await open(page, navigate, site.a + "/");
 		let sd = await waitFor(async () => t.childFrames()[0], "the srcdoc frame");
@@ -1385,7 +1385,7 @@ export default [
 		assertEqual(
 			await pathOf(await topFrame(page)),
 			"/land/parent",
-			"_parent from a srcdoc child is the top-level"
+			"_parent from a srcdoc child is the top-level",
 		);
 	}),
 
@@ -1395,7 +1395,7 @@ export default [
 			site.page("/", `<iframe src="/mid"></iframe>`);
 			site.page(
 				"/mid",
-				`<iframe srcdoc='<a id="p" target="_parent" href="/land/p">p</a>'></iframe>`
+				`<iframe srcdoc='<a id="p" target="_parent" href="/land/p">p</a>'></iframe>`,
 			);
 			const t = await open(page, navigate, site.a + "/");
 			const mid = await child(t, "/mid");
@@ -1406,9 +1406,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/",
-				"the top-level stayed put"
+				"the top-level stayed put",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -1420,33 +1420,33 @@ export default [
 				`<iframe id="g"></iframe><script>
 			const d = document.getElementById("g").contentDocument;
 			d.open(); d.write('<a id="p" target="_parent" href="/land/p">p</a><a id="t" target="_top" href="/land/t">t</a>'); d.close();
-		</script>`
+		</script>`,
 			);
 			let t = await open(page, navigate, site.a + "/");
 			let w = await waitFor(
 				async () => (await child(t, "/mid")).childFrames()[0],
-				"written frame"
+				"written frame",
 			);
 			await click(w, "#p");
 			await site.waitHit("p");
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/",
-				"_parent in the written grandchild is the middle frame"
+				"_parent in the written grandchild is the middle frame",
 			);
 			t = await open(page, navigate, site.a + "/");
 			w = await waitFor(
 				async () => (await child(t, "/mid")).childFrames()[0],
-				"written frame"
+				"written frame",
 			);
 			await click(w, "#t");
 			await site.waitHit("t");
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/t",
-				"_top in the written grandchild"
+				"_top in the written grandchild",
 			);
-		}
+		},
 	),
 
 	// --- names the page chose ---------------------------------------------------
@@ -1455,7 +1455,7 @@ export default [
 		site.page(
 			"/",
 			`<iframe name="content" src="/child"></iframe>${LINK("content", "/land/hit")}
-			<form id="f" target="content" action="/land/form"><button id="b">x</button></form>`
+			<form id="f" target="content" action="/land/form"><button id="b">x</button></form>`,
 		);
 		site.page("/child", "<p>child</p>");
 		let t = await open(page, navigate, site.a + "/");
@@ -1498,9 +1498,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/",
-				"the top-level stayed put"
+				"the top-level stayed put",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -1523,15 +1523,15 @@ export default [
 			await site.waitHit("hit");
 			await waitFor(
 				async () => (await pathOf(popup.mainFrame())) === "/land/hit",
-				"the popup navigated"
+				"the popup navigated",
 			);
 			assertEqual(extra, false, "the existing popup was reused");
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/",
-				"the top-level stayed put"
+				"the top-level stayed put",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -1539,7 +1539,7 @@ export default [
 		async ({ page, navigate, site }) => {
 			site.page(
 				"/",
-				`<iframe name="left" src="/left"></iframe><iframe name="right" src="/right"></iframe>`
+				`<iframe name="left" src="/left"></iframe><iframe name="right" src="/right"></iframe>`,
 			);
 			site.page("/left", LINK("right", "/land/hit"));
 			site.page("/right", "<p>right</p>");
@@ -1548,7 +1548,7 @@ export default [
 			await site.waitHit("hit");
 			await child(t, "/land/hit");
 			await child(t, "/left");
-		}
+		},
 	),
 
 	nameTest(
@@ -1558,7 +1558,7 @@ export default [
 			for (const [i, n] of ["main", "", "x".repeat(5000)].entries()) {
 				site.page(
 					"/" + i,
-					`<script>window.name = ${JSON.stringify(n)}</script><iframe src="/child${i}"></iframe>`
+					`<script>window.name = ${JSON.stringify(n)}</script><iframe src="/child${i}"></iframe>`,
 				);
 				site.page("/child" + i, LINK("_top", "/land/hit" + i));
 				const t = await open(page, navigate, site.a + "/" + i);
@@ -1568,10 +1568,10 @@ export default [
 				assertEqual(
 					await pathOf(await topFrame(page)),
 					"/land/hit" + i,
-					`_top with the top named ${JSON.stringify(n.slice(0, 10))}`
+					`_top with the top named ${JSON.stringify(n.slice(0, 10))}`,
 				);
 			}
-		}
+		},
 	),
 
 	// known failure: a name that starts with `_` is no target name, so with the
@@ -1581,7 +1581,7 @@ export default [
 		async ({ page, navigate, site }) => {
 			site.page(
 				"/",
-				`<script>window.name = "_top"</script><iframe src="/child"></iframe>`
+				`<script>window.name = "_top"</script><iframe src="/child"></iframe>`,
 			);
 			site.page("/child", LINK("_top", "/land/hit"));
 			const t = await open(page, navigate, site.a + "/");
@@ -1591,9 +1591,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"_top with the top named _top"
+				"_top with the top named _top",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -1607,7 +1607,7 @@ export default [
 				`<script>
 			// try names a proxy might plausibly use for the top-level
 			for (const n of ["top", "_top", "sj-top", "scramjet-top", "scramjet", "__top", "main"]) window.name = n;
-		</script><iframe src="/leaf"></iframe>`
+		</script><iframe src="/leaf"></iframe>`,
 			);
 			site.page("/leaf", LINK("_top", "/land/hit"));
 			const t = await open(page, navigate, site.a + "/");
@@ -1616,9 +1616,9 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the top-level navigated, not the frame"
+				"the top-level navigated, not the frame",
 			);
-		}
+		},
 	),
 
 	// --- the page cannot see how targets were rewritten -----------------------
@@ -1636,11 +1636,11 @@ export default [
 				<input id="inp" type="submit" formtarget="_parent">
 			</form>
 			<svg><a id="svga" target="_top" href="/x"><text>s</text></a></svg>
-			<iframe src="/child"></iframe>`
+			<iframe src="/child"></iframe>`,
 		);
 		site.page(
 			"/child",
-			`<a id="a" target="_top" href="/x">a</a><a id="p" target="_parent" href="/x">p</a>`
+			`<a id="a" target="_top" href="/x">a</a><a id="p" target="_parent" href="/x">p</a>`,
 		);
 		const check = () => {
 			const $ = (id: string) => document.getElementById(id) as any;
@@ -1674,7 +1674,7 @@ export default [
 			out.markup =
 				document.body.innerHTML.includes("scramjet") ||
 				/target="(?!_top"|_parent"|_Parent")[^"]*"/i.test(
-					document.body.innerHTML.replace(/formtarget/g, "target")
+					document.body.innerHTML.replace(/formtarget/g, "target"),
 				);
 			out.selectors = [
 				document.querySelectorAll('[target="_top"]').length,
@@ -1706,7 +1706,7 @@ export default [
 				selectors: [3, 2, 1, true],
 				attrNames: [],
 			},
-			"every reflection of a rewritten target in the top-level"
+			"every reflection of a rewritten target in the top-level",
 		);
 		const c = await child(t, "/child");
 		const rc = await pv(c, check);
@@ -1714,7 +1714,7 @@ export default [
 		assertEqual(
 			rc.p,
 			["_parent", "_parent", "_parent", "_parent"],
-			"in a subframe"
+			"in a subframe",
 		);
 		assertEqual(rc.markup, false, "subframe markup");
 	}),
@@ -1736,16 +1736,16 @@ export default [
 		<base target="_parent">
 		<a target="_top" href="/x">a</a><a target="_parent" href="/x">b</a><a target="_blank" href="/x">c</a>
 		<form target="_top"><button formtarget="_parent">x</button></form>
-		<area target="_top" href="/x">`
+		<area target="_top" href="/x">`,
 			);
 			const t = await open(page, navigate, site.a + "/");
 			await sleep(200);
 			assertEqual(
 				await pv(t, () => (window as any).__records),
 				[],
-				"attribute mutation records"
+				"attribute mutation records",
 			);
-		}
+		},
 	),
 
 	// --- more than one tab in the same embedder ----------------------------------
@@ -1764,7 +1764,7 @@ export default [
 				el.dataset.extraTab = "1";
 				document.getElementById("testframe")!.before(el);
 				(window as any).__tab2 = (window as any).__runwayController.createFrame(
-					el
+					el,
 				);
 			});
 			// tab2 sits *before* the test frame in the document, so it is the first
@@ -1786,14 +1786,14 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the tab whose frame was clicked navigated"
+				"the tab whose frame was clicked navigated",
 			);
 			assertEqual(
 				await pathOf(await topFrame(page, "#tab2")),
 				"/tab",
-				"the other tab did not"
+				"the other tab did not",
 			);
-		}
+		},
 	),
 
 	nameTest(
@@ -1806,7 +1806,7 @@ export default [
 				el.dataset.extraTab = "1";
 				document.body.appendChild(el);
 				(window as any).__tab2 = (window as any).__runwayController.createFrame(
-					el
+					el,
 				);
 			});
 			await page.evaluate((u) => (window as any).__tab2.go(u), site.a + "/");
@@ -1833,7 +1833,7 @@ export default [
 				return found;
 			});
 			assertEqual(r, false, "one tab cannot reach the other by name");
-		}
+		},
 	),
 
 	// --- popups: real top-level traversables -----------------------------------
@@ -1842,7 +1842,7 @@ export default [
 		site.page("/", `<script>window.name = "opener-name"</script>`);
 		site.page(
 			"/popup",
-			`<script>report("popup", { name: window.name, openerName: opener && opener.name })</script>`
+			`<script>report("popup", { name: window.name, openerName: opener && opener.name })</script>`,
 		);
 		const t = await open(page, navigate, site.a + "/");
 		const popupP = nextPopup(page);
@@ -1854,12 +1854,12 @@ export default [
 		assertEqual(
 			r,
 			{ name: "pop", again: true },
-			"the popup is named, and found by its name"
+			"the popup is named, and found by its name",
 		);
 		assertEqual(
 			await site.waitHit("popup"),
 			{ name: "pop", openerName: "opener-name" },
-			"the popup's own name, and its opener's"
+			"the popup's own name, and its opener's",
 		);
 	}),
 
@@ -1881,14 +1881,14 @@ export default [
 			assertEqual(
 				await pathOf(await topFrame(page)),
 				"/land/hit",
-				"the opener's tab navigated"
+				"the opener's tab navigated",
 			);
 			assertEqual(
 				await pathOf(popup.mainFrame()),
 				"/popup",
-				"the popup stayed put"
+				"the popup stayed put",
 			);
-		}
+		},
 	),
 
 	nameTest("framename-popup-subframe-top", async ({ page, navigate, site }) => {
@@ -1897,7 +1897,7 @@ export default [
 		site.page("/popup", `<iframe src="/child"></iframe>`);
 		site.page(
 			"/child",
-			`<a id="t" target="_top" href="/land/t">t</a><a id="p" target="_parent" href="/land/p">p</a>`
+			`<a id="t" target="_top" href="/land/t">t</a><a id="p" target="_parent" href="/land/p">p</a>`,
 		);
 		const t = await open(page, navigate, site.a + "/");
 		let popupP = nextPopup(page);
@@ -1911,12 +1911,12 @@ export default [
 		await site.waitHit("t");
 		await waitFor(
 			async () => (await pathOf(popup.mainFrame())) === "/land/t",
-			"the popup navigated"
+			"the popup navigated",
 		);
 		assertEqual(
 			await pathOf(await topFrame(page)),
 			"/",
-			"the opener's tab stayed put"
+			"the opener's tab stayed put",
 		);
 		// and `_parent`
 		popupP = nextPopup(page);
@@ -1930,12 +1930,12 @@ export default [
 		await site.waitHit("p");
 		await waitFor(
 			async () => (await pathOf(popup.mainFrame())) === "/land/p",
-			"the popup navigated"
+			"the popup navigated",
 		);
 		assertEqual(
 			await pathOf(await topFrame(page)),
 			"/",
-			"the opener's tab stayed put"
+			"the opener's tab stayed put",
 		);
 	}),
 
@@ -1943,28 +1943,28 @@ export default [
 		site.page(
 			"/",
 			LINK("_blank", "/popup") +
-				`<a id="n" target="newwin" href="/popup2">n</a>`
+				`<a id="n" target="newwin" href="/popup2">n</a>`,
 		);
 		site.page(
 			"/popup",
-			`<script>report("popup", { name: window.name })</script>`
+			`<script>report("popup", { name: window.name })</script>`,
 		);
 		site.page(
 			"/popup2",
-			`<script>report("popup2", { name: window.name })</script>`
+			`<script>report("popup2", { name: window.name })</script>`,
 		);
 		const t = await open(page, navigate, site.a + "/");
 		await click(t);
 		assertEqual(
 			await site.waitHit("popup"),
 			{ name: "" },
-			"a _blank popup is unnamed"
+			"a _blank popup is unnamed",
 		);
 		await click(t, "#n");
 		assertEqual(
 			await site.waitHit("popup2"),
 			{ name: "newwin" },
-			"a popup named by the link's target"
+			"a popup named by the link's target",
 		);
 		assertEqual(await pathOf(await topFrame(page)), "/", "the tab stayed put");
 	}),

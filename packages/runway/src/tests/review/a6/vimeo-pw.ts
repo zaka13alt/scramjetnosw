@@ -22,7 +22,7 @@ export default [
 			const port = (server.address() as any).port;
 			const errs: string[] = [];
 			page.on("pageerror", (e) =>
-				errs.push("PE " + (e.stack || String(e)).slice(0, 1500))
+				errs.push("PE " + (e.stack || String(e)).slice(0, 1500)),
 			);
 			page.on("console", (m) => {
 				if (m.type() === "error") errs.push("CE " + m.text().slice(0, 300));

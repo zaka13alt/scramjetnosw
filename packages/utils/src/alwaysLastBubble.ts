@@ -6,7 +6,7 @@ import {
 
 export function setupAlwaysLastBubble(
 	client: ScramjetClient,
-	whatToCapture: string[]
+	whatToCapture: string[],
 ) {
 	// goal is to override the default behavior of clicking on an <a> link
 	// if the link is target=_blank it needs to open in a new browser.js tab instead of a native tab
@@ -42,7 +42,7 @@ export function setupAlwaysLastBubble(
 	const realEvent = (e: Event): Event => client.box.standIns.get(e) ?? e;
 
 	const isListener = (
-		cb: unknown
+		cb: unknown,
 	): cb is ((e: Event) => void) | EventListenerObject =>
 		typeof cb === "function" || (typeof cb === "object" && cb !== null);
 
@@ -54,7 +54,7 @@ export function setupAlwaysLastBubble(
 	 */
 	const readOptions = (
 		args: any[],
-		read: (value: unknown) => { capture?: boolean; once?: boolean }
+		read: (value: unknown) => { capture?: boolean; once?: boolean },
 	) => {
 		const options = args[2];
 		if (
@@ -95,7 +95,7 @@ export function setupAlwaysLastBubble(
 			// listener again has to hand it the same wrapper
 			const descs = eventListeners.get(target) ?? [];
 			const existing = descs.find(
-				(d) => d.type === eventName && d.originalcb === cb
+				(d) => d.type === eventName && d.originalcb === cb,
 			);
 			if (existing) {
 				ctx.args[1] = existing.wrapper;
@@ -185,7 +185,7 @@ export function setupAlwaysLastBubble(
 	return function addAlwaysLastEventListener<T extends Event>(
 		target: EventTarget,
 		eventName: string,
-		listener: (e: T) => void
+		listener: (e: T) => void,
 	) {
 		// this event will always run before all other ones, since it was registered at injectHistoryEmulation
 		// * unless you registered the event before appending to the dom
@@ -225,7 +225,7 @@ export function setupAlwaysLastBubble(
 					waiting.set(e, run);
 					runAfter.set(e, lastlistener);
 				}
-			}
+			},
 		);
 	};
 }

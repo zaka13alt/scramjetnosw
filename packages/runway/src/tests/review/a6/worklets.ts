@@ -34,7 +34,7 @@ const t = (name: string, js: string) =>
 		}),
 		{
 			timeoutMs: 15000,
-		}
+		},
 	);
 
 export default [
@@ -46,7 +46,7 @@ export default [
 		const node = new AudioWorkletNode(ctx, "rv6-proc");
 		const d = await new Promise((res, rej) => { node.port.onmessage = (e) => res(e.data); setTimeout(() => rej(new Error("no message from processor")), 3000); });
 		assertEqual(d.hello, 1, "processor message data: " + JSON.stringify(d));
-	`
+	`,
 	),
 	t(
 		"rv6-wl-audioworklet-blob",
@@ -55,13 +55,13 @@ export default [
 		const src = 'class P extends AudioWorkletProcessor { process() { return true; } } registerProcessor("rv6-proc2", P);';
 		await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
 		new AudioWorkletNode(ctx, "rv6-proc2");
-	`
+	`,
 	),
 	t(
 		"rv6-wl-paintworklet",
 		`
 		await CSS.paintWorklet.addModule("/paint.js");
-	`
+	`,
 	),
 	t(
 		"rv6-wl-module-worker",
@@ -69,7 +69,7 @@ export default [
 		const w = new Worker("/mw.js", { type: "module" });
 		const r = await new Promise((res, rej) => { w.onmessage = (e) => res(e.data); w.onerror = (e) => rej(new Error("worker error " + e.message)); w.postMessage("m"); setTimeout(() => rej(new Error("timeout")), 5000); });
 		assertEqual(r, "m-dep"); w.terminate();
-	`
+	`,
 	),
 	t(
 		"rv6-wl-classic-worker-importscripts",
@@ -77,7 +77,7 @@ export default [
 		const w = new Worker("/cw.js");
 		const r = await new Promise((res, rej) => { w.onmessage = (e) => res(e.data); w.onerror = (e) => rej(new Error("worker error " + e.message)); w.postMessage("c"); setTimeout(() => rej(new Error("timeout")), 5000); });
 		assertEqual(r, "c-imp"); w.terminate();
-	`
+	`,
 	),
 	t(
 		"rv6-wl-shared-worker",
@@ -85,6 +85,6 @@ export default [
 		const w = new SharedWorker("/sw.js");
 		const r = await new Promise((res, rej) => { w.port.onmessage = (e) => res(e.data); w.onerror = (e) => rej(new Error("sw error")); w.port.postMessage("s"); setTimeout(() => rej(new Error("timeout")), 5000); });
 		assertEqual(r, "s-shared");
-	`
+	`,
 	),
 ] as Test[];

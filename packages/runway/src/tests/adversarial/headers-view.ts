@@ -263,30 +263,30 @@ export default [
 	}),
 	differential(
 		"foreach-non-callable-throws",
-		`(async () => { (await fetch("/script.js")).headers.forEach(5); return "no throw"; })()`
+		`(async () => { (await fetch("/script.js")).headers.forEach(5); return "no throw"; })()`,
 	),
 
 	// --- the guard, which reconstruction silently downgrades ----------------
 
 	differential(
 		"fetched-headers-are-immutable",
-		`(async () => { (await fetch("/script.js")).headers.set("x-a", "b"); return "no throw"; })()`
+		`(async () => { (await fetch("/script.js")).headers.set("x-a", "b"); return "no throw"; })()`,
 	),
 	differential(
 		"fetched-headers-append-immutable",
-		`(async () => { (await fetch("/script.js")).headers.append("x-a", "b"); return "no throw"; })()`
+		`(async () => { (await fetch("/script.js")).headers.append("x-a", "b"); return "no throw"; })()`,
 	),
 	differential(
 		"fetched-headers-delete-immutable",
-		`(async () => { (await fetch("/script.js")).headers.delete("content-type"); return "no throw"; })()`
+		`(async () => { (await fetch("/script.js")).headers.delete("content-type"); return "no throw"; })()`,
 	),
 	differential(
 		"constructed-response-headers-are-mutable",
-		`(() => { const r = new Response("x"); r.headers.set("x-a", "b"); return r.headers.get("x-a"); })()`
+		`(() => { const r = new Response("x"); r.headers.set("x-a", "b"); return r.headers.get("x-a"); })()`,
 	),
 	differential(
 		"request-headers-forbidden-name-is-a-noop",
-		`(() => { const r = new Request("/x", { headers: { Host: "evil" } }); return r.headers.get("host"); })()`
+		`(() => { const r = new Request("/x", { headers: { Host: "evil" } }); return r.headers.get("host"); })()`,
 	),
 
 	basicTest({
@@ -367,7 +367,7 @@ export default [
 				hasNext: typeof it.next === "function",
 				selfIterable: it[Symbol.iterator]() === it,
 			};
-		})()`
+		})()`,
 	),
 
 	basicTest({

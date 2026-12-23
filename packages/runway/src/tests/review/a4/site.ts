@@ -20,7 +20,7 @@ export default [
 					"echo ws page didn't get server message: " +
 						txt.slice(0, 300) +
 						" errs=" +
-						errs.join("|")
+						errs.join("|"),
 				);
 		},
 	}),
@@ -40,7 +40,7 @@ export default [
 					});
 			} catch (e) {
 				throw new Error(
-					"no QR (remote-auth websocket) errs=" + errs.join(" | ")
+					"no QR (remote-auth websocket) errs=" + errs.join(" | "),
 				);
 			}
 		},

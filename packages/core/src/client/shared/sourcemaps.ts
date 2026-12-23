@@ -41,7 +41,7 @@ function getEnd(rewrite: Rewrite): number {
 export function registerRewrites(
 	client: ScramjetClient,
 	buf: string | Uint8Array,
-	tag: string
+	tag: string,
 ) {
 	// a script rewritten in the service worker carries its map inline as base64,
 	// because it can only reach us as source text. one rewritten in this realm
@@ -78,7 +78,7 @@ export function registerRewrites(
 			cursor += 4;
 
 			const oldStr = TextDecoder_decode(
-				sourcemap.subarray(cursor, cursor + oldLen)
+				sourcemap.subarray(cursor, cursor + oldLen),
 			);
 
 			rewrites.push({ type, start, end, str: oldStr });
@@ -122,7 +122,7 @@ function extractTag(fn: string): [string, number, number] | null {
 
 function doUnrewrite(
 	client: ScramjetClient,
-	ctx: ProxyCtx<"Function.prototype.toString", "apply">
+	ctx: ProxyCtx<"Function.prototype.toString", "apply">,
 ) {
 	// not `ctx.fn.call`, which looks `call` up on the page-writable
 	// Function.prototype

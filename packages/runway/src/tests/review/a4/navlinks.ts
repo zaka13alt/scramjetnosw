@@ -13,7 +13,7 @@ export default [
 		name: "rv4-nav-link-relative-cookie-referer",
 		routes: {
 			"/": page(
-				`<a id="l" href="p2?x=1">go</a><script>document.cookie = "pa=1; path=/";</script>${click()}`
+				`<a id="l" href="p2?x=1">go</a><script>document.cookie = "pa=1; path=/";</script>${click()}`,
 			),
 			"/p2": landing,
 		},
@@ -25,11 +25,11 @@ export default [
 			const l = req(ctx, (l) => l.url.startsWith("/p2"))!;
 			expect(
 				(l.headers.cookie || "").includes("pa=1"),
-				"server cookie " + l.headers.cookie
+				"server cookie " + l.headers.cookie,
 			);
 			expect(
 				(l.headers.referer || "").startsWith(ctx.A + "/"),
-				"server referer " + l.headers.referer
+				"server referer " + l.headers.referer,
 			);
 		}),
 	}),
@@ -44,13 +44,13 @@ export default [
 			expect(p.href === ctx.B + "/p2", "href " + p.href);
 			expect(
 				p.ref === ctx.A + "/",
-				"document.referrer (origin only cross-origin) " + p.ref
+				"document.referrer (origin only cross-origin) " + p.ref,
 			);
 			const l = req(ctx, (l) => l.url === "/p2")!;
 			expect(l.server === "B", "went to B");
 			expect(
 				l.headers.referer === ctx.A + "/",
-				"server referer " + l.headers.referer
+				"server referer " + l.headers.referer,
 			);
 		}),
 	}),
@@ -58,7 +58,7 @@ export default [
 		name: "rv4-nav-link-protocol-relative",
 		routes: {
 			"/": page(
-				`<a id="l" href="//\${B}/p2">go</a><script>document.getElementById("l").href = "//" + ${"`${B}`"}.replace("http://", "") + "/p2";</script>${click()}`
+				`<a id="l" href="//\${B}/p2">go</a><script>document.getElementById("l").href = "//" + ${"`${B}`"}.replace("http://", "") + "/p2";</script>${click()}`,
 			),
 			"/p2": landing,
 		},
@@ -92,9 +92,9 @@ export default [
 				expect(p.href === ctx.A + "/?q=2", "query-only href " + p.href);
 				expect(
 					ctx.log.filter((l) => l.url.startsWith("/")).length === 2,
-					"requests: " + ctx.log.map((l) => l.url)
+					"requests: " + ctx.log.map((l) => l.url),
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -106,7 +106,7 @@ export default [
 		check: chk(landed("/sub/dir/p2"), (r, ctx) => {
 			expect(
 				find(r, (x) => x.landed).href === ctx.A + "/sub/dir/p2?b=1",
-				"href"
+				"href",
 			);
 		}),
 	}),
@@ -124,7 +124,7 @@ export default [
 				setTimeout(() => document.getElementById("p").click(), 100);
 				</script>`),
 			"/parentland": page(
-				`<script>rep({ landed: true, framed: window.parent !== window.top || window !== window.top ? "framed?" : "top" });</script>`
+				`<script>rep({ landed: true, framed: window.parent !== window.top || window !== window.top ? "framed?" : "top" });</script>`,
 			),
 		},
 		check: chk(landed("/parentland"), (r, ctx) => {
@@ -133,11 +133,11 @@ export default [
 			expect(i.pname === "fr", "window.name " + i.pname);
 			expect(
 				i.parentHref.startsWith(ctx.A + "/"),
-				"parent href " + i.parentHref
+				"parent href " + i.parentHref,
 			);
 			expect(
 				find(r, (x) => x.landed).href === ctx.A + "/parentland",
-				"parent navigated"
+				"parent navigated",
 			);
 		}),
 	}),
@@ -146,10 +146,10 @@ export default [
 		routes: {
 			"/": page(`<iframe src="/inner"></iframe>`),
 			"/inner": page(
-				`<a id="t" href="/topland" target="_top">t</a><script>setTimeout(() => document.getElementById("t").click(), 100);</script>`
+				`<a id="t" href="/topland" target="_top">t</a><script>setTimeout(() => document.getElementById("t").click(), 100);</script>`,
 			),
 			"/topland": page(
-				`<script>rep({ landed: true, isTop: window === window.top });</script>`
+				`<script>rep({ landed: true, isTop: window === window.top });</script>`,
 			),
 		},
 		check: chk(landed("/topland"), (r, ctx) => {
@@ -174,20 +174,20 @@ export default [
 				const g = (k: string) => find(r, (x) => x.pop === k);
 				expect(
 					g("plain").op === null,
-					"_blank implies noopener: " + g("plain").op
+					"_blank implies noopener: " + g("plain").op,
 				);
 				expect(
 					g("opener").op === "same",
-					"rel=opener gives opener: " + g("opener").op
+					"rel=opener gives opener: " + g("opener").op,
 				);
 				expect(g("noref").ref === "", "noreferrer referrer: " + g("noref").ref);
 				const l = req(ctx, (l) => l.url === "/pop?k=noref")!;
 				expect(!l.headers.referer, "noreferrer header " + l.headers.referer);
 				expect(
 					g("plain").ref.startsWith(ctx.A + "/"),
-					"plain referrer " + g("plain").ref
+					"plain referrer " + g("plain").ref,
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -212,9 +212,9 @@ export default [
 			(r) => {
 				expect(
 					!find(r, (x) => x.unloaded),
-					"download links navigated the page away"
+					"download links navigated the page away",
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -242,7 +242,7 @@ export default [
 				</script>`),
 			"/pop": `<!doctype html><title>POPT</title><p>pop</p>`,
 			"/xpop": page(
-				`<script>window.opener.postMessage("hi-from-B", "*"); rep({ xpop: true, hasOpener: !!window.opener });</script>`
+				`<script>window.opener.postMessage("hi-from-B", "*"); rep({ xpop: true, hasOpener: !!window.opener });</script>`,
 			),
 		},
 		check: chk(
@@ -255,12 +255,12 @@ export default [
 				const m = find(r, (x) => x.msg);
 				expect(
 					!!m && m.msg === "hi-from-B",
-					"postMessage back from cross-origin popup"
+					"postMessage back from cross-origin popup",
 				);
 				expect(m.origin === ctx.B, "message origin " + m.origin);
 				expect(o.crossBlocked, "cross-origin popup document blocked");
 				expect(o.closed, "w.closed after close()");
-			}
+			},
 		),
 	}),
 ];

@@ -32,7 +32,7 @@ export default Object.entries(flows).map(([name, js]) =>
 				}
 				res.writeHead(200, { "Content-Type": "text/html" });
 				res.end(
-					`<!doctype html><button id=b onclick='${js.replace(/'/g, "&#39;")}'>go</button>`
+					`<!doctype html><button id=b onclick='${js.replace(/'/g, "&#39;")}'>go</button>`,
 				);
 			});
 			await new Promise<void>((r) => server.listen(0, r));
@@ -45,7 +45,7 @@ export default Object.entries(flows).map(([name, js]) =>
 			page
 				.context()
 				.on("serviceworker", (w) =>
-					w.on("console", (m) => logs.push("SW " + m.text().slice(0, 300)))
+					w.on("console", (m) => logs.push("SW " + m.text().slice(0, 300))),
 				);
 			for (const w of page.context().serviceWorkers())
 				w.on("console", (m) => logs.push("SW " + m.text().slice(0, 300)));
@@ -62,12 +62,12 @@ export default Object.entries(flows).map(([name, js]) =>
 								seen: e.request.url.slice(-40),
 								mode: e.request.mode,
 								dest: e.request.destination,
-							})
+							}),
 						);
 						const orig = FetchEvent.prototype.respondWith;
 						FetchEvent.prototype.respondWith = function (
 							this: FetchEvent,
-							p: any
+							p: any,
 						) {
 							const r = this.request;
 							const rec: any = {
@@ -86,7 +86,7 @@ export default Object.entries(flows).map(([name, js]) =>
 								},
 								(e: any) => {
 									rec.err = String(e);
-								}
+								},
 							);
 							return orig.call(this, p);
 						};
@@ -113,10 +113,10 @@ export default Object.entries(flows).map(([name, js]) =>
 					for (const w of page.context().serviceWorkers())
 						logs.push(
 							"SWDL " +
-								JSON.stringify(await w.evaluate(() => (self as any).__dl))
+								JSON.stringify(await w.evaluate(() => (self as any).__dl)),
 						);
 					throw new Error(
-						`download ${d.url()} failed: ${failure} name=${d.suggestedFilename()} LOGS ${logs.join(" | ")}`
+						`download ${d.url()} failed: ${failure} name=${d.suggestedFilename()} LOGS ${logs.join(" | ")}`,
 					);
 				}
 				const path = await d.path();
@@ -125,12 +125,12 @@ export default Object.entries(flows).map(([name, js]) =>
 					: null;
 				if (d.suggestedFilename() !== "export.csv" || body !== "a,b\n1,2\n") {
 					throw new Error(
-						`got ${d.suggestedFilename()} ${JSON.stringify(body)} from ${d.url()}`
+						`got ${d.suggestedFilename()} ${JSON.stringify(body)} from ${d.url()}`,
 					);
 				}
 			} finally {
 				server.close();
 			}
 		},
-	})
+	}),
 );

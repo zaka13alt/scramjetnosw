@@ -18,5 +18,5 @@ export default Object.entries(cases).map(([k, code]) =>
 		html: `<script>window.onerror=(m)=>{fail("${k}: "+m)};</script><script>${code}</script><script>
 			if (window.__r) pass(); else fail("script did not run");
 		</script>`,
-	})
+	}),
 );

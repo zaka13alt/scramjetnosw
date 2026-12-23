@@ -4,7 +4,7 @@ function importmapTest(
 	name: string,
 	map: string,
 	moduleBody: string,
-	extra: Record<string, string> = {}
+	extra: Record<string, string> = {},
 ) {
 	return serverTest({
 		name,
@@ -63,14 +63,14 @@ runTest(async () => {
   c("dyn.appmain", await tryImp("/app/main.js"));
   c("dyn.scoped", await tryImp("/app/usey.js"));
   c("dyn.bare-missing", await tryImp("nope"));
-}, true);`
+}, true);`,
 	),
 	importmapTest(
 		"rv3-importmap-static-prefix",
 		`{"imports":{"lib/":"/lib/","a":"/lib/a.js"}}`,
 		`import b from "lib/sub/b.js";
 c("static.prefix", b);
-runTest(async () => { c("ok", 1); }, true);`
+runTest(async () => { c("ok", 1); }, true);`,
 	),
 	importmapTest(
 		"rv3-importmap-debug-prefix",
@@ -85,13 +85,13 @@ runTest(async () => { c("ok", 1); }, true);`
     out.push(r);
   }
   fail(out.join(" || "));
-}, true);`
+}, true);`,
 	),
 	importmapTest(
 		"rv3-importmap-url-key",
 		`{"imports":{"/cdn/x.js":"/lib/a.js"}}`,
 		`import x from "/cdn/x.js";
 c("static.urlkey", x);
-runTest(async () => { c("dyn.urlkey", await tryImp("/cdn/x.js")); }, true);`
+runTest(async () => { c("dyn.urlkey", await tryImp("/cdn/x.js")); }, true);`,
 	),
 ];

@@ -39,7 +39,7 @@ export type Routes = Record<
 	| string
 	| ((
 			url: URL,
-			req: http.IncomingMessage
+			req: http.IncomingMessage,
 	  ) =>
 			| {
 					status?: number;
@@ -120,7 +120,7 @@ export async function drive(
 	getFrame: () => Promise<Frame>,
 	fx: Awaited<ReturnType<typeof startFixture>>,
 	sc: Scenario,
-	bare: boolean
+	bare: boolean,
 ) {
 	const run = async (src: string) => {
 		for (let i = 0; i < 40; i++) {
@@ -131,12 +131,12 @@ export async function drive(
 						(window as any).__run
 							? (window as any).__run(s)
 							: Promise.reject(new Error("no __run")),
-					src
+					src,
 				);
 			} catch (e: any) {
 				if (
 					/no __run|Execution context was destroyed|detached|navigat/i.test(
-						String(e.message)
+						String(e.message),
 					)
 				) {
 					await sleep(150);
@@ -190,7 +190,7 @@ export async function drive(
 		JSON.parse(
 			JSON.stringify(x)
 				.replaceAll(fx.origin, "O")
-				.replaceAll(`localhost:${fx.port}`, "HOST")
+				.replaceAll(`localhost:${fx.port}`, "HOST"),
 		);
 	return {
 		trace: norm(t),
@@ -224,7 +224,7 @@ export function scenarioTest(sc: Scenario): Test {
 							JSON.stringify({
 								...out,
 								pageerrors: errs,
-							})
+							}),
 					);
 				} finally {
 					page.off("pageerror", onErr);
@@ -234,6 +234,6 @@ export function scenarioTest(sc: Scenario): Test {
 		}),
 		{
 			timeoutMs: sc.timeoutMs ?? 90000,
-		}
+		},
 	);
 }

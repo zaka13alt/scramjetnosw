@@ -27,11 +27,11 @@ export const scenarios: Scenario[] = [
 			await h.run(`history.pushState(null, '', '/app/x/y/z?q=1')`);
 			await h.run(`probe('push-deep')`);
 			await h.run(
-				`document.querySelector('base').setAttribute('href', '/app/')`
+				`document.querySelector('base').setAttribute('href', '/app/')`,
 			);
 			await h.run(`probe('base-changed')`);
 			await h.run(
-				`const b = document.createElement('base'); b.href = '/zz/'; document.head.prepend(b); probe('base-prepended')`
+				`const b = document.createElement('base'); b.href = '/zz/'; document.head.prepend(b); probe('base-prepended')`,
 			);
 			await h.wait(500);
 		},
@@ -47,7 +47,7 @@ export const scenarios: Scenario[] = [
 			await h.run(`history.pushState({a:1},'','/app/second?x=2')`);
 			await h.run(`history.pushState({a:2},'','third#frag')`);
 			await h.run(
-				`history.replaceState(Object.assign({}, history.state, {scroll: 100}), '')`
+				`history.replaceState(Object.assign({}, history.state, {scroll: 100}), '')`,
 			);
 			await h.mark("pre-reload");
 			await h.run(`setTimeout(() => location.reload(), 10)`);

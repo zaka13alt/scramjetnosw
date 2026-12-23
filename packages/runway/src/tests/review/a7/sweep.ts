@@ -146,7 +146,7 @@ export default sites.map(([name, url, sel, act]) =>
 							await frame
 								.locator("body")
 								.evaluate(() =>
-									window.scrollTo(0, document.body.scrollHeight / 2)
+									window.scrollTo(0, document.body.scrollHeight / 2),
 								);
 							interaction = "scrolled";
 						} else if (kind === "click") {
@@ -161,7 +161,7 @@ export default sites.map(([name, url, sel, act]) =>
 							const ok = await frame.locator("body").evaluate(
 								(_b, [s, t]) => {
 									const i = document.querySelector(
-										s
+										s,
 									) as HTMLInputElement | null;
 									if (!i) return false;
 									i.focus();
@@ -169,13 +169,13 @@ export default sites.map(([name, url, sel, act]) =>
 									i.dispatchEvent(
 										new Event("input", {
 											bubbles: true,
-										})
+										}),
 									);
 									const f = i.form;
 									if (f) f.requestSubmit ? f.requestSubmit() : f.submit();
 									return true;
 								},
-								[s, text]
+								[s, text],
 							);
 							interaction = ok ? "searched" : "no-target";
 						}
@@ -216,7 +216,7 @@ export default sites.map(([name, url, sel, act]) =>
 								nFailed: failed.length,
 								bad: [...new Set(bad)].slice(0, 12),
 								nBad: bad.length,
-							})
+							}),
 					);
 				} finally {
 					page.off("pageerror", onErr);
@@ -229,6 +229,6 @@ export default sites.map(([name, url, sel, act]) =>
 		{
 			timeoutMs: 90000,
 			reloadHarness: true,
-		}
-	)
+		},
+	),
 );

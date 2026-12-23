@@ -42,7 +42,7 @@ import {
 
 export async function doHandleFetch(
 	handler: ScramjetFetchHandler,
-	request: ScramjetFetchRequest
+	request: ScramjetFetchRequest,
 ): Promise<ScramjetFetchResponse> {
 	const parsed = parseRequest(request, handler);
 	parsed.referrer = determineReferrer(handler, request, parsed);
@@ -59,7 +59,7 @@ export async function doHandleFetch(
 	await Tap.dispatch(
 		handler.hooks.fetch.intercept,
 		interceptCtx,
-		interceptProps
+		interceptProps,
 	);
 	if (interceptProps.response) {
 		return interceptProps.response;
@@ -73,7 +73,7 @@ export async function doHandleFetch(
 		// made sense of and the next could not - the fields took the place of
 		// whatever the page stamped on the form's URL
 		const location = new _URL(
-			rewriteUrl(parsed.url, handler.context, parsed.meta)
+			rewriteUrl(parsed.url, handler.context, parsed.meta),
 		);
 		location.search = "";
 		const { params } = parseQueryParams(request.rawUrl.searchParams);
@@ -124,7 +124,7 @@ export async function doHandleFetch(
 			response = await doNetworkFetch(handler, request, parsed, newheaders);
 			acceptClientHints(
 				parsed.url,
-				ScramjetHeaders.fromRawHeaders(response.rawHeaders)
+				ScramjetHeaders.fromRawHeaders(response.rawHeaders),
 			);
 		}
 	}
@@ -136,7 +136,7 @@ export async function doHandleFetch(
 		handler,
 		request,
 		parsed,
-		response.rawHeaders
+		response.rawHeaders,
 	);
 
 	if (isRedirect(response)) {
@@ -147,7 +147,7 @@ export async function doHandleFetch(
 		const initiatorOriginUrl = resolveFetchInitiatorUrl(
 			request,
 			parsed,
-			handler
+			handler,
 		);
 
 		// Cross-site redirect poisoning (SameSite): if this hop was cross-site, or a
@@ -180,7 +180,7 @@ export async function doHandleFetch(
 		if (isDocument(parsed)) {
 			location.searchParams.set(
 				QP.referrerPolicy,
-				parsed.initialReferrerPolicy ?? request.rawReferrerPolicy ?? ""
+				parsed.initialReferrerPolicy ?? request.rawReferrerPolicy ?? "",
 			);
 		}
 		if (crossSiteRedirect) location.searchParams.set(QP.crossSiteRedirect, "1");
@@ -227,7 +227,7 @@ export async function doNetworkFetch(
 	handler: ScramjetFetchHandler,
 	request: ScramjetFetchRequest,
 	parsed: ScramjetFetchParsed,
-	newheaders: ScramjetHeaders
+	newheaders: ScramjetHeaders,
 ): Promise<BareResponse> {
 	const init = {
 		body: request.body,
@@ -273,7 +273,7 @@ export async function doNetworkFetch(
 	await Tap.dispatch(
 		handler.hooks.fetch.preresponse,
 		prerespcontext,
-		prerespprops
+		prerespprops,
 	);
 
 	return prerespprops.response;
@@ -286,21 +286,21 @@ function isBlobOrDataUrl(url: _URL): boolean {
 async function handleBlobOrDataUrlFetch(
 	handler: ScramjetFetchHandler,
 	request: ScramjetFetchRequest,
-	parsed: ScramjetFetchParsed
+	parsed: ScramjetFetchParsed,
 ): Promise<ScramjetFetchResponse> {
 	let dataUrl = request.rawUrl.pathname.substring(
-		handler.context.prefix.pathname.length
+		handler.context.prefix.pathname.length,
 	);
 	let response: BareResponse;
 
 	if (dataUrl.startsWith("blob:")) {
 		dataUrl = unrewriteBlob(dataUrl, handler.context, parsed.meta);
 		response = BareResponse.fromNativeResponse(
-			await handler.fetchBlobUrl(dataUrl)
+			await handler.fetchBlobUrl(dataUrl),
 		);
 	} else {
 		response = BareResponse.fromNativeResponse(
-			await handler.fetchDataUrl(dataUrl)
+			await handler.fetchDataUrl(dataUrl),
 		);
 	}
 
@@ -310,7 +310,7 @@ async function handleBlobOrDataUrlFetch(
 			handler,
 			request,
 			parsed,
-			response as BareResponse
+			response as BareResponse,
 		);
 	}
 	const headers = ScramjetHeaders.fromRawHeaders(response.rawHeaders);
@@ -340,7 +340,7 @@ async function handleCookies(
 	handler: ScramjetFetchHandler,
 	request: ScramjetFetchRequest,
 	parsed: ScramjetFetchParsed,
-	rawHeaders: RawHeaders
+	rawHeaders: RawHeaders,
 ) {
 	const cookies = [];
 

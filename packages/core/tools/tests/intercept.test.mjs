@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import bundle from "./intercept-fixture.mjs";
 
 const requireRunway = createRequire(
-	new URL("../../../runway/package.json", import.meta.url)
+	new URL("../../../runway/package.json", import.meta.url),
 );
 const { chromium } = requireRunway("playwright");
 let browser;
@@ -18,7 +18,7 @@ async function evaluate(fn) {
 	const page = await browser.newPage();
 	try {
 		await page.route("http://intercept.test/**", (route) =>
-			route.fulfill({ contentType: "text/html", body: "<!doctype html>" })
+			route.fulfill({ contentType: "text/html", body: "<!doctype html>" }),
 		);
 		await page.goto("http://intercept.test/");
 		await page.evaluate(bundle);
@@ -77,7 +77,7 @@ test("nested sequence/record rejection never retries input or calls the intercep
 			gets: 1,
 			sequenceError: "TypeError",
 			recordError: "TypeError",
-		}
+		},
 	);
 });
 
@@ -86,7 +86,7 @@ test("iterator acquisition and step failures are not retried; page exceptions ke
 		await evaluate(() => {
 			const validate = fixture.idl.compileIDLValidator(
 				fixture.makeClient().box,
-				["sequence<ByteString>"]
+				["sequence<ByteString>"],
 			);
 			const counts = [];
 			for (const phase of ["method", "iterator", "next", "step"]) {
@@ -122,7 +122,7 @@ test("iterator acquisition and step failures are not retried; page exceptions ke
 			}
 			return { counts, same };
 		}),
-		{ counts: Array(4).fill([1, "TypeError"]), same: true }
+		{ counts: Array(4).fill([1, "TypeError"]), same: true },
 	);
 });
 
@@ -138,7 +138,7 @@ test("receiver checks precede coercion, including forged prototypes and setters"
 			}
 			fixture.idl.Arguments("ByteString", "ByteString")(Handler.prototype.set);
 			client.Intercept(Handler, (receiver) =>
-				Reflect.apply(has, receiver, ["x"])
+				Reflect.apply(has, receiver, ["x"]),
 			);
 			let conversions = 0;
 			const input = {
@@ -159,7 +159,7 @@ test("receiver checks precede coercion, including forged prototypes and setters"
 			headers.set(input, "value");
 			const alpha = Object.getOwnPropertyDescriptor(
 				CanvasRenderingContext2D.prototype,
-				"globalAlpha"
+				"globalAlpha",
 			);
 			class CanvasHandler extends CanvasRenderingContext2D {
 				set globalAlpha(value) {
@@ -168,16 +168,16 @@ test("receiver checks precede coercion, including forged prototypes and setters"
 			}
 			fixture.idl.Type("unrestricted double")(
 				Object.getOwnPropertyDescriptor(CanvasHandler.prototype, "globalAlpha")
-					.set
+					.set,
 			);
 			client.Intercept(CanvasHandler, (receiver) =>
-				Reflect.apply(alpha.get, receiver, [])
+				Reflect.apply(alpha.get, receiver, []),
 			);
 			let numbers = 0;
 			try {
 				Object.getOwnPropertyDescriptor(
 					CanvasRenderingContext2D.prototype,
-					"globalAlpha"
+					"globalAlpha",
 				).set.call(
 					{},
 					{
@@ -185,7 +185,7 @@ test("receiver checks precede coercion, including forged prototypes and setters"
 							numbers++;
 							return 1;
 						},
-					}
+					},
 				);
 			} catch (e) {
 				errors.push(e.name);
@@ -197,7 +197,7 @@ test("receiver checks precede coercion, including forged prototypes and setters"
 			numbers: 0,
 			errors: ["TypeError", "TypeError", "TypeError"],
 			value: "value",
-		}
+		},
 	);
 });
 
@@ -223,7 +223,7 @@ test("coercing instance declarations without a receiver check still install", as
 			}
 			return [refused, Headers.prototype.set === original];
 		}),
-		[false, false]
+		[false, false],
 	);
 });
 
@@ -233,7 +233,7 @@ test("Promise IDL rejects conversion, receiver, and arity errors without synchro
 			const client = fixture.makeClient();
 			const getter = Object.getOwnPropertyDescriptor(
 				CSSStyleSheet.prototype,
-				"cssRules"
+				"cssRules",
 			).get;
 			// Intentionally not async: the IDL return type also controls rejection.
 			class Handler extends CSSStyleSheet {
@@ -244,7 +244,7 @@ test("Promise IDL rejects conversion, receiver, and arity errors without synchro
 			fixture.idl.Arguments("USVString")(Handler.prototype.replace);
 			fixture.idl.Returns("Promise<CSSStyleSheet>")(Handler.prototype.replace);
 			client.Intercept(Handler, (receiver) =>
-				Reflect.apply(getter, receiver, [])
+				Reflect.apply(getter, receiver, []),
 			);
 			const error = {};
 			const results = [];
@@ -267,8 +267,8 @@ test("Promise IDL rejects conversion, receiver, and arity errors without synchro
 					results.push(
 						await promise.then(
 							() => "resolved",
-							(e) => (e === error ? "same error" : e.name)
-						)
+							(e) => (e === error ? "same error" : e.name),
+						),
 					);
 				} catch {
 					results.push("synchronous throw");
@@ -276,7 +276,7 @@ test("Promise IDL rejects conversion, receiver, and arity errors without synchro
 			}
 			return results;
 		}),
-		["same error", "TypeError", "TypeError"]
+		["same error", "TypeError", "TypeError"],
 	);
 });
 
@@ -310,7 +310,7 @@ test("bridged promises bypass replaced Promise.prototype.then", async () => {
 				]),
 			};
 		}),
-		{ calls: 0, value: "ok" }
+		{ calls: 0, value: "ok" },
 	);
 });
 
@@ -319,7 +319,7 @@ test("record conversion checks each descriptor immediately before its value and 
 		await evaluate(() => {
 			const validate = fixture.idl.compileIDLValidator(
 				fixture.makeClient().box,
-				["record<ByteString, ByteString>"]
+				["record<ByteString, ByteString>"],
 			);
 			const log = [];
 			const target = {
@@ -359,7 +359,7 @@ test("record conversion checks each descriptor immediately before its value and 
 			log: ["keys", "desc a", "get a", "desc b", "desc c", "get c"],
 			value: { a: "a", c: "c" },
 			symbolError: "TypeError",
-		}
+		},
 	);
 });
 
@@ -400,7 +400,7 @@ test("all Number-based IDL coercers reject BigInt primitives and object results"
 			}
 			return failures;
 		}),
-		17
+		17,
 	);
 });
 
@@ -436,7 +436,7 @@ test("about:blank and srcdoc retain their inherited origin after fragment naviga
 			after: "http://intercept.test",
 			scope: "http://intercept.test",
 			native: "http://intercept.test",
-		})
+		}),
 	);
 });
 
@@ -484,7 +484,7 @@ test("origin inheritance matches about URLs precisely and preserves opaque scope
 			],
 			origin: null,
 			scope: "opaque-test",
-		}
+		},
 	);
 });
 
@@ -541,7 +541,7 @@ test("stack formatting matches native fallback headers when error getters throw"
 				{ header: "<error>", frames: true },
 				{ header: "Error: ordinary", frames: true },
 			],
-		}
+		},
 	);
 });
 
@@ -578,7 +578,7 @@ test("Intercept warns about added native accessor halves and still installs them
 			size: 3,
 			written: 7,
 			setter: "function",
-		}
+		},
 	);
 });
 
@@ -589,7 +589,7 @@ test("record conversion preserves __proto__ headers and object-valued entries", 
 			const input = JSON.parse('{"__proto__":"x"}');
 			const args = [input];
 			fixture.idl.compileIDLValidator(box, ["record<ByteString, ByteString>"])(
-				args
+				args,
 			);
 			const value = { marker: true };
 			const objects = [{ ["__proto__"]: value }];
@@ -616,7 +616,7 @@ test("record conversion preserves __proto__ headers and object-valued entries", 
 			},
 			ordinaryPrototype: true,
 			ownValue: true,
-		}
+		},
 	);
 });
 
@@ -625,7 +625,7 @@ test("record output bypasses inherited setters, readonly properties, and descrip
 		await evaluate(() => {
 			const validate = fixture.idl.compileIDLValidator(
 				fixture.makeClient().box,
-				["record<DOMString, DOMString>"]
+				["record<DOMString, DOMString>"],
 			);
 			const input = { "x-demo": "hello", locked: "own" };
 			let setterCalls = 0;
@@ -662,7 +662,7 @@ test("record output bypasses inherited setters, readonly properties, and descrip
 				["x-demo", "hello"],
 				["locked", "own"],
 			],
-		}
+		},
 	);
 });
 
@@ -675,6 +675,6 @@ test("record keys that normalize to the same USVString retain the last value", a
 			])(args);
 			return Object.entries(args[0]);
 		}),
-		[["\ufffd", "last"]]
+		[["\ufffd", "last"]],
 	);
 });

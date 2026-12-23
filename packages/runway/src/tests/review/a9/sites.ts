@@ -22,7 +22,7 @@ async function search(
 	input: string,
 	q: string,
 	resultSel: string,
-	rec: any
+	rec: any,
 ) {
 	const t0 = Date.now();
 	const box = f.locator(input).first();
@@ -100,7 +100,7 @@ const SITES: Site[] = [
 				"input[name=search]",
 				"proxy server",
 				"#firstHeading:has-text('Proxy'), .mw-search-results",
-				r
+				r,
 			),
 	},
 	{
@@ -173,7 +173,7 @@ const SITES: Site[] = [
 				"#searchbox_input, input[name=q]",
 				"scramjet proxy",
 				"[data-testid=result], article",
-				r
+				r,
 			),
 	},
 	{
@@ -373,7 +373,7 @@ function runSite(site: Site) {
 		}
 		writeFileSync(
 			`${OUT}/results/${BUILD}/${site.name}.json`,
-			JSON.stringify(rec, null, 1)
+			JSON.stringify(rec, null, 1),
 		);
 	};
 }
@@ -381,7 +381,7 @@ function runSite(site: Site) {
 async function runOnce(
 	site: Site,
 	{ page, frame, navigate }: any,
-	attempt: number
+	attempt: number,
 ) {
 	{
 		const p: Page = page;
@@ -536,5 +536,5 @@ export default SITES.filter((s) => !only || only.includes(s.name)).map((s) =>
 	playwrightTest({
 		name: `rv9-site-${s.name}`,
 		fn: runSite(s),
-	})
+	}),
 );

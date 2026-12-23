@@ -7,7 +7,7 @@ const bypassed = (req: { headers: Record<string, any> }) =>
 
 const PNG = Buffer.from(
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
-	"base64"
+	"base64",
 );
 
 export default [
@@ -150,7 +150,7 @@ export default [
 						Link: `</img.png>; rel=preload; as=image; imagesrcset="http://localhost:${port}/srcset.png 1x, http://localhost:${port}/srcset.png 2x"; imagesizes="100vw"`,
 					});
 					res.end(
-						`<!doctype html><script>setTimeout(() => fetch("/done"), 1500)</script>`
+						`<!doctype html><script>setTimeout(() => fetch("/done"), 1500)</script>`,
 					);
 				} else if (path === "/srcset.png" || path === "/img.png") {
 					res.writeHead(200, { "Content-Type": "image/png" });
@@ -184,7 +184,7 @@ export default [
 					hits++;
 					res.writeHead(200, { "Content-Type": "text/javascript" });
 					res.end(
-						`setTimeout(() => fetch("/done"), 1000); export const x = 1;`
+						`setTimeout(() => fetch("/done"), 1000); export const x = 1;`,
 					);
 				} else if (path === "/done") {
 					res.writeHead(204);

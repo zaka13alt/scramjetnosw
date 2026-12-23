@@ -20,7 +20,7 @@ function server(s: any) {
 				"content-type": "text/javascript",
 			});
 			res.end(
-				`const w = new Worker("/echo.js"); w.onmessage = (e) => postMessage(e.data); onmessage = (e) => w.postMessage(e.data);`
+				`const w = new Worker("/echo.js"); w.onmessage = (e) => postMessage(e.data); onmessage = (e) => w.postMessage(e.data);`,
 			);
 			return;
 		}
@@ -29,7 +29,7 @@ function server(s: any) {
 				"content-type": "text/javascript",
 			});
 			res.end(
-				`onmessage = (e) => { const p = e.ports[0]; p.onmessage = (m) => p.postMessage({ keys: m.data && typeof m.data === "object" ? Object.keys(m.data).join() : typeof m.data }); };`
+				`onmessage = (e) => { const p = e.ports[0]; p.onmessage = (m) => p.postMessage({ keys: m.data && typeof m.data === "object" ? Object.keys(m.data).join() : typeof m.data }); };`,
 			);
 			return;
 		}

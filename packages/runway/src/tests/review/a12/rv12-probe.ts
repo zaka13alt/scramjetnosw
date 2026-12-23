@@ -66,30 +66,30 @@ export default [
 			await new Promise<void>((r) => server.listen(probePort, () => r()));
 			const logs: string[] = [];
 			page.on("console", (m) =>
-				logs.push(`[${m.type()}] ${m.text()}`.slice(0, 500))
+				logs.push(`[${m.type()}] ${m.text()}`.slice(0, 500)),
 			);
 			page.on("pageerror", (e) => logs.push(`[pageerror] ${e.message}`));
 			page.on("worker", (w: any) => {
 				logs.push(`[worker-created] ${w.url()}`);
 				try {
 					w.on("console", (m: any) =>
-						logs.push(`[worker ${m.type()}] ${m.text()}`.slice(0, 500))
+						logs.push(`[worker ${m.type()}] ${m.text()}`.slice(0, 500)),
 					);
 				} catch {}
 			});
 			try {
 				await navigate(
-					`http://localhost:${probePort}/${process.env.PROBE_PATH ?? ""}`
+					`http://localhost:${probePort}/${process.env.PROBE_PATH ?? ""}`,
 				);
 				await new Promise((r) =>
-					setTimeout(r, Number(process.env.PROBE_WAIT ?? 1500))
+					setTimeout(r, Number(process.env.PROBE_WAIT ?? 1500)),
 				);
 				const frames = page.frames();
 				const f =
 					frames.find(
 						(fr) =>
 							fr.url().includes("/~/sj/") ||
-							fr.url().includes("localhost%3A" + probePort)
+							fr.url().includes("localhost%3A" + probePort),
 					) ?? frames[frames.length - 1];
 				let result: any;
 				try {
@@ -115,7 +115,7 @@ export default [
 									`[shared ${ev.type}] ` +
 										ev.args
 											.map((a: any) => a.value ?? a.description ?? "")
-											.join(" ")
+											.join(" "),
 								);
 							});
 							await (bs as any)

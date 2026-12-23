@@ -44,7 +44,7 @@ async function importDefault<T>(file: string): Promise<T> {
  * vendored sub-project (scramjet inside browser.js) picks up the outer tasks.
  */
 export async function findProjectFile(
-	startDir: string
+	startDir: string,
 ): Promise<string | null> {
 	const candidates: string[] = [];
 	let dir = resolve(startDir);
@@ -81,7 +81,7 @@ export async function loadProject(file: string): Promise<Loaded> {
 	const addPackage = (pkg: PackageDef, origin: string) => {
 		if (loaded.packages.has(pkg.name)) {
 			throw new CvError(
-				`package "${pkg.name}" is defined twice (${loaded.packages.get(pkg.name)!.dir} and ${origin})`
+				`package "${pkg.name}" is defined twice (${loaded.packages.get(pkg.name)!.dir} and ${origin})`,
 			);
 		}
 		loaded.packages.set(pkg.name, pkg);
@@ -96,7 +96,7 @@ export async function loadProject(file: string): Promise<Loaded> {
 			const childFile = resolve(project.dir, inc);
 			if (!(await exists(childFile))) {
 				throw new CvError(
-					`${project.name}: included project ${childFile} does not exist`
+					`${project.name}: included project ${childFile} does not exist`,
 				);
 			}
 			await visit(await importDefault<ProjectDef>(childFile));

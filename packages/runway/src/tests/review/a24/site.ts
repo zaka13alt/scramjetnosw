@@ -8,7 +8,7 @@ export default [
 			const out = await frame.locator("html").evaluate(async () => {
 				const o: any = {};
 				const r = await fetch(
-					"https://api.github.com/repos/facebook/react/issues?per_page=2"
+					"https://api.github.com/repos/facebook/react/issues?per_page=2",
 				);
 				o.status = r.status;
 				o.type = r.type;
@@ -29,7 +29,7 @@ export default [
 				const x = new XMLHttpRequest();
 				x.open(
 					"GET",
-					"https://api.github.com/repos/facebook/react/issues?per_page=2"
+					"https://api.github.com/repos/facebook/react/issues?per_page=2",
 				);
 				await new Promise((res) => {
 					x.onload = res;

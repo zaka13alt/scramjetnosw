@@ -40,9 +40,9 @@ export default [
 			`
 		const f = document.createElement("iframe"); f.src = P[0] + "/echo"; document.body.appendChild(f);
 	`,
-			"w = document.querySelector('iframe').contentWindow;"
+			"w = document.querySelector('iframe').contentWindow;",
 		),
-		echo
+		echo,
 	),
 	withOrigins(
 		"rv21-reuse-iframe-touched",
@@ -50,27 +50,27 @@ export default [
 		const f = document.createElement("iframe"); f.src = P[0] + "/echo"; document.body.appendChild(f);
 		void f.contentWindow.document.body; w = f.contentWindow;
 	`),
-		echo
+		echo,
 	),
 	withOrigins(
 		"rv21-reuse-popup",
 		probe(`
 		w = window.open(P[0] + "/echo", "rv21p", "width=300,height=300");
 	`),
-		echo
+		echo,
 	),
 	withOrigins(
 		"rv21-reuse-popup-tab",
 		probe(`
 		w = window.open(P[0] + "/echo");
 	`),
-		echo
+		echo,
 	),
 	withOrigins(
 		"rv21-reuse-popup-blank-then-nav",
 		probe(`
 		w = window.open("", "rv21q", "width=300,height=300"); w.location.href = P[0] + "/echo";
 	`),
-		echo
+		echo,
 	),
 ] as Test[];

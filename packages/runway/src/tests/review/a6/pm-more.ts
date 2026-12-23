@@ -6,7 +6,7 @@ import { serverTest, basicTest, type Test } from "../../../testcommon.ts";
 function withSecond(
 	name: string,
 	js: string,
-	secondFiles: (mainPort: number) => Record<string, [string, string]>
+	secondFiles: (mainPort: number) => Record<string, [string, string]>,
 ) {
 	let second: http.Server;
 	const test = serverTest({
@@ -83,7 +83,7 @@ export default [
 			opener.postMessage({ token: "abc" }, "http://localhost:${mp}");
 		`,
 			],
-		})
+		}),
 	),
 	withSecond(
 		"rv6-pmm-srcdoc-child",
@@ -97,7 +97,7 @@ export default [
 		assert(e.source === f.contentWindow, "source");
 		assertEqual(e.data.h, "about:srcdoc");
 	`,
-		() => ({})
+		() => ({}),
 	),
 	withSecond(
 		"rv6-pmm-blank-child-written",
@@ -112,7 +112,7 @@ export default [
 		assertEqual(e.origin, location.origin, "about:blank origin");
 		assert(e.source === f.contentWindow, "source");
 	`,
-		() => ({})
+		() => ({}),
 	),
 	withSecond(
 		"rv6-pmm-blank-child-eval",
@@ -125,7 +125,7 @@ export default [
 		assertEqual(e.origin, location.origin, "about:blank origin");
 		assert(e.source === f.contentWindow, "source");
 	`,
-		() => ({})
+		() => ({}),
 	),
 	withSecond(
 		"rv6-pmm-blank-child-fn",
@@ -139,7 +139,7 @@ export default [
 		assertEqual(e.origin, location.origin, "about:blank origin");
 		assert(e.source === f.contentWindow, "source is the iframe (its Function realm)");
 	`,
-		() => ({})
+		() => ({}),
 	),
 	withSecond(
 		"rv6-pmm-cross-child-blob-script",
@@ -162,7 +162,7 @@ export default [
 				J,
 				`const s = document.createElement("script"); s.src = URL.createObjectURL(new Blob(["parent.postMessage('blob', '*')"], {type: "text/javascript"})); document.body.appendChild(s);`,
 			],
-		})
+		}),
 	),
 	withSecond(
 		"rv6-pmm-cross-child-data-script",
@@ -181,7 +181,7 @@ export default [
 				H,
 				`<!doctype html><body><script src="data:text/javascript,parent.postMessage('data', '*')"></script></body>`,
 			],
-		})
+		}),
 	),
 	withSecond(
 		"rv6-pmm-cross-child-module",
@@ -202,7 +202,7 @@ export default [
 			],
 			"/m.js": [J, `parent.postMessage("module", "*");`],
 			"/d.js": [J, `parent.postMessage("dynamic", "*");`],
-		})
+		}),
 	),
 	withSecond(
 		"rv6-pmm-cross-parent-calls-child-fn",
@@ -240,7 +240,7 @@ export default [
 			parent.postMessage("ready", "*");
 		`,
 			],
-		})
+		}),
 	),
 	withSecond(
 		"rv6-pmm-nested-grandchild-to-top",
@@ -259,7 +259,7 @@ export default [
 				H,
 				`<!doctype html><body><iframe src="http://localhost:${mp}/gc"></iframe></body>`,
 			],
-		})
+		}),
 	),
 	withSecond(
 		"rv6-pmm-shared-cdn-lib",
@@ -288,6 +288,6 @@ export default [
 				J,
 				`addEventListener("message", (e) => { if (e.data === "from-parent") rv6send(parent, { echo: 1, origin: e.origin, src: e.source === parent }); }); rv6send(parent, "ready");`,
 			],
-		})
+		}),
 	),
 ] as Test[];

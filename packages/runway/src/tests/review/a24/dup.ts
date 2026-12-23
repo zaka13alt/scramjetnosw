@@ -37,7 +37,7 @@ export default [
 					preloads.push(u.pathname);
 					res.setHeader(
 						"Content-Type",
-						u.pathname.endsWith(".css") ? "text/css" : "text/javascript"
+						u.pathname.endsWith(".css") ? "text/css" : "text/javascript",
 					);
 					res.setHeader("Cache-Control", "no-store");
 					res.end("");

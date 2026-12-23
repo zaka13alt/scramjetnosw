@@ -13,7 +13,7 @@ export default [
 						"Cache-Control": "max-age=3600",
 					});
 					res.end(
-						`window.addEventListener("message", (e) => { if (e.data === "go") parent.postMessage(location.hash, "*"); });`
+						`window.addEventListener("message", (e) => { if (e.data === "go") parent.postMessage(location.hash, "*"); });`,
 					);
 					return;
 				}

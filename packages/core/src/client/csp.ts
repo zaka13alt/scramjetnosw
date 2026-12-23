@@ -15,7 +15,7 @@ function parse(value: string): Policy {
 	for (const directive of drain(String_split(value, ";"))) {
 		const parts = String_split(
 			String_replace(directive, /^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, ""),
-			/[\t\n\f\r ]+/
+			/[\t\n\f\r ]+/,
 		);
 		const values: string[] = [];
 		for (let i = 1; i < parts.length; i++) values[i - 1] = parts[i];
@@ -117,7 +117,7 @@ export function assertEvalAllowed(client: ScramjetClient): void {
 	// https://w3c.github.io/webappsec-csp/#can-compile-strings
 	const policies = policiesFor(client);
 	const trustedRequired = policies.some((policy) =>
-		policy.get("require-trusted-types-for")?.includes("'script'")
+		policy.get("require-trusted-types-for")?.includes("'script'"),
 	);
 	for (const policy of drain(policies)) {
 		const sources = policy.get("script-src") ?? policy.get("default-src");
@@ -132,7 +132,7 @@ export function assertEvalAllowed(client: ScramjetClient): void {
 		) {
 			const global = new client.native.window(client.global);
 			throw new global.EvalError(
-				"Evaluating a string as JavaScript violates this document's Content Security Policy."
+				"Evaluating a string as JavaScript violates this document's Content Security Policy.",
 			);
 		}
 	}

@@ -32,7 +32,7 @@ export default function interceptHeritageLoader(source) {
 		source,
 		ts.ScriptTarget.Latest,
 		true,
-		ts.ScriptKind.TS
+		ts.ScriptKind.TS,
 	);
 
 	// every name declared anywhere in the file. coarser than real scoping, but
@@ -69,10 +69,10 @@ export default function interceptHeritageLoader(source) {
 
 	const fail = (node, why) => {
 		const { line, character } = sf.getLineAndCharacterOfPosition(
-			node.getStart(sf)
+			node.getStart(sf),
 		);
 		throw new Error(
-			`${file}:${line + 1}:${character + 1}: ${why} (see tools/intercept-heritage-loader.mjs)`
+			`${file}:${line + 1}:${character + 1}: ${why} (see tools/intercept-heritage-loader.mjs)`,
 		);
 	};
 
@@ -82,7 +82,7 @@ export default function interceptHeritageLoader(source) {
 		if (!cls || !ts.isClassExpression(cls))
 			fail(call, "Intercept() must be passed an inline class expression");
 		const heritage = cls.heritageClauses?.find(
-			(h) => h.token === ts.SyntaxKind.ExtendsKeyword
+			(h) => h.token === ts.SyntaxKind.ExtendsKeyword,
 		)?.types[0]?.expression;
 		if (!heritage || !ts.isIdentifier(heritage))
 			fail(cls, "an Intercept() class must extend a bare interface name");

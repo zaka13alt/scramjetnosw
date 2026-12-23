@@ -28,7 +28,7 @@ export default [
 							"Content-Type": "application/javascript",
 						});
 						res.end(
-							`window.__loaded = (window.__loaded||[]).concat(${JSON.stringify(req.url)});`
+							`window.__loaded = (window.__loaded||[]).concat(${JSON.stringify(req.url)});`,
 						);
 					} else if (req.url!.startsWith("/i")) {
 						res.writeHead(200, {
@@ -37,8 +37,8 @@ export default [
 						res.end(
 							Buffer.from(
 								"R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
-								"base64"
-							)
+								"base64",
+							),
 						);
 					} else {
 						res.writeHead(404);
@@ -86,6 +86,6 @@ runTest(async () => {
 		}),
 		{
 			timeoutMs: 60000,
-		}
+		},
 	),
 ];

@@ -62,7 +62,7 @@ export default [
 				});
 			} catch {
 				throw new Error(
-					"ddg: " + (await text(frame).catch((e) => String(e))).slice(0, 300)
+					"ddg: " + (await text(frame).catch((e) => String(e))).slice(0, 300),
 				);
 			}
 		},

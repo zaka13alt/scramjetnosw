@@ -16,7 +16,7 @@ export interface RspackRunOptions {
 export async function runRspack(
 	configPath: string,
 	names: string[],
-	opts: RspackRunOptions = {}
+	opts: RspackRunOptions = {},
 ): Promise<void> {
 	const require = createRequire(configPath);
 	const rspackCore = await import(
@@ -31,7 +31,7 @@ export async function runRspack(
 		const cfg = byName.get(name);
 		if (!cfg) {
 			throw new CvError(
-				`rspack config "${name}" not found in ${configPath}\n  available: ${[...byName.keys()].filter(Boolean).join(", ")}`
+				`rspack config "${name}" not found in ${configPath}\n  available: ${[...byName.keys()].filter(Boolean).join(", ")}`,
 			);
 		}
 		return {
@@ -61,14 +61,14 @@ export async function runRspack(
 		if (st.hasErrors()) {
 			failed.push(name);
 			console.error(
-				st.toString({ preset: "errors-only", colors: !!process.stdout.isTTY })
+				st.toString({ preset: "errors-only", colors: !!process.stdout.isTTY }),
 			);
 		} else if (st.hasWarnings()) {
 			console.log(
 				st.toString({
 					preset: "errors-warnings",
 					colors: !!process.stdout.isTTY,
-				})
+				}),
 			);
 		}
 	}
@@ -76,6 +76,6 @@ export async function runRspack(
 		throw new CvError(`rspack build failed: ${failed.join(", ")}`);
 	}
 	opts.log?.(
-		`${c.green("bundled")} ${names.join(", ")} ${c.dim(`in ${fmtTime(Date.now() - started)}`)}`
+		`${c.green("bundled")} ${names.join(", ")} ${c.dim(`in ${fmtTime(Date.now() - started)}`)}`,
 	);
 }

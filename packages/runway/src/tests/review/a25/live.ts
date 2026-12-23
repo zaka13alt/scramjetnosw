@@ -20,7 +20,7 @@ export default [
 			page.on("response", (r) => {
 				if (r.status() >= 400)
 					out.bad.push(
-						r.status() + " " + decodeURIComponent(r.url()).slice(0, 250)
+						r.status() + " " + decodeURIComponent(r.url()).slice(0, 250),
 					);
 			});
 			await navigate(url);
@@ -49,14 +49,14 @@ export default [
 							coi: self.crossOriginIsolated,
 							nodes: document.getElementsByTagName("*").length,
 							metaCsp: Array.from(
-								document.querySelectorAll("meta[http-equiv]")
+								document.querySelectorAll("meta[http-equiv]"),
 							).map(
 								(m) =>
 									m.getAttribute("http-equiv") +
 									"=" +
-									(m.getAttribute("content") || "").slice(0, 100)
+									(m.getAttribute("content") || "").slice(0, 100),
 							),
-						}))
+						})),
 					);
 				} catch (e) {
 					out.frames.push({
@@ -66,7 +66,7 @@ export default [
 			}
 			writeFileSync(
 				process.env.PROBE_OUT ?? "/tmp/a25probe.json",
-				JSON.stringify(out, null, 1)
+				JSON.stringify(out, null, 1),
 			);
 		},
 	}),

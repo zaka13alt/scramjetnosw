@@ -81,7 +81,7 @@ const patched = cw[SJ] && cw[SJ].patched ? !!(cw[SJ].patched.get(cw.XMLHttpReque
 assertEqual(new URL(r.responseURL).origin, location.origin, "child-realm XHR went through the proxy: " + JSON.stringify(r) + " open patched=" + patched);
 pass();
 `,
-			})
+			}),
 		);
 	}
 }
@@ -104,7 +104,7 @@ tests.push(
 				sock.send(
 					JSON.stringify({
 						origin: req.headers.origin ?? null,
-					})
+					}),
 				);
 			});
 			void port;
@@ -122,7 +122,7 @@ const origin = msg.startsWith("{") ? JSON.parse(msg).origin : msg;
 assertEqual(origin, location.origin, "child WebSocket went through the proxy (server saw the site origin): " + msg);
 pass();
 `,
-	})
+	}),
 );
 void wsHits;
 
@@ -186,7 +186,7 @@ const direct = seen.filter((s) => !s.url.includes("control") && !s.h.includes("h
 assertEqual(direct.length, 0, "child loads bypassed the proxy: " + JSON.stringify(seen) + " / child Element.prototype patched: [" + patchedElement + "]");
 pass();
 `,
-	})
+	}),
 );
 
 // the same through a real page in an iframe that the parent touched before it
@@ -230,7 +230,7 @@ const r = await got;
 assertEqual(r.text, "api-ok", "child page XHR reached the site: " + JSON.stringify(r));
 pass();
 `,
-	})
+	}),
 );
 
 // Not even a wrapper is needed: a top-level `var`/`let`/`const` in a classic
@@ -266,7 +266,7 @@ const leaked = keys.filter((k) => k.includes("@"));
 assertEqual(leaked.length, 0, "child localStorage exposes the shared, unscoped area: " + JSON.stringify(keys));
 pass();
 `,
-	})
+	}),
 );
 
 // The cross-site version (site B reading site A's localStorage) lives in the

@@ -25,7 +25,7 @@ const frameTest = (name: string, pages: Pages, timeoutMs = 20000) => {
 							" " +
 							req.url +
 							" host=" +
-							req.headers.host
+							req.headers.host,
 					);
 					res.writeHead(404);
 					res.end("nf");
@@ -64,7 +64,7 @@ const frameTest = (name: string, pages: Pages, timeoutMs = 20000) => {
 };
 
 const top = (
-	body: string
+	body: string,
 ) => `<!DOCTYPE html><html><head><title>top</title></head><body>
 <script>
 const nextMessage = (pred = () => true, ms = 8000) => new Promise((res, rej) => {
@@ -93,7 +93,7 @@ export default [
 	const im = document.createElement("script"); im.type = "importmap";
 	im.textContent = JSON.stringify({ imports: { "{A}/v2/static/": "{A}/static/", "{A}/lib.js": "{A}/v2/lib.js" } });
 	document.currentScript.parentNode.insertBefore(im, document.currentScript);
-</script>`
+</script>`,
 			)
 			.replace("<body>", '<body><script src="/v2/bundle.js"></script>'),
 		"/v2/bundle.js": `window.__p = import("./static/c.js");`,
@@ -111,7 +111,7 @@ export default [
 	const im = document.createElement("script"); im.type = "importmap";
 	im.textContent = JSON.stringify({ imports: { "{A}/v2/static/": "{A}/static/" } });
 	document.head.appendChild(im);
-</script>`
+</script>`,
 		),
 		"/static/c2.js": `export const got = "mapped";`,
 		"/v2/static/c2.js": `export const got = "unmapped";`,
@@ -126,7 +126,7 @@ export default [
 	const im = document.createElement("script"); im.type = "importmap";
 	im.textContent = JSON.stringify({ imports: { "{A}/a.js": "{A}/b.js" } });
 	document.head.appendChild(im);
-</script>`
+</script>`,
 		),
 		"/a.js": `export const got = "a";`,
 		"/b.js": `export const got = "b";`,
@@ -317,7 +317,7 @@ runTest(async () => {
 			assert(e.data.cookie.includes("rv5js=1"), "js cookie visible: " + e.data.cookie);
 		`),
 		"/cookie-child.html": child(
-			`document.cookie = "rv5js=1; path=/"; setTimeout(() => parent.postMessage({ kind: "ck", cookie: document.cookie }, "*"), 300);`
+			`document.cookie = "rv5js=1; path=/"; setTimeout(() => parent.postMessage({ kind: "ck", cookie: document.cookie }, "*"), 300);`,
 		),
 	}),
 	frameTest("rv5-frames-touch-contentwindow-before-load-crossorigin", {
@@ -471,10 +471,10 @@ runTest(async () => {
 			assertEqual(window.frameElement, null, "top frameElement is null");
 		`),
 		"/same.html": child(
-			`window.__fe = window.frameElement && window.frameElement.id;`
+			`window.__fe = window.frameElement && window.frameElement.id;`,
 		),
 		"/x.html": child(
-			`let fe; try { fe = window.frameElement; } catch (e) { fe = "threw " + e.name; } parent.postMessage({ kind: "fe", fe: fe === null ? null : String(fe) }, "*");`
+			`let fe; try { fe = window.frameElement; } catch (e) { fe = "threw " + e.name; } parent.postMessage({ kind: "fe", fe: fe === null ? null : String(fe) }, "*");`,
 		),
 	}),
 	frameTest("rv5-frames-friendly-iframe-document-write", {
@@ -524,7 +524,7 @@ runTest(async () => {
 			assertEqual(e.data.canTouchParent, true, "allow-same-origin can touch parent");
 		`),
 		"/sb.html": child(
-			`let c = false; try { c = typeof parent.document.title === "string"; } catch (e) {} parent.postMessage({ kind: "sb", origin: self.origin, canTouchParent: c }, "*");`
+			`let c = false; try { c = typeof parent.document.title === "string"; } catch (e) {} parent.postMessage({ kind: "sb", origin: self.origin, canTouchParent: c }, "*");`,
 		),
 	}),
 	frameTest("rv5-frames-self-navigation", {
@@ -542,13 +542,13 @@ runTest(async () => {
 			assertEqual(e4.data.href, "{B}/nav3.html");
 		`),
 		"/nav1.html": child(
-			`setTimeout(() => { location.href = "/nav2.html?x=1"; }, 50);`
+			`setTimeout(() => { location.href = "/nav2.html?x=1"; }, 50);`,
 		),
 		"/nav2.html": child(
-			`parent.postMessage({ kind: "nav2", href: location.href, ref: document.referrer }, "*");`
+			`parent.postMessage({ kind: "nav2", href: location.href, ref: document.referrer }, "*");`,
 		),
 		"/nav3.html": child(
-			`parent.postMessage({ kind: "nav3", href: location.href }, "*");`
+			`parent.postMessage({ kind: "nav3", href: location.href }, "*");`,
 		),
 	}),
 	frameTest("rv5-frames-name-targeting", {
@@ -583,7 +583,7 @@ runTest(async () => {
 		`),
 		"/blank.html": child(``),
 		"/landed.html": child(
-			`parent.postMessage({ kind: "landed", search: location.search, name: window.name }, "*");`
+			`parent.postMessage({ kind: "landed", search: location.search, name: window.name }, "*");`,
 		),
 	}),
 	frameTest("rv5-frames-frames-collection", {
@@ -607,7 +607,7 @@ runTest(async () => {
 		`),
 		"/blank.html": child(``),
 		"/landed.html": child(
-			`parent.postMessage({ kind: "landed", search: location.search }, "*");`
+			`parent.postMessage({ kind: "landed", search: location.search }, "*");`,
 		),
 	}),
 	frameTest("rv5-frames-popup-same-origin", {
@@ -683,7 +683,7 @@ runTest(async () => {
 			assertEqual(e, "opener:null", "popup has no opener");
 		`),
 		"/np.html": child(
-			`new BroadcastChannel("np").postMessage("opener:" + String(window.opener));`
+			`new BroadcastChannel("np").postMessage("opener:" + String(window.opener));`,
 		),
 	}),
 	frameTest("rv5-frames-about-blank-script-injection", {

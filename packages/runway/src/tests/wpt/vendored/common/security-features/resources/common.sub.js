@@ -200,7 +200,7 @@ function bindEvents(element, resolveEventName, rejectEventName) {
 		element,
 		resolveEventName,
 		element,
-		rejectEventName
+		rejectEventName,
 	);
 }
 
@@ -222,7 +222,7 @@ function bindEvents2(
 	rejectObject,
 	rejectEventName,
 	rejectObject2,
-	rejectEventName2
+	rejectEventName2,
 ) {
 	return new Promise(function (resolve, reject) {
 		const actualResolveEventName = resolveEventName || "load";
@@ -248,7 +248,7 @@ function bindEvents2(
 			if (rejectObject2) {
 				rejectObject2.removeEventListener(
 					actualRejectEventName2,
-					rejectHandler
+					rejectHandler,
 				);
 			}
 		};
@@ -403,12 +403,12 @@ function requestViaIframe(url, additionalAttributes) {
 		"iframe",
 		Object.assign({}, additionalAttributes),
 		document.body,
-		false
+		false,
 	);
 	const resultPromise = promiseWithTimeout(
 		bindEvents2(window, "message", iframe, "error", window, "error"),
 		5000,
-		"Timed out waiting for iframe-tag result"
+		"Timed out waiting for iframe-tag result",
 	).then((event) => {
 		if (event.source !== iframe.contentWindow)
 			return Promise.reject(new Error("Unexpected event.source"));
@@ -432,7 +432,7 @@ function requestViaImage(url, additionalAttributes) {
 		// crossOrigin attribute is added to read the pixel data of the response.
 		Object.assign({ src: url, crossOrigin: "Anonymous" }, additionalAttributes),
 		document.body,
-		true
+		true,
 	);
 	return img.eventPromise.then(() => wrapResult(decodeImageData(img)));
 }
@@ -544,7 +544,7 @@ function requestViaDedicatedWorker(url, options) {
 	}
 	worker.postMessage("");
 	return bindEvents2(worker, "message", worker, "error").then((event) =>
-		wrapResult(event.data)
+		wrapResult(event.data),
 	);
 }
 
@@ -556,7 +556,7 @@ function requestViaSharedWorker(url, options) {
 		return Promise.reject(e);
 	}
 	const promise = bindEvents2(worker.port, "message", worker, "error").then(
-		(event) => wrapResult(event.data)
+		(event) => wrapResult(event.data),
 	);
 	worker.port.start();
 	return promise;
@@ -598,7 +598,7 @@ function requestViaNavigable(
 	navigableElementName,
 	additionalAttributes,
 	parentNode,
-	trigger
+	trigger,
 ) {
 	const name = guid();
 
@@ -606,20 +606,20 @@ function requestViaNavigable(
 		"iframe",
 		{ name: name, id: name },
 		parentNode,
-		false
+		false,
 	);
 
 	const navigable = createElement(
 		navigableElementName,
 		Object.assign({ target: name }, additionalAttributes),
 		parentNode,
-		false
+		false,
 	);
 
 	const promise = promiseWithTimeout(
 		bindEvents2(window, "message", iframe, "error", window, "error"),
 		5000,
-		`Timed out waiting for ${navigableElementName} navigation result`
+		`Timed out waiting for ${navigableElementName} navigation result`,
 	).then((event) => {
 		if (event.source !== iframe.contentWindow)
 			return Promise.reject(new Error("Unexpected event.source"));
@@ -640,10 +640,10 @@ function requestViaAnchor(url, additionalAttributes) {
 		"a",
 		Object.assign(
 			{ href: url, innerHTML: "Link to resource" },
-			additionalAttributes
+			additionalAttributes,
 		),
 		document.body,
-		(a) => a.click()
+		(a) => a.click(),
 	);
 }
 
@@ -659,7 +659,7 @@ function requestViaArea(url, additionalAttributes) {
 		"area",
 		Object.assign({ href: url }, additionalAttributes),
 		document.body,
-		(area) => area.click()
+		(area) => area.click(),
 	);
 }
 
@@ -674,11 +674,11 @@ function requestViaScript(url, additionalAttributes) {
 		"script",
 		Object.assign({ src: url }, additionalAttributes),
 		document.body,
-		false
+		false,
 	);
 
 	return bindEvents2(window, "message", script, "error", window, "error").then(
-		(event) => wrapResult(event.data)
+		(event) => wrapResult(event.data),
 	);
 }
 
@@ -694,11 +694,11 @@ function requestViaDynamicImport(url, additionalAttributes) {
 		"script",
 		Object.assign({ src: scriptUrl }, additionalAttributes),
 		document.body,
-		false
+		false,
 	);
 
 	return bindEvents2(window, "message", script, "error", window, "error").then(
-		(event) => wrapResult(event.data)
+		(event) => wrapResult(event.data),
 	);
 }
 
@@ -713,7 +713,7 @@ function requestViaForm(url, additionalAttributes) {
 		"form",
 		Object.assign({ action: url, method: "POST" }, additionalAttributes),
 		document.body,
-		(form) => form.submit()
+		(form) => form.submit(),
 	);
 }
 
@@ -727,7 +727,7 @@ function requestViaLinkStylesheet(url) {
 	return createRequestViaElement(
 		"link",
 		{ rel: "stylesheet", href: url },
-		document.head
+		document.head,
 	);
 }
 
@@ -747,7 +747,7 @@ function requestViaLinkPrefetch(url) {
 		return createRequestViaElement(
 			"link",
 			{ rel: "prefetch", href: url },
-			document.head
+			document.head,
 		);
 	} else {
 		return Promise.reject("This browser does not support 'prefetch'.");
@@ -843,7 +843,7 @@ function requestViaPicture(url) {
 	var picture = createMediaElement(
 		"picture",
 		{},
-		{ srcset: url, type: "image/png" }
+		{ srcset: url, type: "image/png" },
 	);
 	return createRequestViaElement("img", { src: url }, picture);
 }
@@ -858,7 +858,7 @@ function requestViaObject(url) {
 	return createRequestViaElement(
 		"object",
 		{ data: url, type: "text/html" },
-		document.body
+		document.body,
 	);
 }
 
@@ -902,7 +902,7 @@ function requestViaSVGAnchor(url, additionalAttributes) {
 		"iframe",
 		{ name: name, id: name },
 		document.body,
-		false
+		false,
 	);
 
 	// Create SVG container
@@ -912,7 +912,7 @@ function requestViaSVGAnchor(url, additionalAttributes) {
 	const svgAnchor = document.createElementNS("http://www.w3.org/2000/svg", "a");
 	const link_attributes = Object.assign(
 		{ href: url, target: name },
-		additionalAttributes
+		additionalAttributes,
 	);
 	setAttributes(svgAnchor, link_attributes);
 
@@ -928,7 +928,7 @@ function requestViaSVGAnchor(url, additionalAttributes) {
 	const promise = promiseWithTimeout(
 		bindEvents2(window, "message", iframe, "error", window, "error"),
 		5000,
-		"Timed out waiting for SVG anchor navigation result"
+		"Timed out waiting for SVG anchor navigation result",
 	).then((event) => {
 		if (event.source !== iframe.contentWindow)
 			return Promise.reject(new Error("Unexpected event.source"));
@@ -1038,7 +1038,7 @@ const subresourceMap = {
 		invoker: (url, additionalAttributes) =>
 			requestViaDedicatedWorker(
 				workerUrlThatImports(url, additionalAttributes),
-				{ type: "module" }
+				{ type: "module" },
 			),
 	},
 	"worker-import-data": {
@@ -1259,7 +1259,7 @@ function invokeRequest(subresource, sourceContextList) {
 		return subresourceMap[subresource.subresourceType]
 			.invoker(subresource.url, additionalAttributes)
 			.then((result) =>
-				Object.assign({ sourceContextUrl: location.toString() }, result)
+				Object.assign({ sourceContextUrl: location.toString() }, result),
 			);
 	}
 
@@ -1321,7 +1321,7 @@ function invokeRequest(subresource, sourceContextList) {
 
 	return sourceContextMap[sourceContextList[0].sourceContextType].invoker(
 		subresource,
-		sourceContextList
+		sourceContextList,
 	);
 }
 
@@ -1353,13 +1353,13 @@ function invokeFromWorker(
 	isDataUrl,
 	workerOptions,
 	subresource,
-	sourceContextList
+	sourceContextList,
 ) {
 	const currentSourceContext = sourceContextList[0];
 	let workerUrl =
 		"/common/security-features/scope/worker.py?policyDeliveries=" +
 		encodeURIComponent(
-			JSON.stringify(currentSourceContext.policyDeliveries || [])
+			JSON.stringify(currentSourceContext.policyDeliveries || []),
 		);
 	if (workerOptions.type === "module") {
 		workerUrl += "&type=module";
@@ -1398,7 +1398,7 @@ function invokeFromWorker(
 					worker,
 					"error",
 					window,
-					"error"
+					"error",
 				);
 			} else {
 				throw new Error("Invalid worker type: " + workerType);
@@ -1415,7 +1415,7 @@ function invokeFromIframe(subresource, sourceContextList) {
 	const frameUrl =
 		"/common/security-features/scope/document.py?policyDeliveries=" +
 		encodeURIComponent(
-			JSON.stringify(currentSourceContext.policyDeliveries || [])
+			JSON.stringify(currentSourceContext.policyDeliveries || []),
 		);
 
 	let iframe;
@@ -1428,7 +1428,7 @@ function invokeFromIframe(subresource, sourceContextList) {
 					"iframe",
 					{ srcdoc: srcdoc },
 					document.body,
-					true
+					true,
 				);
 				return iframe.eventPromise;
 			});
@@ -1460,14 +1460,14 @@ function invokeFromIframe(subresource, sourceContextList) {
 			const promise = promiseWithTimeout(
 				bindEvents2(window, "message", iframe, "error", window, "error"),
 				5000,
-				`Timed out waiting for ${currentSourceContext.sourceContextType} result`
+				`Timed out waiting for ${currentSourceContext.sourceContextType} result`,
 			);
 			iframe.contentWindow.postMessage(
 				{
 					subresource: subresource,
 					sourceContextList: sourceContextList.slice(1),
 				},
-				"*"
+				"*",
 			);
 			return promise;
 		})

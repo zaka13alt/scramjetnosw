@@ -56,51 +56,51 @@ export default [
 	// one of these is a case where the rewriter has to do the parser's job.
 	differential(
 		"url-normalization-host-case",
-		`new Request("http://EXAMPLE.com/a").url`
+		`new Request("http://EXAMPLE.com/a").url`,
 	),
 	differential(
 		"url-normalization-default-port",
-		`new Request("http://example.com:80/a").url`
+		`new Request("http://example.com:80/a").url`,
 	),
 	differential(
 		"url-normalization-https-default-port",
-		`new Request("https://example.com:443/a").url`
+		`new Request("https://example.com:443/a").url`,
 	),
 	differential(
 		"url-normalization-dot-segments",
-		`new Request("https://example.com/a/./b/../c").url`
+		`new Request("https://example.com/a/./b/../c").url`,
 	),
 	differential(
 		"url-normalization-idn",
-		`new Request("https://exämple.com/a").url`
+		`new Request("https://exämple.com/a").url`,
 	),
 	differential(
 		"url-normalization-space",
-		`new Request("https://example.com/a b").url`
+		`new Request("https://example.com/a b").url`,
 	),
 	differential(
 		"url-normalization-backslash",
-		`new Request("https://example.com\\\\a").url`
+		`new Request("https://example.com\\\\a").url`,
 	),
 	differential(
 		"url-normalization-empty-path",
-		`new Request("https://example.com").url`
+		`new Request("https://example.com").url`,
 	),
 	differential(
 		"url-normalization-userinfo",
-		`new Request("https://user:pass@example.com/a").url`
+		`new Request("https://user:pass@example.com/a").url`,
 	),
 	differential(
 		"url-normalization-double-encoded",
-		`new Request("https://example.com/a%2Fb%3Fc").url`
+		`new Request("https://example.com/a%2Fb%3Fc").url`,
 	),
 	differential(
 		"url-normalization-query-preserved",
-		`new Request("https://example.com/a?x=1&y=%20&z").url`
+		`new Request("https://example.com/a?x=1&y=%20&z").url`,
 	),
 	differential(
 		"url-normalization-plus-in-query",
-		`new Request("https://example.com/a?x=a+b").url`
+		`new Request("https://example.com/a?x=a+b").url`,
 	),
 
 	basicTest({
@@ -245,35 +245,35 @@ export default [
 
 	differential(
 		"clone-after-disturbed-throws",
-		`(async () => { const r = new Response("x"); await r.text(); return r.clone(); })()`
+		`(async () => { const r = new Response("x"); await r.text(); return r.clone(); })()`,
 	),
 	differential(
 		"construct-from-used-request-throws",
-		`(async () => { const r = new Request("/x", { method: "POST", body: "x" }); await r.text(); return new Request(r); })()`
+		`(async () => { const r = new Request("/x", { method: "POST", body: "x" }); await r.text(); return new Request(r); })()`,
 	),
 	differential(
 		"response-204-with-body-throws",
-		`(() => new Response("x", { status: 204 }))()`
+		`(() => new Response("x", { status: 204 }))()`,
 	),
 	differential(
 		"response-status-out-of-range-throws",
-		`(() => new Response(null, { status: 0 }))()`
+		`(() => new Response(null, { status: 0 }))()`,
 	),
 	differential(
 		"response-status-999-throws",
-		`(() => new Response(null, { status: 999 }))()`
+		`(() => new Response(null, { status: 999 }))()`,
 	),
 	differential(
 		"request-get-with-body-throws",
-		`(() => new Request("/x", { method: "GET", body: "x" }))()`
+		`(() => new Request("/x", { method: "GET", body: "x" }))()`,
 	),
 	differential(
 		"request-navigate-mode-throws",
-		`(() => new Request("/x", { mode: "navigate" }))()`
+		`(() => new Request("/x", { mode: "navigate" }))()`,
 	),
 	differential(
 		"request-only-if-cached-without-same-origin-throws",
-		`(() => new Request("/x", { cache: "only-if-cached", mode: "cors" }))()`
+		`(() => new Request("/x", { cache: "only-if-cached", mode: "cors" }))()`,
 	),
 
 	basicTest({
@@ -354,12 +354,12 @@ export default [
 			await fetch("/script.js", init());
 			new Response("x", { get headers() { reads.push("response.headers"); return {}; } });
 			return reads.slice().sort();
-		})()`
+		})()`,
 	),
 
 	differential(
 		"fetch-brand-checks-its-receiver",
-		`fetch.call({}, "/script.js").then(() => "resolved", (e) => e.name)`
+		`fetch.call({}, "/script.js").then(() => "resolved", (e) => e.name)`,
 	),
 
 	// --- redirects, where request.url and response.url diverge --------------

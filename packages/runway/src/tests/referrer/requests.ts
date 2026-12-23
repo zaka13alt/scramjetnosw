@@ -95,7 +95,7 @@ export default [
 		referrerTest({
 			name: `referrer-fetch-init-policy-${policy}`,
 			js: fetchMatrix(policy, JSON.stringify({ referrerPolicy: policy })),
-		})
+		}),
 	),
 	referrerTest({
 		name: "referrer-fetch-init-policy-overrides-document",

@@ -36,8 +36,8 @@ runTest(async () => {
 }, false)
 </script></body>`,
 			}),
-			mode
-		)
+			mode,
+		),
 	);
 
 	// a directive with no semicolon followed by a postMessage statement
@@ -60,8 +60,8 @@ runTest(async () => {
 }, false)
 </script></body>`,
 			}),
-			mode
-		)
+			mode,
+		),
 	);
 
 	// iframe-resizer / embed style snippet: postMessage to parent as a statement
@@ -82,8 +82,8 @@ runTest(async () => {
 }, false)
 </script></body>`,
 			}),
-			mode
-		)
+			mode,
+		),
 	);
 
 	// semantics of stamped calls
@@ -117,8 +117,8 @@ runTest(async () => {
   assertEqual((0, o.f)(1), 1);
 `,
 			}),
-			mode
-		)
+			mode,
+		),
 	);
 }
 
@@ -134,7 +134,7 @@ tests.push(
   a.setAttribute("href", "javascript:alert(1)");
   assertEqual(a.href, "javascript:alert(1)", "href after setAttribute");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -149,7 +149,7 @@ runTest(async () => {
   pass()
 }, false)
 </script></body>`,
-	})
+	}),
 );
 
 // Function.prototype.toString round trip for functions from each rewrite path
@@ -170,7 +170,7 @@ runTest(async () => {
   pass()
 }, false)
 </script></body>`,
-	})
+	}),
 );
 
 for (const mode of [undefined, "lazystamp", "stamp"] as Mode[]) {
@@ -214,8 +214,8 @@ for (const mode of [undefined, "lazystamp", "stamp"] as Mode[]) {
   assertEqual(await got3, true, "bound");
 `,
 			}),
-			mode
-		)
+			mode,
+		),
 	);
 }
 
@@ -235,7 +235,7 @@ tests.push(
   assertEqual(eval(""), undefined, "empty eval");
   assertEqual((0, eval)("var __rv8g = 1; __rv8g"), 1, "indirect eval completion");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -248,7 +248,7 @@ tests.push(
   const r = [typeof AsyncFunction("return 1"), typeof GeneratorFunction("yield 1"), typeof AsyncGeneratorFunction("yield 1")];
   assertDeepEqual(r, ["function", "function", "function"], "constructors return functions: " + r.join());
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -272,7 +272,7 @@ runTest(async () => {
   pass();
 }, false)
 </script></body>`,
-	})
+	}),
 );
 
 tests.push(
@@ -289,7 +289,7 @@ runTest(async () => {
   pass();
 }, false)
 </script></body>`,
-	})
+	}),
 );
 
 tests.push(
@@ -303,7 +303,7 @@ tests.push(
   await new Promise(r => setTimeout(r, 300));
   assertEqual(window.__r, "string", "code ran in the other realm");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -317,7 +317,7 @@ tests.push(
   await new Promise(r => setTimeout(r, 300));
   assertEqual(window.__r, "string", "code ran in the other realm");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -331,7 +331,7 @@ tests.push(
   await new Promise(r => setTimeout(r, 300));
   assertEqual(window.__r, "string", "code ran in the other realm");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -345,7 +345,7 @@ tests.push(
   await new Promise(r => setTimeout(r, 300));
   assertEqual(window.__r, "string", "code ran in the other realm");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -359,7 +359,7 @@ tests.push(
   await new Promise(r => setTimeout(r, 300));
   assertEqual(window.__r, "string", "code ran in the other realm");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -373,7 +373,7 @@ tests.push(
   await new Promise(r => setTimeout(r, 300));
   assertEqual(window.__r, "string", "code ran in the other realm");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -388,7 +388,7 @@ tests.push(
   await new Promise(r => setTimeout(r, 300));
   assertEqual(window.__r, "string", "code ran in the other realm");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -402,7 +402,7 @@ tests.push(
   await new Promise(r => setTimeout(r, 300));
   assertEqual(window.__r, "string", "code ran in the other realm");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -416,7 +416,7 @@ tests.push(
   await new Promise(r => setTimeout(r, 300));
   assertEqual(window.__r, "string", "code ran in the other realm");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -430,7 +430,7 @@ tests.push(
   await new Promise(r => setTimeout(r, 300));
   assertEqual(window.__r, "string", "code ran in the other realm");
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -455,7 +455,7 @@ tests.push(
   console.log("RV8PERF", JSON.stringify({ evalMs, fnMs, clickMs, bigMs }));
   fail("RV8PERF " + JSON.stringify({ evalMs: Math.round(evalMs), fnMs: Math.round(fnMs), clickMs: Math.round(clickMs), bigMs: Math.round(bigMs) }));
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -479,7 +479,7 @@ runTest(async () => {
   pass()
 }, false)
 </script></body>`,
-	})
+	}),
 );
 
 export default tests;

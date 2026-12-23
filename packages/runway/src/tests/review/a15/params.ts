@@ -18,7 +18,7 @@ function t(
 	routes: Record<string, Route>,
 	opts: {
 		timeoutMs?: number;
-	} = {}
+	} = {},
 ): Test {
 	const hits: Record<string, number> = {};
 	return Object.assign(
@@ -67,7 +67,7 @@ function t(
 		}),
 		{
 			timeoutMs: opts.timeoutMs ?? 20000,
-		}
+		},
 	);
 }
 
@@ -111,7 +111,7 @@ export default [
 				w.port.onmessage = (e) => { opener.postMessage({ second: e.data }, "*"); };
 				</script>`,
 			],
-		}
+		},
 	),
 	// the same page in two windows, differing only in the fragment
 	t(
@@ -140,7 +140,7 @@ export default [
 				};
 				</script>`,
 			],
-		}
+		},
 	),
 	// a module worker's static import and its import() of the same module
 	t(
@@ -175,7 +175,7 @@ export default [
 				w.port.onmessage = (e) => { parent.postMessage({ second: e.data }, "*"); };
 				</script>`,
 			],
-		}
+		},
 	),
 	// A classic script whose src is a blob:/data: URL and that asks for CORS
 	// (crossorigin) reaches the SW with no proxy params, which `isUnmarkedModule`
@@ -192,7 +192,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-co-await-ident",
@@ -206,7 +206,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-co-with",
@@ -220,7 +220,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-co-octal",
@@ -234,7 +234,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-co-this",
@@ -248,7 +248,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-co-plain",
@@ -262,7 +262,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-nco-htmlcomment",
@@ -276,7 +276,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-nco-await-ident",
@@ -290,7 +290,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-nco-with",
@@ -304,7 +304,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-nco-octal",
@@ -318,7 +318,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-nco-this",
@@ -332,7 +332,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-blob-nco-plain",
@@ -346,7 +346,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-co-htmlcomment",
@@ -360,7 +360,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-co-await-ident",
@@ -374,7 +374,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-co-with",
@@ -388,7 +388,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-co-octal",
@@ -402,7 +402,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-co-this",
@@ -416,7 +416,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-co-plain",
@@ -430,7 +430,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-nco-htmlcomment",
@@ -444,7 +444,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-nco-await-ident",
@@ -458,7 +458,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-nco-with",
@@ -472,7 +472,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-nco-octal",
@@ -486,7 +486,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-nco-this",
@@ -500,7 +500,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	t(
 		"rv15-data-nco-plain",
@@ -514,7 +514,7 @@ export default [
 		assertEqual(window.__loc, location.href, "location inside script");
 		pass();
 		`,
-		{}
+		{},
 	),
 	// Import map prefix entries: a module reached through the prefix and the
 	// same module reached through a relative import inside another module
@@ -539,7 +539,7 @@ export default [
 				`window.__a = (window.__a || 0) + 1; export const n = {};`,
 			],
 			"/lib/b.js": [JS, `export { n as m } from "./a.js";`],
-		}
+		},
 	),
 
 	// the same through a script-inserted map (client-side rewrite) and import()
@@ -568,7 +568,7 @@ export default [
 				`window.__a = (window.__a || 0) + 1; export const n = {};`,
 			],
 			"/lib/b.js": [JS, `export { n as m } from "./a.js";`],
-		}
+		},
 	),
 	// External stylesheet in the top page: every url() inside it now carries
 	// `$top`, while the same URL from the HTML does not.
@@ -597,7 +597,7 @@ export default [
 					"Cache-Control": "max-age=3600",
 				},
 			],
-		}
+		},
 	),
 	t(
 		"rv15-font-preload-dup",
@@ -628,7 +628,7 @@ export default [
 					"Access-Control-Allow-Origin": "*",
 				},
 			],
-		}
+		},
 	),
 
 	// A subframe's target=_top link: the new top page is reached with the
@@ -658,7 +658,7 @@ export default [
 				`window.__acount = (window.__acount || 0) + 1; export const n = 1;`,
 			],
 			"/b.js": [JS, `import { n } from "./a.js"; export const m = n;`],
-		}
+		},
 	),
 	// ... and every page reached from there by a plain link keeps it
 	t(
@@ -694,7 +694,7 @@ export default [
 				`window.__acount = (window.__acount || 0) + 1; export const n = 1;`,
 			],
 			"/b.js": [JS, `import { n } from "./a.js"; export const m = n;`],
-		}
+		},
 	),
 	// after one hash change, a hash-only location.href/assign/replace is a new document
 	...["href", "assign", "replace"].map((how) =>
@@ -724,8 +724,8 @@ export default [
 					}
 					</script>`,
 				],
-			}
-		)
+			},
+		),
 	),
 	// other ways a subframe navigates the top
 	...[
@@ -762,8 +762,8 @@ export default [
 					`window.__acount = (window.__acount || 0) + 1; export const n = 1;`,
 				],
 				"/b.js": [JS, `import { n } from "./a.js"; export const m = n;`],
-			}
-		)
+			},
+		),
 	),
 	// the URL a second pushState leaves in the document carries $top, so a
 	// reload (or a back navigation that refetches) of that entry is rewritten
@@ -805,8 +805,8 @@ export default [
 					`window.__acount = (window.__acount || 0) + 1; export const n = 1;`,
 				],
 				"/b.js": [JS, `import { n } from "./a.js"; export const m = n;`],
-			}
-		)
+			},
+		),
 	),
 	// an iframe from the page's own HTML (SW-rewritten, no $tf) - its _top link
 	t(
@@ -825,7 +825,7 @@ export default [
 				HTML,
 				`<script>setTimeout(() => { let pu; try { pu = parent.location.href; } catch (e) { pu = "x"; } report(!pu.includes("/start"), "parent=" + pu + " target=" + ""); }, 300);</script>`,
 			],
-		}
+		},
 	),
 	// the order a script's type and src are set in
 	...[
@@ -863,8 +863,8 @@ export default [
 			{
 				"/m.js": [JS, `import "./dep.js"; window.__loc = location.href;`],
 				"/dep.js": [JS, `window.__dep = 1;`],
-			}
-		)
+			},
+		),
 	),
 	// <a ping>: hyperlink auditing URLs
 	t(
@@ -888,7 +888,7 @@ export default [
 			],
 			"/pingrel": ["text/plain", ""],
 			"/pingabs": ["text/plain", ""],
-		}
+		},
 	),
 	// legacy background= attributes (body/table/td), which Chrome fetches as images
 	t(
@@ -906,7 +906,7 @@ export default [
 			"/bg1.png": ["image/png", "x"],
 			"/bg2.png": ["image/png", "x"],
 			"/bg3.png": ["image/png", "x"],
-		}
+		},
 	),
 	// a subframe navigated by name from the top page (no $top on the URL):
 	// the SW takes the frame for a top-level document
@@ -948,8 +948,8 @@ export default [
 					JS,
 					`window.__acount = (window.__acount || 0) + 1; export const n = 1;`,
 				],
-			}
-		)
+			},
+		),
 	),
 	// a subframe's own GET form: the browser replaces the action's query (and
 	// with it $top) by the form data
@@ -983,8 +983,8 @@ export default [
 					JS,
 					`window.__acount = (window.__acount || 0) + 1; export const n = 1;`,
 				],
-			}
-		)
+			},
+		),
 	),
 	// preloaded LCP background image referenced from an external stylesheet
 	t(
@@ -1010,7 +1010,7 @@ export default [
 					"Cache-Control": "max-age=3600",
 				},
 			],
-		}
+		},
 	),
 	// blob: and srcdoc preview iframes
 	...[
@@ -1042,8 +1042,8 @@ export default [
 					JS,
 					`window.__acount = (window.__acount || 0) + 1; export const n = 1;`,
 				],
-			}
-		)
+			},
+		),
 	),
 	// what the page can read after its document URL picked up $top
 	t(
@@ -1071,7 +1071,7 @@ export default [
 				}, 300);
 				</script>`,
 			],
-		}
+		},
 	),
 	// a URL-keyed import map (cache busting) in a top page reloaded after two pushStates
 	t(
@@ -1098,6 +1098,6 @@ export default [
 			],
 			"/m.js": [JS, `import "/v/x.js";`],
 			"/v/x.abc.js": [JS, `window.__x = 1;`],
-		}
+		},
 	),
 ] as Test[];

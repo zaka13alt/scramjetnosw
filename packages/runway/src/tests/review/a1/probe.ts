@@ -52,7 +52,7 @@ export default [
 								}
 							: {
 									"Content-Type": extra[u].type,
-								}
+								},
 					);
 					res.end(extra[u].body);
 				} else {
@@ -63,28 +63,28 @@ export default [
 			await new Promise<void>((r) => server.listen(port, () => r()));
 			const logs: string[] = [];
 			page.on("console", (m) =>
-				logs.push(`[${m.type()}] ${m.text()}`.slice(0, 400))
+				logs.push(`[${m.type()}] ${m.text()}`.slice(0, 400)),
 			);
 			page.on("pageerror", (e) => logs.push(`[pageerror] ${e.message}`));
 			page.on("worker", (w: any) => {
 				logs.push(`[worker-created] ${w.url()}`);
 				try {
 					w.on("console", (m: any) =>
-						logs.push(`[worker ${m.type()}] ${m.text()}`.slice(0, 400))
+						logs.push(`[worker ${m.type()}] ${m.text()}`.slice(0, 400)),
 					);
 				} catch {}
 			});
 			try {
 				await navigate(`http://localhost:${port}/`);
 				await new Promise((r) =>
-					setTimeout(r, Number(process.env.PROBE_WAIT ?? 1500))
+					setTimeout(r, Number(process.env.PROBE_WAIT ?? 1500)),
 				);
 				const frames = page.frames();
 				const f =
 					frames.find(
 						(fr) =>
 							fr.url().includes("/~/sj/") ||
-							fr.url().includes("localhost%3A" + port)
+							fr.url().includes("localhost%3A" + port),
 					) ?? frames[frames.length - 1];
 				let result: any;
 				let cdp: any = null;
@@ -102,7 +102,7 @@ export default [
 						const { profile } = await cdp.send("Profiler.stop");
 						fs.writeFileSync(
 							process.env.PROBE_PROFILE,
-							JSON.stringify(profile)
+							JSON.stringify(profile),
 						);
 					}
 				} catch (e: any) {
@@ -111,13 +111,13 @@ export default [
 				if (process.env.PROBE_OUT) {
 					fs.writeFileSync(
 						process.env.PROBE_OUT,
-						JSON.stringify(result, null, 1)
+						JSON.stringify(result, null, 1),
 					);
 					if (process.env.PROBE_BARE_OUT) {
 						const bare = await page.evaluate(`(async () => { ${js} })()`);
 						fs.writeFileSync(
 							process.env.PROBE_BARE_OUT,
-							JSON.stringify(bare, null, 1)
+							JSON.stringify(bare, null, 1),
 						);
 					}
 				} else console.log("PROBE-RESULT " + JSON.stringify(result, null, 1));

@@ -122,7 +122,7 @@ function attributeName(body: string): {
 					}
 					const point = Number_parseInt(hex, 16);
 					out += String_fromCodePoint(
-						point === 0 || point > 0x10ffff ? 0xfffd : point
+						point === 0 || point > 0x10ffff ? 0xfffd : point,
 					);
 				} else if (i < body.length) {
 					out += body[i++];
@@ -197,7 +197,7 @@ export function rewriteAttributeSelectors(selector: string): string | null {
 		const body = String_substring(
 			selector,
 			i + 1,
-			end === -1 ? stop : stop - 1
+			end === -1 ? stop : stop - 1,
 		);
 		const attribute = attributeName(body);
 		if (isInternalAttribute(attribute.name)) {

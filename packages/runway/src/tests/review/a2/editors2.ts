@@ -224,7 +224,7 @@ const eds: Ed[] = [
 ];
 
 const page = (
-	ed: Ed
+	ed: Ed,
 ) => `<!DOCTYPE html><html><head><meta charset=utf-8>${ed.head ?? ""}</head><body>${ed.body}
 <script type=module>
 try {
@@ -252,7 +252,7 @@ function instrument(this: void) {
 					L.t0 = performance.now();
 					L.last = 0;
 				},
-				true
+				true,
 			);
 			new dw.MutationObserver(() => {
 				if (L.t0) L.last = performance.now();
@@ -288,7 +288,7 @@ const mk = (ed: Ed, bare: boolean) => ({
 				: hnavigate;
 			const errors: string[] = [];
 			pw.on("pageerror", (e) =>
-				errors.push("PAGEERROR " + String(e.message).slice(0, 200))
+				errors.push("PAGEERROR " + String(e.message).slice(0, 200)),
 			);
 			pw.on("console", (m) => {
 				if (m.type() === "error")
@@ -323,7 +323,7 @@ const mk = (ed: Ed, bare: boolean) => ({
 				while (Date.now() - t0 < 30000) {
 					try {
 						ready = await ev(
-							"window.__ready || (window.__readyError ? 'ERR ' + window.__readyError : false)"
+							"window.__ready || (window.__readyError ? 'ERR ' + window.__readyError : false)",
 						);
 					} catch {}
 					if (ready) break;
@@ -344,7 +344,7 @@ const mk = (ed: Ed, bare: boolean) => ({
 				R.typeWallMs = Date.now() - tType;
 				await new Promise((r) => setTimeout(r, 300));
 				const lat = (await ev<number[]>(
-					"window.__lat.res.slice()"
+					"window.__lat.res.slice()",
 				)) as number[];
 				const sorted = [...lat].sort((a, b) => a - b);
 				R.latAvgMs = lat.length
@@ -365,7 +365,7 @@ const mk = (ed: Ed, bare: boolean) => ({
 					" burst " + "typing without any delay ".repeat(5) + "abcdefghijklmn",
 					{
 						delay: 0,
-					}
+					},
 				);
 				R.burstWallMs = Date.now() - tb;
 				// 2. selection: shift+left x5
@@ -374,7 +374,7 @@ const mk = (ed: Ed, bare: boolean) => ({
 				R.selLen = await ev(
 					ed.kind === "code"
 						? "window.__ed.sel()"
-						: "(() => { const s = (document.activeElement && document.activeElement.tagName === 'IFRAME') ? document.activeElement.contentWindow.getSelection() : getSelection(); return s.toString().length; })()"
+						: "(() => { const s = (document.activeElement && document.activeElement.tagName === 'IFRAME') ? document.activeElement.contentWindow.getSelection() : getSelection(); return s.toString().length; })()",
 				);
 				if (ed.kind === "rich") {
 					await pw.keyboard.press(ed.boldKeys ?? "Control+b");
@@ -388,7 +388,7 @@ const mk = (ed: Ed, bare: boolean) => ({
 					R.undoBold =
 						!/<strong|<b[ >]|font-weight: ?(bold|700)|\*\*|class="b"/.test(h2);
 					R.textAfterUndo = norm(
-						await ev<string>("window.__ed.text()")
+						await ev<string>("window.__ed.text()"),
 					).endsWith("abcdefghijklmn");
 				} else {
 					await pw.keyboard.press("End");
@@ -397,7 +397,7 @@ const mk = (ed: Ed, bare: boolean) => ({
 					await pw.keyboard.press("Control+z");
 					await new Promise((r) => setTimeout(r, 300));
 					R.undo = !norm(await ev<string>("window.__ed.text()")).includes(
-						"XYZ"
+						"XYZ",
 					);
 				}
 				// 3. caret: Home, type '#'

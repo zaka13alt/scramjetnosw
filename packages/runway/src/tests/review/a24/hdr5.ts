@@ -19,9 +19,9 @@ function srv(server) {
 						x: req.headers["x-a"] || null,
 						cookie: req.headers["cookie"] || null,
 						xs: Object.keys(req.headers).filter((k) =>
-							k.startsWith("x-scramjet")
+							k.startsWith("x-scramjet"),
 						),
-					})
+					}),
 				);
 			});
 			return;

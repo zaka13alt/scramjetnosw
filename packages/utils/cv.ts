@@ -19,7 +19,7 @@ export default definePackage(import.meta.dirname, {
 				runRspack(
 					join(ctx.dir, "../../rspack.config.ts"),
 					["scramjet-utils-iife", "scramjet-utils-esmodule"],
-					{ mode: "production", log: ctx.log }
+					{ mode: "production", log: ctx.log },
 				),
 		},
 	},

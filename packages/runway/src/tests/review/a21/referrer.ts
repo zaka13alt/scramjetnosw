@@ -41,7 +41,7 @@ export default [
 					`<!doctype html><body><script>parent.postMessage({ ref: document.referrer }, "*")</script></body>`,
 				],
 			}),
-		}
+		},
 	),
 	withOrigins(
 		"rv21-referrer-parsed-iframe",
@@ -69,6 +69,6 @@ export default [
 				H,
 				`<!doctype html><body><script>opener.postMessage({ ref: document.referrer }, "*")</script></body>`,
 			],
-		})
+		}),
 	),
 ] as Test[];

@@ -12,7 +12,7 @@ function server(s: any) {
 				"content-type": "text/html",
 			});
 			res.end(
-				`<!doctype html><body><script>parent.postMessage("ready","*")</script></body>`
+				`<!doctype html><body><script>parent.postMessage("ready","*")</script></body>`,
 			);
 			return;
 		}
@@ -21,7 +21,7 @@ function server(s: any) {
 				"content-type": "text/html",
 			});
 			res.end(
-				`<!doctype html><head><base href="/other/base/"></head><body><script>parent.postMessage("ready","*")</script></body>`
+				`<!doctype html><head><base href="/other/base/"></head><body><script>parent.postMessage("ready","*")</script></body>`,
 			);
 			return;
 		}

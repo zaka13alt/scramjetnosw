@@ -198,7 +198,7 @@ export default function (client: ScramjetClient, self: Self) {
 	const setBoolean = (
 		element: Element,
 		attribute: string,
-		value: boolean
+		value: boolean,
 	): void => {
 		if (value) attrs.set(element, attribute, "");
 		else attrs.remove(element, attribute);
@@ -219,246 +219,258 @@ export default function (client: ScramjetClient, self: Self) {
 
 	// --- images and media ---------------------------------------------------
 
-	client.Intercept(class extends HTMLImageElement {
-		@Type("USVString")
-		get src(): string {
-			void super.complete;
+	client.Intercept(
+		class extends HTMLImageElement {
+			@Type("USVString")
+			get src(): string {
+				void super.complete;
 
-			return reflectURL(this, "src");
-		}
+				return reflectURL(this, "src");
+			}
 
-		@Type("USVString")
-		set src(value: string) {
-			void super.complete;
+			@Type("USVString")
+			set src(value: string) {
+				void super.complete;
 
-			set(this, "src", value);
-		}
+				set(this, "src", value);
+			}
 
-		@Type("USVString")
-		get srcset(): string {
-			void super.complete;
+			@Type("USVString")
+			get srcset(): string {
+				void super.complete;
 
-			return reflect(this, "srcset");
-		}
+				return reflect(this, "srcset");
+			}
 
-		@Type("USVString")
-		set srcset(value: string) {
-			void super.complete;
+			@Type("USVString")
+			set srcset(value: string) {
+				void super.complete;
 
-			set(this, "srcset", value);
-		}
+				set(this, "srcset", value);
+			}
 
-		// the URL the browser actually picked out of src/srcset, so it is a proxy
-		// URL rather than a mirrored attribute
-		@Type("USVString")
-		get currentSrc(): string {
-			const current = super.currentSrc;
-			if (!current) return current;
+			// the URL the browser actually picked out of src/srcset, so it is a proxy
+			// URL rather than a mirrored attribute
+			@Type("USVString")
+			get currentSrc(): string {
+				const current = super.currentSrc;
+				if (!current) return current;
 
-			return siteUrl(current);
-		}
+				return siteUrl(current);
+			}
 
-		@Type("USVString")
-		get lowsrc(): string {
-			void super.complete;
+			@Type("USVString")
+			get lowsrc(): string {
+				void super.complete;
 
-			return reflectURL(this, "lowsrc");
-		}
+				return reflectURL(this, "lowsrc");
+			}
 
-		@Type("USVString")
-		set lowsrc(value: string) {
-			void super.complete;
+			@Type("USVString")
+			set lowsrc(value: string) {
+				void super.complete;
 
-			set(this, "lowsrc", value);
-		}
+				set(this, "lowsrc", value);
+			}
 
-		@Type("USVString")
-		get longDesc(): string {
-			void super.complete;
+			@Type("USVString")
+			get longDesc(): string {
+				void super.complete;
 
-			return reflectURL(this, "longdesc");
-		}
+				return reflectURL(this, "longdesc");
+			}
 
-		@Type("USVString")
-		set longDesc(value: string) {
-			void super.complete;
+			@Type("USVString")
+			set longDesc(value: string) {
+				void super.complete;
 
-			set(this, "longdesc", value);
-		}
-	});
+				set(this, "longdesc", value);
+			}
+		},
+	);
 
-	client.Intercept(class extends HTMLSourceElement {
-		@Type("USVString")
-		get src(): string {
-			void super.media;
+	client.Intercept(
+		class extends HTMLSourceElement {
+			@Type("USVString")
+			get src(): string {
+				void super.media;
 
-			return reflectURL(this, "src");
-		}
+				return reflectURL(this, "src");
+			}
 
-		@Type("USVString")
-		set src(value: string) {
-			void super.media;
+			@Type("USVString")
+			set src(value: string) {
+				void super.media;
 
-			set(this, "src", value);
-		}
+				set(this, "src", value);
+			}
 
-		@Type("USVString")
-		get srcset(): string {
-			void super.media;
+			@Type("USVString")
+			get srcset(): string {
+				void super.media;
 
-			return reflect(this, "srcset");
-		}
+				return reflect(this, "srcset");
+			}
 
-		@Type("USVString")
-		set srcset(value: string) {
-			void super.media;
+			@Type("USVString")
+			set srcset(value: string) {
+				void super.media;
 
-			set(this, "srcset", value);
-		}
-	});
+				set(this, "srcset", value);
+			}
+		},
+	);
 
-	client.Intercept(class extends HTMLMediaElement {
-		@Type("USVString")
-		get src(): string {
-			void super.readyState;
+	client.Intercept(
+		class extends HTMLMediaElement {
+			@Type("USVString")
+			get src(): string {
+				void super.readyState;
 
-			return reflectURL(this, "src");
-		}
+				return reflectURL(this, "src");
+			}
 
-		@Type("USVString")
-		set src(value: string) {
-			void super.readyState;
+			@Type("USVString")
+			set src(value: string) {
+				void super.readyState;
 
-			set(this, "src", value);
-		}
+				set(this, "src", value);
+			}
 
-		@Type("USVString")
-		get currentSrc(): string {
-			const current = super.currentSrc;
-			if (!current) return current;
+			@Type("USVString")
+			get currentSrc(): string {
+				const current = super.currentSrc;
+				if (!current) return current;
 
-			return siteUrl(current);
-		}
-	});
+				return siteUrl(current);
+			}
+		},
+	);
 
-	client.Intercept(class extends HTMLVideoElement {
-		@Type("USVString")
-		get poster(): string {
-			void super.videoWidth;
+	client.Intercept(
+		class extends HTMLVideoElement {
+			@Type("USVString")
+			get poster(): string {
+				void super.videoWidth;
 
-			return reflectURL(this, "poster");
-		}
+				return reflectURL(this, "poster");
+			}
 
-		@Type("USVString")
-		set poster(value: string) {
-			void super.videoWidth;
+			@Type("USVString")
+			set poster(value: string) {
+				void super.videoWidth;
 
-			set(this, "poster", value);
-		}
-	});
+				set(this, "poster", value);
+			}
+		},
+	);
 
-	client.Intercept(class extends HTMLTrackElement {
-		@Type("USVString")
-		get src(): string {
-			void super.kind;
+	client.Intercept(
+		class extends HTMLTrackElement {
+			@Type("USVString")
+			get src(): string {
+				void super.kind;
 
-			return reflectURL(this, "src");
-		}
+				return reflectURL(this, "src");
+			}
 
-		@Type("USVString")
-		set src(value: string) {
-			void super.kind;
+			@Type("USVString")
+			set src(value: string) {
+				void super.kind;
 
-			set(this, "src", value);
-		}
-	});
+				set(this, "src", value);
+			}
+		},
+	);
 
 	// --- embedded content ---------------------------------------------------
 
-	client.Intercept(class extends HTMLIFrameElement {
-		@Type("USVString")
-		get src(): string {
-			void super.name;
+	client.Intercept(
+		class extends HTMLIFrameElement {
+			@Type("USVString")
+			get src(): string {
+				void super.name;
 
-			return reflectURL(this, "src");
-		}
+				return reflectURL(this, "src");
+			}
 
-		@Type("USVString")
-		set src(value: string) {
-			void super.name;
+			@Type("USVString")
+			set src(value: string) {
+				void super.name;
 
-			set(this, "src", value);
-		}
+				set(this, "src", value);
+			}
 
-		@Type("(TrustedHTML or DOMString)")
-		get srcdoc(): string {
-			void super.name;
+			@Type("(TrustedHTML or DOMString)")
+			get srcdoc(): string {
+				void super.name;
 
-			return reflect(this, "srcdoc");
-		}
+				return reflect(this, "srcdoc");
+			}
 
-		@Type("(TrustedHTML or DOMString)")
-		set srcdoc(value: string) {
-			void super.name;
+			@Type("(TrustedHTML or DOMString)")
+			set srcdoc(value: string) {
+				void super.name;
 
-			set(this, "srcdoc", value);
-		}
+				set(this, "srcdoc", value);
+			}
 
-		// stripped from the document, so the mirror is the only thing left that
-		// remembers what the page asked for
-		@Type("DOMString")
-		get csp(): string {
-			void super.name;
+			// stripped from the document, so the mirror is the only thing left that
+			// remembers what the page asked for
+			@Type("DOMString")
+			get csp(): string {
+				void super.name;
 
-			return reflect(this, "csp");
-		}
+				return reflect(this, "csp");
+			}
 
-		@Type("DOMString")
-		set csp(value: string) {
-			void super.name;
+			@Type("DOMString")
+			set csp(value: string) {
+				void super.name;
 
-			set(this, "csp", value);
-		}
+				set(this, "csp", value);
+			}
 
-		@Type("boolean")
-		get credentialless(): boolean {
-			void super.name;
+			@Type("boolean")
+			get credentialless(): boolean {
+				void super.name;
 
-			return attrs.has(this, "credentialless");
-		}
+				return attrs.has(this, "credentialless");
+			}
 
-		@Type("boolean")
-		set credentialless(value: boolean) {
-			void super.name;
+			@Type("boolean")
+			set credentialless(value: boolean) {
+				void super.name;
 
-			setBoolean(this, "credentialless", !!value);
-		}
+				setBoolean(this, "credentialless", !!value);
+			}
 
-		@Type("USVString")
-		get longDesc(): string {
-			void super.name;
+			@Type("USVString")
+			get longDesc(): string {
+				void super.name;
 
-			return reflectURL(this, "longdesc");
-		}
+				return reflectURL(this, "longdesc");
+			}
 
-		@Type("USVString")
-		set longDesc(value: string) {
-			void super.name;
+			@Type("USVString")
+			set longDesc(value: string) {
+				void super.name;
 
-			set(this, "longdesc", value);
-		}
+				set(this, "longdesc", value);
+			}
 
-		// [PutForwards=value], which the native setter implements as a script-
-		// level Get of this attribute and a Set of `value` on what it returns -
-		// so `iframe.sandbox = "..."` lands on the stand-in's list too, and on
-		// the `value` interceptor below
-		@Type("DOMTokenList")
-		get sandbox(): DOMTokenList {
-			void super.name;
+			// [PutForwards=value], which the native setter implements as a script-
+			// level Get of this attribute and a Set of `value` on what it returns -
+			// so `iframe.sandbox = "..."` lands on the stand-in's list too, and on
+			// the `value` interceptor below
+			@Type("DOMTokenList")
+			get sandbox(): DOMTokenList {
+				void super.name;
 
-			return sandboxList(this);
-		}
-	});
+				return sandboxList(this);
+			}
+		},
+	);
 
 	// --- iframe.sandbox, over a stand-in -------------------------------------
 
@@ -468,7 +480,7 @@ export default function (client: ScramjetClient, self: Self) {
 		if (!standIn) {
 			const owner = ownerDocumentOf(element) ?? client.global.document;
 			standIn = new client.native.Document(owner).createElement(
-				"iframe"
+				"iframe",
 			) as Element;
 			const value = attrs.get(element, "sandbox");
 			if (value !== null) attrs.raw.set(standIn, "sandbox", value);
@@ -476,7 +488,7 @@ export default function (client: ScramjetClient, self: Self) {
 			client.box.sandboxStandIns.set(element, standIn);
 			client.box.sandboxLists.set(
 				new client.native.HTMLIFrameElement(standIn).sandbox,
-				element
+				element,
 			);
 		}
 
@@ -505,428 +517,454 @@ export default function (client: ScramjetClient, self: Self) {
 	// https://dom.spec.whatwg.org/#interface-domtokenlist - only the members
 	// that write, and only to notice a write to a stand-in's list. every
 	// other list in the document passes straight through
-	client.Intercept(class extends DOMTokenList {
-		@Arguments("DOMString...")
-		@Returns("undefined")
-		add(...tokens: string[]): void {
-			Reflect_apply(super.add, this, tokens);
-			syncSandbox(this);
-		}
+	client.Intercept(
+		class extends DOMTokenList {
+			@Arguments("DOMString...")
+			@Returns("undefined")
+			add(...tokens: string[]): void {
+				Reflect_apply(super.add, this, tokens);
+				syncSandbox(this);
+			}
 
-		@Arguments("DOMString...")
-		@Returns("undefined")
-		remove(...tokens: string[]): void {
-			Reflect_apply(super.remove, this, tokens);
-			syncSandbox(this);
-		}
+			@Arguments("DOMString...")
+			@Returns("undefined")
+			remove(...tokens: string[]): void {
+				Reflect_apply(super.remove, this, tokens);
+				syncSandbox(this);
+			}
 
-		@Arguments("DOMString", "optional boolean")
-		@Returns("boolean")
-		toggle(token: string, force?: boolean): boolean {
-			const result =
-				force === undefined ? super.toggle(token) : super.toggle(token, force);
-			syncSandbox(this);
+			@Arguments("DOMString", "optional boolean")
+			@Returns("boolean")
+			toggle(token: string, force?: boolean): boolean {
+				const result =
+					force === undefined
+						? super.toggle(token)
+						: super.toggle(token, force);
+				syncSandbox(this);
 
-			return result;
-		}
+				return result;
+			}
 
-		@Arguments("DOMString", "DOMString")
-		@Returns("boolean")
-		replace(token: string, newToken: string): boolean {
-			const result = super.replace(token, newToken);
-			syncSandbox(this);
+			@Arguments("DOMString", "DOMString")
+			@Returns("boolean")
+			replace(token: string, newToken: string): boolean {
+				const result = super.replace(token, newToken);
+				syncSandbox(this);
 
-			return result;
-		}
+				return result;
+			}
 
-		@Type("DOMString")
-		set value(value: string) {
-			void super.length;
-			super.value = value;
-			syncSandbox(this);
-		}
-	});
+			@Type("DOMString")
+			set value(value: string) {
+				void super.length;
+				super.value = value;
+				syncSandbox(this);
+			}
+		},
+	);
 
 	// a frameset's frame. still shipped by every engine
 	if ("HTMLFrameElement" in self) {
-		client.Intercept(class extends HTMLFrameElement {
+		client.Intercept(
+			class extends HTMLFrameElement {
+				@Type("USVString")
+				get src(): string {
+					void super.name;
+
+					return reflectURL(this, "src");
+				}
+
+				@Type("USVString")
+				set src(value: string) {
+					void super.name;
+
+					set(this, "src", value);
+				}
+
+				@Type("USVString")
+				get longDesc(): string {
+					void super.name;
+
+					return reflectURL(this, "longdesc");
+				}
+
+				@Type("USVString")
+				set longDesc(value: string) {
+					void super.name;
+
+					set(this, "longdesc", value);
+				}
+			},
+		);
+	}
+
+	client.Intercept(
+		class extends HTMLEmbedElement {
 			@Type("USVString")
 			get src(): string {
-				void super.name;
+				void super.type;
 
 				return reflectURL(this, "src");
 			}
 
 			@Type("USVString")
 			set src(value: string) {
-				void super.name;
+				void super.type;
+
+				set(this, "src", value);
+			}
+		},
+	);
+
+	client.Intercept(
+		class extends HTMLObjectElement {
+			@Type("USVString")
+			get data(): string {
+				void super.type;
+
+				return reflectURL(this, "data");
+			}
+
+			@Type("USVString")
+			set data(value: string) {
+				void super.type;
+
+				set(this, "data", value);
+			}
+
+			@Type("DOMString")
+			get codeBase(): string {
+				void super.type;
+
+				return reflectURL(this, "codebase");
+			}
+
+			@Type("DOMString")
+			set codeBase(value: string) {
+				void super.type;
+
+				set(this, "codebase", value);
+			}
+		},
+	);
+
+	// --- scripts and stylesheets --------------------------------------------
+
+	client.Intercept(
+		class extends HTMLScriptElement {
+			@Type("DOMString")
+			get type(): string {
+				void super.type;
+
+				return reflect(this, "type");
+			}
+
+			@Type("DOMString")
+			set type(value: string) {
+				void super.type;
+
+				set(this, "type", value);
+			}
+
+			@Type("USVString")
+			get src(): string {
+				void super.type;
+
+				return reflectURL(this, "src");
+			}
+
+			@Type("(TrustedScriptURL or USVString)")
+			set src(value: string) {
+				void super.type;
+
+				// As with innerHTML: a response's Trusted Types requirement is about
+				// the value the PAGE assigned, so it is checked before the URL is
+				// rewritten.
+				value = trustedString(
+					nodeClient(client, this),
+					value,
+					"TrustedScriptURL",
+					"HTMLScriptElement src",
+				);
+
+				set(this, "src", value);
+			}
+
+			// blanked in the document - the proxy serves a rewritten body, which can
+			// never match the digest the page computed
+			@Type("DOMString")
+			get integrity(): string {
+				void super.type;
+
+				return reflect(this, "integrity");
+			}
+
+			@Type("DOMString")
+			set integrity(value: string) {
+				void super.type;
+
+				set(this, "integrity", value);
+			}
+		},
+	);
+
+	client.Intercept(
+		class extends HTMLLinkElement {
+			@Type("USVString")
+			get href(): string {
+				void super.rel;
+
+				return reflectURL(this, "href");
+			}
+
+			@Type("USVString")
+			set href(value: string) {
+				void super.rel;
+
+				set(this, "href", value);
+			}
+
+			@Type("DOMString")
+			get integrity(): string {
+				void super.rel;
+
+				return reflect(this, "integrity");
+			}
+
+			@Type("DOMString")
+			set integrity(value: string) {
+				void super.rel;
+
+				set(this, "integrity", value);
+			}
+
+			// `rel` and `as` decide whether the link's integrity is blanked - a fetch
+			// preload's is not - so a write to either has to reach the attribute
+			// layer, whose change steps re-run the rule
+			@Type("DOMString")
+			get rel(): string {
+				return super.rel;
+			}
+
+			@Type("DOMString")
+			set rel(value: string) {
+				void super.rel;
+
+				set(this, "rel", value);
+			}
+
+			@Type("DOMString")
+			get as(): string {
+				return super.as;
+			}
+
+			@Type("DOMString")
+			set as(value: string) {
+				void super.rel;
+
+				set(this, "as", value);
+			}
+
+			// [SameObject, PutForwards=value]: noted, so a write through it is seen
+			// by the token list interceptor below
+			@Type("DOMTokenList")
+			get relList(): DOMTokenList {
+				const list = super.relList;
+				client.box.linkRelLists.set(list, this);
+
+				return list;
+			}
+
+			// the IDL name is `imageSrcset`; the content attribute is `imagesrcset`.
+			// reflecting the IDL name would write an attribute nothing reads
+			@Type("USVString")
+			get imageSrcset(): string {
+				void super.rel;
+
+				return reflect(this, "imagesrcset");
+			}
+
+			@Type("USVString")
+			set imageSrcset(value: string) {
+				void super.rel;
+
+				set(this, "imagesrcset", value);
+			}
+		},
+	);
+
+	// --- forms --------------------------------------------------------------
+
+	client.Intercept(
+		class extends HTMLFormElement {
+			@Type("USVString")
+			get action(): string {
+				void super.method;
+
+				return reflectSubmitTarget(this, "action");
+			}
+
+			@Type("USVString")
+			set action(value: string) {
+				void super.method;
+
+				set(this, "action", value);
+			}
+
+			@Type("DOMString")
+			get target(): string {
+				void super.method;
+
+				return reflect(this, "target");
+			}
+
+			@Type("DOMString")
+			set target(value: string) {
+				void super.method;
+
+				set(this, "target", value);
+			}
+		},
+	);
+
+	client.Intercept(
+		class extends HTMLInputElement {
+			@Type("USVString")
+			get src(): string {
+				void super.type;
+
+				return reflectURL(this, "src");
+			}
+
+			@Type("USVString")
+			set src(value: string) {
+				void super.type;
 
 				set(this, "src", value);
 			}
 
 			@Type("USVString")
-			get longDesc(): string {
-				void super.name;
+			get formAction(): string {
+				void super.type;
 
-				return reflectURL(this, "longdesc");
+				return reflectSubmitTarget(this, "formaction");
 			}
 
 			@Type("USVString")
-			set longDesc(value: string) {
-				void super.name;
+			set formAction(value: string) {
+				void super.type;
 
-				set(this, "longdesc", value);
+				set(this, "formaction", value);
 			}
-		});
-	}
 
-	client.Intercept(class extends HTMLEmbedElement {
-		@Type("USVString")
-		get src(): string {
-			void super.type;
+			@Type("DOMString")
+			get formTarget(): string {
+				void super.type;
 
-			return reflectURL(this, "src");
-		}
+				return reflect(this, "formtarget");
+			}
 
-		@Type("USVString")
-		set src(value: string) {
-			void super.type;
+			@Type("DOMString")
+			set formTarget(value: string) {
+				void super.type;
 
-			set(this, "src", value);
-		}
-	});
+				set(this, "formtarget", value);
+			}
+		},
+	);
 
-	client.Intercept(class extends HTMLObjectElement {
-		@Type("USVString")
-		get data(): string {
-			void super.type;
+	client.Intercept(
+		class extends HTMLButtonElement {
+			@Type("USVString")
+			get formAction(): string {
+				void super.type;
 
-			return reflectURL(this, "data");
-		}
+				return reflectSubmitTarget(this, "formaction");
+			}
 
-		@Type("USVString")
-		set data(value: string) {
-			void super.type;
+			@Type("USVString")
+			set formAction(value: string) {
+				void super.type;
 
-			set(this, "data", value);
-		}
+				set(this, "formaction", value);
+			}
 
-		@Type("DOMString")
-		get codeBase(): string {
-			void super.type;
+			@Type("DOMString")
+			get formTarget(): string {
+				void super.type;
 
-			return reflectURL(this, "codebase");
-		}
+				return reflect(this, "formtarget");
+			}
 
-		@Type("DOMString")
-		set codeBase(value: string) {
-			void super.type;
+			@Type("DOMString")
+			set formTarget(value: string) {
+				void super.type;
 
-			set(this, "codebase", value);
-		}
-	});
-
-	// --- scripts and stylesheets --------------------------------------------
-
-	client.Intercept(class extends HTMLScriptElement {
-		@Type("DOMString")
-		get type(): string {
-			void super.type;
-
-			return reflect(this, "type");
-		}
-
-		@Type("DOMString")
-		set type(value: string) {
-			void super.type;
-
-			set(this, "type", value);
-		}
-
-		@Type("USVString")
-		get src(): string {
-			void super.type;
-
-			return reflectURL(this, "src");
-		}
-
-		@Type("(TrustedScriptURL or USVString)")
-		set src(value: string) {
-			void super.type;
-
-			// As with innerHTML: a response's Trusted Types requirement is about
-			// the value the PAGE assigned, so it is checked before the URL is
-			// rewritten.
-			value = trustedString(
-				nodeClient(client, this),
-				value,
-				"TrustedScriptURL",
-				"HTMLScriptElement src"
-			);
-
-			set(this, "src", value);
-		}
-
-		// blanked in the document - the proxy serves a rewritten body, which can
-		// never match the digest the page computed
-		@Type("DOMString")
-		get integrity(): string {
-			void super.type;
-
-			return reflect(this, "integrity");
-		}
-
-		@Type("DOMString")
-		set integrity(value: string) {
-			void super.type;
-
-			set(this, "integrity", value);
-		}
-	});
-
-	client.Intercept(class extends HTMLLinkElement {
-		@Type("USVString")
-		get href(): string {
-			void super.rel;
-
-			return reflectURL(this, "href");
-		}
-
-		@Type("USVString")
-		set href(value: string) {
-			void super.rel;
-
-			set(this, "href", value);
-		}
-
-		@Type("DOMString")
-		get integrity(): string {
-			void super.rel;
-
-			return reflect(this, "integrity");
-		}
-
-		@Type("DOMString")
-		set integrity(value: string) {
-			void super.rel;
-
-			set(this, "integrity", value);
-		}
-
-		// `rel` and `as` decide whether the link's integrity is blanked - a fetch
-		// preload's is not - so a write to either has to reach the attribute
-		// layer, whose change steps re-run the rule
-		@Type("DOMString")
-		get rel(): string {
-			return super.rel;
-		}
-
-		@Type("DOMString")
-		set rel(value: string) {
-			void super.rel;
-
-			set(this, "rel", value);
-		}
-
-		@Type("DOMString")
-		get as(): string {
-			return super.as;
-		}
-
-		@Type("DOMString")
-		set as(value: string) {
-			void super.rel;
-
-			set(this, "as", value);
-		}
-
-		// [SameObject, PutForwards=value]: noted, so a write through it is seen
-		// by the token list interceptor below
-		@Type("DOMTokenList")
-		get relList(): DOMTokenList {
-			const list = super.relList;
-			client.box.linkRelLists.set(list, this);
-
-			return list;
-		}
-
-		// the IDL name is `imageSrcset`; the content attribute is `imagesrcset`.
-		// reflecting the IDL name would write an attribute nothing reads
-		@Type("USVString")
-		get imageSrcset(): string {
-			void super.rel;
-
-			return reflect(this, "imagesrcset");
-		}
-
-		@Type("USVString")
-		set imageSrcset(value: string) {
-			void super.rel;
-
-			set(this, "imagesrcset", value);
-		}
-	});
-
-	// --- forms --------------------------------------------------------------
-
-	client.Intercept(class extends HTMLFormElement {
-		@Type("USVString")
-		get action(): string {
-			void super.method;
-
-			return reflectSubmitTarget(this, "action");
-		}
-
-		@Type("USVString")
-		set action(value: string) {
-			void super.method;
-
-			set(this, "action", value);
-		}
-
-		@Type("DOMString")
-		get target(): string {
-			void super.method;
-
-			return reflect(this, "target");
-		}
-
-		@Type("DOMString")
-		set target(value: string) {
-			void super.method;
-
-			set(this, "target", value);
-		}
-	});
-
-	client.Intercept(class extends HTMLInputElement {
-		@Type("USVString")
-		get src(): string {
-			void super.type;
-
-			return reflectURL(this, "src");
-		}
-
-		@Type("USVString")
-		set src(value: string) {
-			void super.type;
-
-			set(this, "src", value);
-		}
-
-		@Type("USVString")
-		get formAction(): string {
-			void super.type;
-
-			return reflectSubmitTarget(this, "formaction");
-		}
-
-		@Type("USVString")
-		set formAction(value: string) {
-			void super.type;
-
-			set(this, "formaction", value);
-		}
-
-		@Type("DOMString")
-		get formTarget(): string {
-			void super.type;
-
-			return reflect(this, "formtarget");
-		}
-
-		@Type("DOMString")
-		set formTarget(value: string) {
-			void super.type;
-
-			set(this, "formtarget", value);
-		}
-	});
-
-	client.Intercept(class extends HTMLButtonElement {
-		@Type("USVString")
-		get formAction(): string {
-			void super.type;
-
-			return reflectSubmitTarget(this, "formaction");
-		}
-
-		@Type("USVString")
-		set formAction(value: string) {
-			void super.type;
-
-			set(this, "formaction", value);
-		}
-
-		@Type("DOMString")
-		get formTarget(): string {
-			void super.type;
-
-			return reflect(this, "formtarget");
-		}
-
-		@Type("DOMString")
-		set formTarget(value: string) {
-			void super.type;
-
-			set(this, "formtarget", value);
-		}
-	});
+				set(this, "formtarget", value);
+			}
+		},
+	);
 
 	// --- quotes and edits ---------------------------------------------------
 
-	client.Intercept(class extends HTMLQuoteElement {
-		@Type("USVString")
-		get cite(): string {
-			void super.cite;
+	client.Intercept(
+		class extends HTMLQuoteElement {
+			@Type("USVString")
+			get cite(): string {
+				void super.cite;
 
-			return reflectURL(this, "cite");
-		}
+				return reflectURL(this, "cite");
+			}
 
-		@Type("USVString")
-		set cite(value: string) {
-			void super.cite;
+			@Type("USVString")
+			set cite(value: string) {
+				void super.cite;
 
-			set(this, "cite", value);
-		}
-	});
+				set(this, "cite", value);
+			}
+		},
+	);
 
-	client.Intercept(class extends HTMLModElement {
-		@Type("USVString")
-		get cite(): string {
-			void super.dateTime;
+	client.Intercept(
+		class extends HTMLModElement {
+			@Type("USVString")
+			get cite(): string {
+				void super.dateTime;
 
-			return reflectURL(this, "cite");
-		}
+				return reflectURL(this, "cite");
+			}
 
-		@Type("USVString")
-		set cite(value: string) {
-			void super.dateTime;
+			@Type("USVString")
+			set cite(value: string) {
+				void super.dateTime;
 
-			set(this, "cite", value);
-		}
-	});
+				set(this, "cite", value);
+			}
+		},
+	);
 
 	// --- metadata -----------------------------------------------------------
 	// Both pragmas the rewriter touches leave what the page wrote in the mirror:
 	// a refresh's content is rewritten, and a content security policy's is
 	// moved off the element so the pragma never runs.
 	// https://html.spec.whatwg.org/multipage/semantics.html#dom-meta-content
-	client.Intercept(class extends HTMLMetaElement {
-		@Type("DOMString")
-		get content(): string {
-			void super.content;
+	client.Intercept(
+		class extends HTMLMetaElement {
+			@Type("DOMString")
+			get content(): string {
+				void super.content;
 
-			return reflect(this, "content");
-		}
+				return reflect(this, "content");
+			}
 
-		@Type("DOMString")
-		set content(value: string) {
-			void super.content;
+			@Type("DOMString")
+			set content(value: string) {
+				void super.content;
 
-			set(this, "content", value);
-		}
-	});
+				set(this, "content", value);
+			}
+		},
+	);
 
 	// --- the nonce, which is not in the document at all ---------------------
 
@@ -945,56 +983,62 @@ export default function (client: ScramjetClient, self: Self) {
 		return reflect(element, "nonce");
 	};
 
-	client.Intercept(class extends HTMLElement {
-		@Type("DOMString")
-		get nonce(): string {
-			void super.title;
-
-			return nonceOf(this);
-		}
-
-		@Type("DOMString")
-		set nonce(value: string) {
-			void super.title;
-
-			client.box.nonces.set(this, String(value));
-		}
-	});
-
-	client.Intercept(class extends SVGElement {
-		@Type("DOMString")
-		get nonce(): string {
-			void super.ownerSVGElement;
-
-			return nonceOf(this);
-		}
-
-		@Type("DOMString")
-		set nonce(value: string) {
-			void super.ownerSVGElement;
-
-			client.box.nonces.set(this, String(value));
-		}
-	});
-
-	// MathML mixes in HTMLOrSVGElement too, and its nonce is stripped by the
-	// same `"*"` rule
-	if ("MathMLElement" in self && "nonce" in self.MathMLElement.prototype) {
-		client.Intercept(class extends MathMLElement {
+	client.Intercept(
+		class extends HTMLElement {
 			@Type("DOMString")
 			get nonce(): string {
-				void super.tabIndex;
+				void super.title;
 
 				return nonceOf(this);
 			}
 
 			@Type("DOMString")
 			set nonce(value: string) {
-				void super.tabIndex;
+				void super.title;
 
 				client.box.nonces.set(this, String(value));
 			}
-		});
+		},
+	);
+
+	client.Intercept(
+		class extends SVGElement {
+			@Type("DOMString")
+			get nonce(): string {
+				void super.ownerSVGElement;
+
+				return nonceOf(this);
+			}
+
+			@Type("DOMString")
+			set nonce(value: string) {
+				void super.ownerSVGElement;
+
+				client.box.nonces.set(this, String(value));
+			}
+		},
+	);
+
+	// MathML mixes in HTMLOrSVGElement too, and its nonce is stripped by the
+	// same `"*"` rule
+	if ("MathMLElement" in self && "nonce" in self.MathMLElement.prototype) {
+		client.Intercept(
+			class extends MathMLElement {
+				@Type("DOMString")
+				get nonce(): string {
+					void super.tabIndex;
+
+					return nonceOf(this);
+				}
+
+				@Type("DOMString")
+				set nonce(value: string) {
+					void super.tabIndex;
+
+					client.box.nonces.set(this, String(value));
+				}
+			},
+		);
 	}
 
 	// --- hyperlinks ---------------------------------------------------------
@@ -1053,7 +1097,7 @@ export default function (client: ScramjetClient, self: Self) {
 	const getPart = (
 		element: Element,
 		part: Decomposed | "origin",
-		absent: string
+		absent: string,
 	): string => {
 		const url = hyperlinkURL(element);
 		if (!url) return absent;
@@ -1064,7 +1108,7 @@ export default function (client: ScramjetClient, self: Self) {
 	const setPart = (
 		element: Element,
 		part: Decomposed,
-		value: unknown
+		value: unknown,
 	): void => {
 		const url = hyperlinkURL(element);
 		// "if this's url is null, then return" - a hyperlink with no href is not
@@ -1075,386 +1119,392 @@ export default function (client: ScramjetClient, self: Self) {
 		updateHref(element, url);
 	};
 
-	client.Intercept(class extends HTMLAnchorElement {
-		@Type("USVString")
-		get href(): string {
-			void super.rel;
+	client.Intercept(
+		class extends HTMLAnchorElement {
+			@Type("USVString")
+			get href(): string {
+				void super.rel;
 
-			return hyperlinkHref(this);
-		}
+				return hyperlinkHref(this);
+			}
 
-		@Type("USVString")
-		set href(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set href(value: string) {
+				void super.rel;
 
-			set(this, "href", value);
-		}
+				set(this, "href", value);
+			}
 
-		// [stringifier] on href, so it is the same getter under another name
-		toString(): string {
-			void super.rel;
+			// [stringifier] on href, so it is the same getter under another name
+			toString(): string {
+				void super.rel;
 
-			return hyperlinkHref(this);
-		}
+				return hyperlinkHref(this);
+			}
 
-		@Type("DOMString")
-		get target(): string {
-			void super.rel;
+			@Type("DOMString")
+			get target(): string {
+				void super.rel;
 
-			return reflect(this, "target");
-		}
+				return reflect(this, "target");
+			}
 
-		@Type("DOMString")
-		set target(value: string) {
-			void super.rel;
+			@Type("DOMString")
+			set target(value: string) {
+				void super.rel;
 
-			set(this, "target", value);
-		}
+				set(this, "target", value);
+			}
 
-		@Type("USVString")
-		get origin(): string {
-			void super.rel;
+			@Type("USVString")
+			get origin(): string {
+				void super.rel;
 
-			return getPart(this, "origin", "");
-		}
+				return getPart(this, "origin", "");
+			}
 
-		@Type("USVString")
-		get protocol(): string {
-			void super.rel;
+			@Type("USVString")
+			get protocol(): string {
+				void super.rel;
 
-			return getPart(this, "protocol", ":");
-		}
+				return getPart(this, "protocol", ":");
+			}
 
-		@Type("USVString")
-		set protocol(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set protocol(value: string) {
+				void super.rel;
 
-			setPart(this, "protocol", value);
-		}
+				setPart(this, "protocol", value);
+			}
 
-		@Type("USVString")
-		get username(): string {
-			void super.rel;
+			@Type("USVString")
+			get username(): string {
+				void super.rel;
 
-			return getPart(this, "username", "");
-		}
+				return getPart(this, "username", "");
+			}
 
-		@Type("USVString")
-		set username(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set username(value: string) {
+				void super.rel;
 
-			setPart(this, "username", value);
-		}
+				setPart(this, "username", value);
+			}
 
-		@Type("USVString")
-		get password(): string {
-			void super.rel;
+			@Type("USVString")
+			get password(): string {
+				void super.rel;
 
-			return getPart(this, "password", "");
-		}
+				return getPart(this, "password", "");
+			}
 
-		@Type("USVString")
-		set password(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set password(value: string) {
+				void super.rel;
 
-			setPart(this, "password", value);
-		}
+				setPart(this, "password", value);
+			}
 
-		@Type("USVString")
-		get host(): string {
-			void super.rel;
+			@Type("USVString")
+			get host(): string {
+				void super.rel;
 
-			return getPart(this, "host", "");
-		}
+				return getPart(this, "host", "");
+			}
 
-		@Type("USVString")
-		set host(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set host(value: string) {
+				void super.rel;
 
-			setPart(this, "host", value);
-		}
+				setPart(this, "host", value);
+			}
 
-		@Type("USVString")
-		get hostname(): string {
-			void super.rel;
+			@Type("USVString")
+			get hostname(): string {
+				void super.rel;
 
-			return getPart(this, "hostname", "");
-		}
+				return getPart(this, "hostname", "");
+			}
 
-		@Type("USVString")
-		set hostname(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set hostname(value: string) {
+				void super.rel;
 
-			setPart(this, "hostname", value);
-		}
+				setPart(this, "hostname", value);
+			}
 
-		@Type("USVString")
-		get port(): string {
-			void super.rel;
+			@Type("USVString")
+			get port(): string {
+				void super.rel;
 
-			return getPart(this, "port", "");
-		}
+				return getPart(this, "port", "");
+			}
 
-		@Type("USVString")
-		set port(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set port(value: string) {
+				void super.rel;
 
-			setPart(this, "port", value);
-		}
+				setPart(this, "port", value);
+			}
 
-		@Type("USVString")
-		get pathname(): string {
-			void super.rel;
+			@Type("USVString")
+			get pathname(): string {
+				void super.rel;
 
-			return getPart(this, "pathname", "");
-		}
+				return getPart(this, "pathname", "");
+			}
 
-		@Type("USVString")
-		set pathname(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set pathname(value: string) {
+				void super.rel;
 
-			setPart(this, "pathname", value);
-		}
+				setPart(this, "pathname", value);
+			}
 
-		@Type("USVString")
-		get search(): string {
-			void super.rel;
+			@Type("USVString")
+			get search(): string {
+				void super.rel;
 
-			return getPart(this, "search", "");
-		}
+				return getPart(this, "search", "");
+			}
 
-		@Type("USVString")
-		set search(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set search(value: string) {
+				void super.rel;
 
-			setPart(this, "search", value);
-		}
+				setPart(this, "search", value);
+			}
 
-		@Type("USVString")
-		get hash(): string {
-			void super.rel;
+			@Type("USVString")
+			get hash(): string {
+				void super.rel;
 
-			return getPart(this, "hash", "");
-		}
+				return getPart(this, "hash", "");
+			}
 
-		@Type("USVString")
-		set hash(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set hash(value: string) {
+				void super.rel;
 
-			setPart(this, "hash", value);
-		}
-	});
+				setPart(this, "hash", value);
+			}
+		},
+	);
 
-	client.Intercept(class extends HTMLAreaElement {
-		@Type("USVString")
-		get href(): string {
-			void super.rel;
+	client.Intercept(
+		class extends HTMLAreaElement {
+			@Type("USVString")
+			get href(): string {
+				void super.rel;
 
-			return hyperlinkHref(this);
-		}
+				return hyperlinkHref(this);
+			}
 
-		@Type("USVString")
-		set href(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set href(value: string) {
+				void super.rel;
 
-			set(this, "href", value);
-		}
+				set(this, "href", value);
+			}
 
-		toString(): string {
-			void super.rel;
+			toString(): string {
+				void super.rel;
 
-			return hyperlinkHref(this);
-		}
+				return hyperlinkHref(this);
+			}
 
-		@Type("DOMString")
-		get target(): string {
-			void super.rel;
+			@Type("DOMString")
+			get target(): string {
+				void super.rel;
 
-			return reflect(this, "target");
-		}
+				return reflect(this, "target");
+			}
 
-		@Type("DOMString")
-		set target(value: string) {
-			void super.rel;
+			@Type("DOMString")
+			set target(value: string) {
+				void super.rel;
 
-			set(this, "target", value);
-		}
+				set(this, "target", value);
+			}
 
-		@Type("USVString")
-		get origin(): string {
-			void super.rel;
+			@Type("USVString")
+			get origin(): string {
+				void super.rel;
 
-			return getPart(this, "origin", "");
-		}
+				return getPart(this, "origin", "");
+			}
 
-		@Type("USVString")
-		get protocol(): string {
-			void super.rel;
+			@Type("USVString")
+			get protocol(): string {
+				void super.rel;
 
-			return getPart(this, "protocol", ":");
-		}
+				return getPart(this, "protocol", ":");
+			}
 
-		@Type("USVString")
-		set protocol(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set protocol(value: string) {
+				void super.rel;
 
-			setPart(this, "protocol", value);
-		}
+				setPart(this, "protocol", value);
+			}
 
-		@Type("USVString")
-		get username(): string {
-			void super.rel;
+			@Type("USVString")
+			get username(): string {
+				void super.rel;
 
-			return getPart(this, "username", "");
-		}
+				return getPart(this, "username", "");
+			}
 
-		@Type("USVString")
-		set username(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set username(value: string) {
+				void super.rel;
 
-			setPart(this, "username", value);
-		}
+				setPart(this, "username", value);
+			}
 
-		@Type("USVString")
-		get password(): string {
-			void super.rel;
+			@Type("USVString")
+			get password(): string {
+				void super.rel;
 
-			return getPart(this, "password", "");
-		}
+				return getPart(this, "password", "");
+			}
 
-		@Type("USVString")
-		set password(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set password(value: string) {
+				void super.rel;
 
-			setPart(this, "password", value);
-		}
+				setPart(this, "password", value);
+			}
 
-		@Type("USVString")
-		get host(): string {
-			void super.rel;
+			@Type("USVString")
+			get host(): string {
+				void super.rel;
 
-			return getPart(this, "host", "");
-		}
+				return getPart(this, "host", "");
+			}
 
-		@Type("USVString")
-		set host(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set host(value: string) {
+				void super.rel;
 
-			setPart(this, "host", value);
-		}
+				setPart(this, "host", value);
+			}
 
-		@Type("USVString")
-		get hostname(): string {
-			void super.rel;
+			@Type("USVString")
+			get hostname(): string {
+				void super.rel;
 
-			return getPart(this, "hostname", "");
-		}
+				return getPart(this, "hostname", "");
+			}
 
-		@Type("USVString")
-		set hostname(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set hostname(value: string) {
+				void super.rel;
 
-			setPart(this, "hostname", value);
-		}
+				setPart(this, "hostname", value);
+			}
 
-		@Type("USVString")
-		get port(): string {
-			void super.rel;
+			@Type("USVString")
+			get port(): string {
+				void super.rel;
 
-			return getPart(this, "port", "");
-		}
+				return getPart(this, "port", "");
+			}
 
-		@Type("USVString")
-		set port(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set port(value: string) {
+				void super.rel;
 
-			setPart(this, "port", value);
-		}
+				setPart(this, "port", value);
+			}
 
-		@Type("USVString")
-		get pathname(): string {
-			void super.rel;
+			@Type("USVString")
+			get pathname(): string {
+				void super.rel;
 
-			return getPart(this, "pathname", "");
-		}
+				return getPart(this, "pathname", "");
+			}
 
-		@Type("USVString")
-		set pathname(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set pathname(value: string) {
+				void super.rel;
 
-			setPart(this, "pathname", value);
-		}
+				setPart(this, "pathname", value);
+			}
 
-		@Type("USVString")
-		get search(): string {
-			void super.rel;
+			@Type("USVString")
+			get search(): string {
+				void super.rel;
 
-			return getPart(this, "search", "");
-		}
+				return getPart(this, "search", "");
+			}
 
-		@Type("USVString")
-		set search(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set search(value: string) {
+				void super.rel;
 
-			setPart(this, "search", value);
-		}
+				setPart(this, "search", value);
+			}
 
-		@Type("USVString")
-		get hash(): string {
-			void super.rel;
+			@Type("USVString")
+			get hash(): string {
+				void super.rel;
 
-			return getPart(this, "hash", "");
-		}
+				return getPart(this, "hash", "");
+			}
 
-		@Type("USVString")
-		set hash(value: string) {
-			void super.rel;
+			@Type("USVString")
+			set hash(value: string) {
+				void super.rel;
 
-			setPart(this, "hash", value);
-		}
-	});
+				setPart(this, "hash", value);
+			}
+		},
+	);
 
 	// the document base URL, which every relative URL in the document is
 	// resolved against - and which the base element does not take part in, by
 	// its own algorithm
-	client.Intercept(class extends HTMLBaseElement {
-		// https://html.spec.whatwg.org/multipage/semantics.html#dom-base-href -
-		// the attribute parsed against the fallback base URL. With no attribute
-		// Blink answers the fallback base URL as it is, fragment and all, where
-		// parsing "" against it would drop the fragment - and matching the
-		// engine is the point
-		@Type("USVString")
-		get href(): string {
-			void super.target;
+	client.Intercept(
+		class extends HTMLBaseElement {
+			// https://html.spec.whatwg.org/multipage/semantics.html#dom-base-href -
+			// the attribute parsed against the fallback base URL. With no attribute
+			// Blink answers the fallback base URL as it is, fragment and all, where
+			// parsing "" against it would drop the fragment - and matching the
+			// engine is the point
+			@Type("USVString")
+			get href(): string {
+				void super.target;
 
-			const value = attrs.get(this, "href");
-			const fallback = fallbackBaseURL(this);
-			if (value === null) return fallback;
+				const value = attrs.get(this, "href");
+				const fallback = fallbackBaseURL(this);
+				if (value === null) return fallback;
 
-			return resolve(this, value, fallback);
-		}
+				return resolve(this, value, fallback);
+			}
 
-		@Type("USVString")
-		set href(value: string) {
-			void super.target;
+			@Type("USVString")
+			set href(value: string) {
+				void super.target;
 
-			set(this, "href", value);
-		}
+				set(this, "href", value);
+			}
 
-		@Type("DOMString")
-		get target(): string {
-			void super.target;
+			@Type("DOMString")
+			get target(): string {
+				void super.target;
 
-			return reflect(this, "target");
-		}
+				return reflect(this, "target");
+			}
 
-		@Type("DOMString")
-		set target(value: string) {
-			void super.target;
+			@Type("DOMString")
+			set target(value: string) {
+				void super.target;
 
-			set(this, "target", value);
-		}
-	});
+				set(this, "target", value);
+			}
+		},
+	);
 
 	// --- SVG ----------------------------------------------------------------
 
@@ -1510,7 +1560,7 @@ export default function (client: ScramjetClient, self: Self) {
 
 		return new client.native.Element(element).getAttributeNodeNS(
 			XLINK_NAMESPACE,
-			"href"
+			"href",
 		);
 	};
 
@@ -1522,59 +1572,63 @@ export default function (client: ScramjetClient, self: Self) {
 		return attrs.get(element, "href");
 	};
 
-	client.Intercept(class extends SVGAnimatedString {
-		@Type("DOMString")
-		get baseVal(): string {
-			const native = super.baseVal;
-			const owner = client.box.svgHrefs.get(this);
-			// className and target are SVGAnimatedStrings too, and neither is a
-			// URL - only the ones recorded above are
-			if (!owner) return native;
+	client.Intercept(
+		class extends SVGAnimatedString {
+			@Type("DOMString")
+			get baseVal(): string {
+				const native = super.baseVal;
+				const owner = client.box.svgHrefs.get(this);
+				// className and target are SVGAnimatedStrings too, and neither is a
+				// URL - only the ones recorded above are
+				if (!owner) return native;
 
-			const value = svgHref(owner);
+				const value = svgHref(owner);
 
-			return value === null ? native : value;
-		}
-
-		@Type("DOMString")
-		set baseVal(value: string) {
-			void super.baseVal;
-
-			const owner = client.box.svgHrefs.get(this);
-			if (!owner) {
-				super.baseVal = value;
-
-				return;
+				return value === null ? native : value;
 			}
 
-			// the attribute the getter reads is the one written: an existing
-			// XLink href keeps its prefix, and no plain one appears beside it
-			const xlink = svgXlinkHref(owner);
-			if (xlink) attrs.setVisibleValue(xlink, String(value));
-			else attrs.set(owner, "href", String(value));
-		}
+			@Type("DOMString")
+			set baseVal(value: string) {
+				void super.baseVal;
 
-		// no setter - an animated value is the animation's to write
-		@Type("DOMString")
-		get animVal(): string {
-			const native = super.animVal;
-			const owner = client.box.svgHrefs.get(this);
-			if (!owner) return native;
+				const owner = client.box.svgHrefs.get(this);
+				if (!owner) {
+					super.baseVal = value;
 
-			const value = svgHref(owner);
+					return;
+				}
 
-			return value === null ? native : value;
-		}
-	});
+				// the attribute the getter reads is the one written: an existing
+				// XLink href keeps its prefix, and no plain one appears beside it
+				const xlink = svgXlinkHref(owner);
+				if (xlink) attrs.setVisibleValue(xlink, String(value));
+				else attrs.set(owner, "href", String(value));
+			}
+
+			// no setter - an animated value is the animation's to write
+			@Type("DOMString")
+			get animVal(): string {
+				const native = super.animVal;
+				const owner = client.box.svgHrefs.get(this);
+				if (!owner) return native;
+
+				const value = svgHref(owner);
+
+				return value === null ? native : value;
+			}
+		},
+	);
 
 	// --- the document base URL ----------------------------------------------
 
-	client.Intercept(class extends Node {
-		@Type("USVString")
-		get baseURI(): string {
-			void super.baseURI;
+	client.Intercept(
+		class extends Node {
+			@Type("USVString")
+			get baseURI(): string {
+				void super.baseURI;
 
-			return baseURL(this as Node);
-		}
-	});
+				return baseURL(this as Node);
+			}
+		},
+	);
 }

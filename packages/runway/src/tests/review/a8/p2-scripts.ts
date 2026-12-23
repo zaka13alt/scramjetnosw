@@ -303,7 +303,7 @@ runTest(async () => {
 							"Content-Type": "application/javascript",
 						});
 						res.end(
-							`__log.push("cs:" + document.currentScript.id + ":" + document.currentScript.getAttribute("src"))`
+							`__log.push("cs:" + document.currentScript.id + ":" + document.currentScript.getAttribute("src"))`,
 						);
 					} else if (u.pathname === "/throw.js") {
 						res.writeHead(200, {
@@ -316,7 +316,7 @@ runTest(async () => {
 					}
 				});
 			},
-		})
+		}),
 	);
 }
 export default tests;

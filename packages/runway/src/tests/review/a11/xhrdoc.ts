@@ -34,7 +34,7 @@ export default [
 						"Content-Type": "text/html",
 					});
 					res.end(
-						`<!doctype html><html><head><link rel=stylesheet href="/xhr-style.css"></head><body><a id=xa href="/xhr-link">l</a><img id=xi src="/xhr-img.png"><link rel=stylesheet href="/xhr-body.css"><p id=xs>s</p><iframe src="/xhr-frame"></iframe></body></html>`
+						`<!doctype html><html><head><link rel=stylesheet href="/xhr-style.css"></head><body><a id=xa href="/xhr-link">l</a><img id=xi src="/xhr-img.png"><link rel=stylesheet href="/xhr-body.css"><p id=xs>s</p><iframe src="/xhr-frame"></iframe></body></html>`,
 					);
 				} else if (path === "/__hits") {
 					res.writeHead(200, {

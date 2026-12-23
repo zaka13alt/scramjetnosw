@@ -6,7 +6,7 @@ import { MAX_REFERRER_LENGTH } from "@rewriters/url";
 
 export function normalizeContentType(
 	parsed: ScramjetFetchParsed,
-	headers: ScramjetHeaders
+	headers: ScramjetHeaders,
 ) {
 	if (!isDocument(parsed)) return;
 
@@ -50,7 +50,7 @@ export const DEFAULT_REFERRER_POLICY = "strict-origin-when-cross-origin";
 export function createReferrerString(
 	source: URL,
 	resource: URL,
-	policy: string | null | undefined
+	policy: string | null | undefined,
 ): string {
 	// only http(s) URLs are ever sent: about:, blob: and data: are dropped
 	if (source.protocol !== "http:" && source.protocol !== "https:") return "";

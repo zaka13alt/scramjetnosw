@@ -9,7 +9,7 @@ export default [
 					"Content-Type": "text/html",
 				});
 				res.end(
-					`<!doctype html><body><script>window.__ready = 1</script></body>`
+					`<!doctype html><body><script>window.__ready = 1</script></body>`,
 				);
 			});
 			await new Promise<void>((r) => server.listen(0, () => r()));
@@ -92,7 +92,7 @@ export default [
 					"\nSELF\n" +
 					top(self) +
 					"\nINCL\n" +
-					top(incl)
+					top(incl),
 			);
 		},
 	}),
@@ -104,7 +104,7 @@ export default [
 					"Content-Type": "text/html",
 				});
 				res.end(
-					`<!doctype html><body><script>window.__ready = 1</script></body>`
+					`<!doctype html><body><script>window.__ready = 1</script></body>`,
 				);
 			});
 			await new Promise<void>((r) => server.listen(0, () => r()));
@@ -135,7 +135,7 @@ export default [
 				out.ctorsNames = Object.keys(box.ctors).length;
 				out.ctorsEntries = Object.values(box.ctors).reduce(
 					(a: number, b: any) => a + b.length,
-					0
+					0,
 				);
 				out.clients = box.clients.length;
 				return out;
@@ -181,7 +181,7 @@ export default [
 			r.clientsAfter = await frame!.evaluate(
 				() =>
 					(window as any)[Symbol.for("scramjet client global")].box.clients
-						.length
+						.length,
 			);
 			const ev = await frame!.evaluate(() => {
 				const box: any = (window as any)[Symbol.for("scramjet client global")]

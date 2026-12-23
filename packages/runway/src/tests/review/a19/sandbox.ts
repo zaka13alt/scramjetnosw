@@ -51,7 +51,7 @@ export default [
 						"Content-Type": "text/html",
 					});
 					res.end(
-						`<script>self.ID="url"</script><script src="/probe.js"></script>`
+						`<script>self.ID="url"</script><script src="/probe.js"></script>`,
 					);
 					return;
 				}

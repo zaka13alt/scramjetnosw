@@ -95,8 +95,8 @@ function fragmentTest(props: {
 			res.end(
 				page(
 					"",
-					`<script>location.href = "http://localhost:${otherPort}${props.start ?? entry}";</script>`
-				)
+					`<script>location.href = "http://localhost:${otherPort}${props.start ?? entry}";</script>`,
+				),
 			);
 			return;
 		}
@@ -112,16 +112,16 @@ function fragmentTest(props: {
 			// the proxy has it stand in for a top-level document
 			const request = JSON.stringify(
 				["sec-fetch-site", "sec-fetch-mode"].map(
-					(name) => req.headers[name] ?? null
-				)
+					(name) => req.headers[name] ?? null,
+				),
 			);
 			res.writeHead(200, { "Content-Type": "text/html" });
 			res.end(
 				page(
 					`<script>window.request = ${request};</script>` + (props.head ?? ""),
 					(props.body ?? "") +
-						`<script>runTest(async () => {\n${props.js}\n}, true);</script>`
-				)
+						`<script>runTest(async () => {\n${props.js}\n}, true);</script>`,
+				),
 			);
 			return;
 		}
@@ -154,7 +154,7 @@ function fragmentTest(props: {
 	test.stop = async () => {
 		other?.closeAllConnections();
 		await new Promise<void>((resolve) =>
-			other ? other.close(() => resolve()) : resolve()
+			other ? other.close(() => resolve()) : resolve(),
 		);
 		other = null;
 		await stop();
@@ -323,8 +323,8 @@ export default [
 					assertConsistent("length delta", history.length - length);
 					assertConsistent("events", events);
 				`,
-			})
-		)
+			}),
+		),
 	),
 
 	// a parsed link to the entry route, followed after the app has pushed
@@ -505,7 +505,7 @@ export default [
 				img.src = "x.png";
 				assertConsistent("img.src", img.src.slice(location.origin.length));
 			`,
-		})
+		}),
 	),
 
 	fragmentTest({
@@ -560,7 +560,7 @@ export default [
 				assertConsistent("second request", request);
 				assertConsistent("href", location.href.slice(location.origin.length));
 			`,
-		})
+		}),
 	),
 
 	// fails, and is the price of the test above: a navigation to the
@@ -638,8 +638,8 @@ export default [
 			"/pushed": (req) =>
 				`<script>window.request = ${JSON.stringify(
 					["sec-fetch-dest", "sec-fetch-site", "sec-fetch-mode"].map(
-						(name) => req.headers[name] ?? null
-					)
+						(name) => req.headers[name] ?? null,
+					),
 				)};</script>`,
 		},
 	}),
@@ -931,10 +931,10 @@ export default [
 		name: "fragment-module-identity",
 		routes: {
 			"/m.js": js(
-				`export const url = import.meta.url; window.evaluated = (window.evaluated || 0) + 1;`
+				`export const url = import.meta.url; window.evaluated = (window.evaluated || 0) + 1;`,
 			),
 			"/entry.js": js(
-				`import * as a from "/m.js#a"; import * as b from "/m.js#b"; window.staticA = a; window.staticB = b;`
+				`import * as a from "/m.js#a"; import * as b from "/m.js#b"; window.staticA = a; window.staticB = b;`,
 			),
 		},
 		js: `
@@ -957,7 +957,7 @@ export default [
 			"/m.js": js(`export const url = import.meta.url;`),
 			// fragments a string literal has to escape
 			"/entry.js": js(
-				String.raw`import * as a from "/m.js#a\\"; import * as b from '/m.js#it\'s'; import * as c from "/m.js#\\\\x"; window.imported = [a.url, b.url, c.url];`
+				String.raw`import * as a from "/m.js#a\\"; import * as b from '/m.js#it\'s'; import * as c from "/m.js#\\\\x"; window.imported = [a.url, b.url, c.url];`,
 			),
 		},
 		js: `
@@ -974,7 +974,7 @@ export default [
 		name: "fragment-worker-location",
 		routes: {
 			"/w.js": js(
-				`postMessage([location.hash, location.href.slice(location.origin.length)]);`
+				`postMessage([location.hash, location.href.slice(location.origin.length)]);`,
 			),
 		},
 		js: `
@@ -1042,7 +1042,7 @@ export default [
 		routes: {
 			"/next": (req) => `<script>
 				assertConsistent("header", ${JSON.stringify(
-					(req.headers.referer ?? "").replace(/^https?:\/\/[^/]+/, "")
+					(req.headers.referer ?? "").replace(/^https?:\/\/[^/]+/, ""),
 				)});
 				pass();
 			</script>`,

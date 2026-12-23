@@ -14,7 +14,7 @@ function windowTest(name: string, js: string, autoPass = true): Test {
 function crossOriginDelivery(
 	name: string,
 	send: string,
-	expectDelivery: boolean
+	expectDelivery: boolean,
 ): Test {
 	const test = multiFrameTest({
 		name: `pmatrix-${mode}-${name}`,
@@ -71,7 +71,7 @@ function cases() {
 		window.postMessage("rejected", "data:text/plain,opaque");
 		window.postMessage("accepted", "*");
 	`,
-		false
+		false,
 	);
 	opaqueURL.scramjetOnly = true;
 	return [
@@ -100,7 +100,7 @@ function cases() {
 		});
 		document.body.append(frame);
 	`,
-			false
+			false,
 		),
 		windowTest(
 			"srcdoc-inherits-origin",
@@ -115,7 +115,7 @@ function cases() {
 		});
 		document.body.append(frame);
 	`,
-			false
+			false,
 		),
 		windowTest(
 			"blob-inherits-origin",
@@ -130,7 +130,7 @@ function cases() {
 		});
 		document.body.append(frame);
 	`,
-			false
+			false,
 		),
 
 		windowTest(
@@ -146,7 +146,7 @@ function cases() {
 			}; }
 		});
 		assertDeepEqual(order, ["transfer", "iterator", "origin", "string"]);
-	`
+	`,
 		),
 		windowTest(
 			"dictionary-throw-order",
@@ -158,7 +158,7 @@ function cases() {
 			get targetOrigin() { fail("derived member read after inherited member threw"); }
 		}); } catch (error) { thrown = error; }
 		assertEqual(thrown, sentinel);
-	`
+	`,
 		),
 		windowTest(
 			"three-argument-overload",
@@ -169,7 +169,7 @@ function cases() {
 			toString() { order.push("string"); return "*"; }
 		}, { [Symbol.iterator]() { order.push("iterator"); return [][Symbol.iterator](); } });
 		assertDeepEqual(order, ["string", "iterator"]);
-	`
+	`,
 		),
 		windowTest(
 			"callable-options",
@@ -178,7 +178,7 @@ function cases() {
 		options.targetOrigin = "*";
 		options.toString = () => { fail("callable dictionary coerced to string"); };
 		window.postMessage("callable-options", options);
-	`
+	`,
 		),
 		windowTest(
 			"null-origin-is-not-default",
@@ -187,7 +187,7 @@ function cases() {
 		try { window.postMessage("ignored", { targetOrigin: null }); }
 		catch (error) { thrown = error.name; }
 		assertEqual(thrown, "SyntaxError");
-	`
+	`,
 		),
 		windowTest(
 			"symbol-origin-throws",
@@ -198,7 +198,7 @@ function cases() {
 			catch (error) { thrown = error.name; }
 			assertEqual(thrown, "TypeError");
 		}
-	`
+	`,
 		),
 		windowTest(
 			"rejected-message-preserves-once",
@@ -209,7 +209,7 @@ function cases() {
 		window.postMessage("rejected", "https://unrelated.example");
 		window.postMessage("accepted", "*");
 	`,
-			false
+			false,
 		),
 		windowTest(
 			"null-options-default",
@@ -219,7 +219,7 @@ function cases() {
 		}, { once: true });
 		window.postMessage("null-options", null);
 	`,
-			false
+			false,
 		),
 
 		// Omitted and "/" target origins allow only the caller's origin. The
@@ -227,37 +227,37 @@ function cases() {
 		crossOriginDelivery(
 			"default-target-blocks-cross-origin",
 			'target.postMessage("data-default-target-blocks-cross-origin");',
-			false
+			false,
 		),
 		crossOriginDelivery(
 			"slash-target-blocks-cross-origin",
 			'target.postMessage("data-slash-target-blocks-cross-origin", "/");',
-			false
+			false,
 		),
 		crossOriginDelivery(
 			"empty-options-block-cross-origin",
 			'target.postMessage("data-empty-options-block-cross-origin", {});',
-			false
+			false,
 		),
 		crossOriginDelivery(
 			"options-wrong-origin-blocked",
 			'target.postMessage("data-options-wrong-origin-blocked", { targetOrigin: "https://unrelated.example" });',
-			false
+			false,
 		),
 		crossOriginDelivery(
 			"options-matching-origin-delivered",
 			'target.postMessage("data-options-matching-origin-delivered", { targetOrigin: childOrigin });',
-			true
+			true,
 		),
 		crossOriginDelivery(
 			"full-url-target-compares-only-origin",
 			'target.postMessage("data-full-url-target-compares-only-origin", childOrigin + "/some/path?q=1#fragment");',
-			true
+			true,
 		),
 		crossOriginDelivery(
 			"wildcard-delivers-cross-origin",
 			'target.postMessage("data-wildcard-delivers-cross-origin", "*");',
-			true
+			true,
 		),
 		windowTest(
 			"default-target-allows-self",
@@ -267,7 +267,7 @@ function cases() {
 			}, { once: true });
 			window.postMessage("default-self");
 		`,
-			false
+			false,
 		),
 		windowTest(
 			"slash-target-allows-self",
@@ -277,7 +277,7 @@ function cases() {
 			}, { once: true });
 			window.postMessage("slash-self", "/");
 		`,
-			false
+			false,
 		),
 		windowTest(
 			"invalid-options-origin-syntax-error",
@@ -286,7 +286,7 @@ function cases() {
 			try { window.postMessage("ignored", { targetOrigin: "not a URL" }); }
 			catch (error) { name = error.name; }
 			assertEqual(name, "SyntaxError", "options.targetOrigin is URL-parsed");
-		`
+		`,
 		),
 		windowTest(
 			"clone-error-precedes-target-filter",
@@ -295,7 +295,7 @@ function cases() {
 			try { window.postMessage(() => {}, "https://unrelated.example"); }
 			catch (error) { name = error.name; }
 			assertEqual(name, "DataCloneError", "cloning occurs before queued target filtering");
-		`
+		`,
 		),
 		// https://html.spec.whatwg.org/multipage/structured-data.html#structuredserializewithtransfer
 		windowTest(
@@ -307,7 +307,7 @@ function cases() {
 			catch (error) { name = error.name; }
 			assertEqual(name, "DataCloneError", "duplicate transfer entries reject the send");
 			assertEqual(buffer.byteLength, 4, "failed transfer leaves buffer attached");
-		`
+		`,
 		),
 		windowTest(
 			"arraybuffer-transfer-detaches",
@@ -322,7 +322,7 @@ function cases() {
 			window.postMessage({ tag: "buffer-transfer", buffer }, "*", [buffer]);
 			assertEqual(buffer.byteLength, 0, "sender's buffer detached synchronously");
 		`,
-			false
+			false,
 		),
 		windowTest(
 			"arraybuffer-clone-keeps-sender",
@@ -337,7 +337,7 @@ function cases() {
 			}, { once: true });
 			window.postMessage({ tag: "buffer-clone", buffer }, "*");
 		`,
-			false
+			false,
 		),
 		windowTest(
 			"transfer-only-port-exposed",
@@ -354,7 +354,7 @@ function cases() {
 			}, { once: true });
 			window.postMessage("port-only", "*", [channel.port2]);
 		`,
-			false
+			false,
 		),
 		windowTest(
 			"structured-clone-cycle-and-shared-reference",
@@ -373,7 +373,7 @@ function cases() {
 			}, { once: true });
 			window.postMessage(data, "*");
 		`,
-			false
+			false,
 		),
 		windowTest(
 			"dispatch-is-queued",
@@ -388,7 +388,7 @@ function cases() {
 			window.postMessage("queued", "*");
 			returned = true;
 		`,
-			false
+			false,
 		),
 		windowTest(
 			"multiple-messages-keep-order",
@@ -406,7 +406,7 @@ function cases() {
 			window.postMessage(2, "*");
 			window.postMessage(3, "*");
 		`,
-			false
+			false,
 		),
 		windowTest(
 			"reserved-property-payload-survives",
@@ -424,7 +424,7 @@ function cases() {
 			}, { once: true });
 			window.postMessage(data, "*");
 		`,
-			false
+			false,
 		),
 		basicTest({
 			name: "pmatrix-messageport-options-buffer-transfer",

@@ -37,7 +37,7 @@ export default [
 		assertEqual(seen[0], "h:1", "headers at readyState 2");
 		assert(seen.filter(s => s.startsWith("p")).length >= 3, "incremental progress: " + seen.join());
 	`,
-		extra
+		extra,
 	),
 	t(
 		"rv4-k-fetch-streaming",
@@ -50,6 +50,6 @@ export default [
 		assert(first < 1200, "first chunk arrived early: " + first);
 		while (!(await reader.read()).done);
 	`,
-		extra
+		extra,
 	),
 ];

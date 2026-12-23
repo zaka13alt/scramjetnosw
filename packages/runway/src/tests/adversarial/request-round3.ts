@@ -134,7 +134,7 @@ export default [
 				const [path, id] = req.url!.split("?");
 				if (path === "/doc") {
 					(runs[id] ??= []).push(
-						(req.headers["sec-ch-ua-arch"] as string) ?? "none"
+						(req.headers["sec-ch-ua-arch"] as string) ?? "none",
 					);
 					res.setHeader("Content-Type", "text/html");
 					res.setHeader("Accept-CH", ["Sec-CH-UA-Arch", "Sec-CH-UA-Bitness"]);

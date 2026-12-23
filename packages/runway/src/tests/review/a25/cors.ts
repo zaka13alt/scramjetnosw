@@ -73,7 +73,7 @@ function corsTest(name: string, js: string): Test {
 				server.listen(0, () => {
 					test.port = (server.address() as AddressInfo).port;
 					r();
-				})
+				}),
 			);
 		},
 		async stop() {

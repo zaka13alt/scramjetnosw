@@ -139,7 +139,7 @@ export default [
 						"Content-Type": "text/html",
 					});
 					res.end(
-						`<!doctype html><body><script src="/scen.js"></script></body>`
+						`<!doctype html><body><script src="/scen.js"></script></body>`,
 					);
 					return;
 				}
@@ -178,7 +178,7 @@ export default [
 			if (!frame) throw new Error("no frame");
 			await frame.evaluate(
 				(n) => (window as any).__scen.iframes(n),
-				Number(process.env.RV6_SNAP_N || 30)
+				Number(process.env.RV6_SNAP_N || 30),
 			);
 			for (let i = 0; i < 4; i++) {
 				await cdp.send("HeapProfiler.collectGarbage");
@@ -187,10 +187,10 @@ export default [
 			const out = openSync(
 				process.env.RV6_SNAP_OUT ||
 					"/home/velzie/.cache/sjreview/scratch-a6/snap.heapsnapshot",
-				"w"
+				"w",
 			);
 			cdp.on("HeapProfiler.addHeapSnapshotChunk", (e: any) =>
-				writeSync(out, e.chunk)
+				writeSync(out, e.chunk),
 			);
 			await cdp.send("HeapProfiler.takeHeapSnapshot", {
 				reportProgress: false,
@@ -209,7 +209,7 @@ export default [
 						"Content-Type": "text/html",
 					});
 					res.end(
-						`<!doctype html><body><script src="/scen.js"></script></body>`
+						`<!doctype html><body><script src="/scen.js"></script></body>`,
 					);
 					return;
 				}
@@ -225,7 +225,7 @@ export default [
 						"Content-Type": "text/html",
 					});
 					res.end(
-						`<!doctype html><p>blank</p><script>window.foo = new Array(1000).fill(2)</script>`
+						`<!doctype html><p>blank</p><script>window.foo = new Array(1000).fill(2)</script>`,
 					);
 					return;
 				}
@@ -259,7 +259,7 @@ export default [
 									f.url().includes(String(port)) &&
 									(f.url().includes("%3F" + name) ||
 										f.url().includes("?" + name)) &&
-									!f.url().includes("blank.html")
+									!f.url().includes("blank.html"),
 							);
 						if (
 							frame &&
@@ -296,7 +296,7 @@ export default [
 					const dt = Date.now() - t0;
 					const growth = (sizes[sizes.length - 1] - base) / (iters * rounds);
 					lines.push(
-						`${name}: iters/round=${iters} heapMB=[${sizes.map((s) => (s / 1e6).toFixed(1)).join(", ")}] bytes/iter=${growth.toFixed(0)} time=${dt}ms`
+						`${name}: iters/round=${iters} heapMB=[${sizes.map((s) => (s / 1e6).toFixed(1)).join(", ")}] bytes/iter=${growth.toFixed(0)} time=${dt}ms`,
 					);
 				}
 			} catch (e) {

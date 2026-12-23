@@ -22,7 +22,7 @@ export default [
 						"Content-Type": "application/javascript",
 					});
 					res.end(
-						`window.plain = x => x + 1;\nwindow.plain2 = (a, b) => a + b;\n`
+						`window.plain = x => x + 1;\nwindow.plain2 = (a, b) => a + b;\n`,
 					);
 				} else {
 					res.writeHead(404);

@@ -75,7 +75,7 @@ const edgesList = [
 							...Buffer.from("self.latin1v = '"),
 							0xe9,
 							...Buffer.from("';"),
-						])
+						]),
 					);
 					return;
 				}

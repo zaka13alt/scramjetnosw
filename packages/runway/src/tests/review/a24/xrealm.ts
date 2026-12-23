@@ -44,8 +44,8 @@ export default [
 					res.setHeader("Content-Type", "application/json");
 					res.end(
 						JSON.stringify(
-							Object.keys(req.headers).filter((k) => k.startsWith("x-"))
-						)
+							Object.keys(req.headers).filter((k) => k.startsWith("x-")),
+						),
 					);
 					return;
 				}

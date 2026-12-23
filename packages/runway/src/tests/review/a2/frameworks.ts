@@ -60,7 +60,7 @@ export default [
 		console.error = oe;
 		await rec("hydrate errs", () => errs);
 		await rec("hydrate html", () => host.innerHTML);
-		`
+		`,
 	),
 	fw(
 		"vue",
@@ -79,7 +79,7 @@ export default [
 		const host = document.createElement("div"); document.body.appendChild(host);
 		c.mount(host);
 		await rec("compiled", () => host.innerHTML);
-		`
+		`,
 	),
 	fw(
 		"jquery",
@@ -106,7 +106,7 @@ export default [
 		await rec("css", () => { $("#jq form").css("background-image", "url(/c.png)"); return [$("#jq form").attr("style"), $("#jq form").css("background-image")]; });
 		const d = $.Deferred();
 		await rec("globalEval", () => { $.globalEval("window.__ge = location.host"); return window.__ge; });
-		`
+		`,
 	),
 	fw(
 		"lit",
@@ -122,7 +122,7 @@ export default [
 		document.getElementById("lb").click();
 		await rec("click", () => window.__lc);
 		await rec("a", () => document.querySelector("#lit a").href);
-		`
+		`,
 	),
 	fw(
 		"alpine",
@@ -135,6 +135,6 @@ export default [
 		document.getElementById("alb").click();
 		await new Promise(r => setTimeout(r, 100));
 		await rec("after", () => [document.getElementById("al").innerHTML, document.getElementById("ala").href]);
-		`
+		`,
 	),
 ];

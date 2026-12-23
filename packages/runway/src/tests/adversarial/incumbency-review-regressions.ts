@@ -38,7 +38,7 @@ for (const mode of modes) {
 			script.remove();
 			delete window.__incumbencyRuns;
 		}
-	`
+	`,
 	);
 	add(
 		mode,
@@ -49,7 +49,7 @@ for (const mode of modes) {
 			script[property] = "";
 			assertEqual(script.childNodes.length, 0, property + " leaves no text node");
 		}
-	`
+	`,
 	);
 
 	// Finding 3: a call does not end the surrounding OptionalChain.
@@ -62,7 +62,7 @@ for (const mode of modes) {
 		assertEqual(absent?.postMessage().value, void 0);
 		const present = { postMessage() { return { value: 42 }; } };
 		assertEqual(present?.postMessage().value, 42, "non-nullish receiver still calls the method");
-	`
+	`,
 	);
 	add(
 		mode,
@@ -72,7 +72,7 @@ for (const mode of modes) {
 		let argumentsEvaluated = 0;
 		assertEqual(absent?.postMessage().next(++argumentsEvaluated), void 0);
 		assertEqual(argumentsEvaluated, 0, "the tail's arguments are skipped");
-	`
+	`,
 	);
 	add(
 		mode,
@@ -82,7 +82,7 @@ for (const mode of modes) {
 		let keysEvaluated = 0;
 		assertEqual(target.postMessage?.()[++keysEvaluated], void 0);
 		assertEqual(keysEvaluated, 0, "the tail's computed key is skipped");
-	`
+	`,
 	);
 
 	// Finding 4: looking up the callee can reenter the rewritten program.
@@ -102,7 +102,7 @@ for (const mode of modes) {
 		};
 		assertEqual(target.postMessage?.(), true, "getter reentry preserves the original receiver");
 		assertEqual(lookups, 1, "the method getter runs only once");
-	`
+	`,
 	);
 	add(
 		mode,
@@ -111,7 +111,7 @@ for (const mode of modes) {
 		const other = { postMessage() { return "postMessage"; } };
 		const target = { postMessage() { return this === target; } };
 		assertEqual(target[other.postMessage()]?.(), true, "computed lookup preserves the receiver");
-	`
+	`,
 	);
 
 	// Finding 5: these callees still produce References with a receiver.
@@ -122,7 +122,7 @@ for (const mode of modes) {
 		`
 		const target = { postMessage() { return this === target; } };
 		assertEqual((target?.postMessage)(), true, "parentheses preserve the member Reference");
-	`
+	`,
 	);
 	add(
 		mode,
@@ -130,7 +130,7 @@ for (const mode of modes) {
 		`
 		const target = { postMessage() { return this === target; } };
 		assertEqual((target?.postMessage)?.(), true, "optional invocation preserves the member Reference");
-	`
+	`,
 	);
 	add(
 		mode,
@@ -142,7 +142,7 @@ for (const mode of modes) {
 			with (target) { return postMessage(); }
 		\`)();
 		assertEqual(result, true, "WithBaseObject supplies the receiver");
-	`
+	`,
 	);
 
 	// Finding 6: undefined is a legal local binding; synthetic values must not
@@ -157,7 +157,7 @@ for (const mode of modes) {
 			return absent?.postMessage();
 		}
 		assertEqual(probe(42), void 0, "short-circuit result is the undefined value");
-	`
+	`,
 	);
 	add(
 		mode,
@@ -168,7 +168,7 @@ for (const mode of modes) {
 			return postMessage();
 		}
 		assertEqual(probe(42), void 0, "bare strict calls receive undefined");
-	`
+	`,
 	);
 
 	// Finding 7: compare the browser-generated handler's source with the bare
@@ -182,7 +182,7 @@ for (const mode of modes) {
 		element.setAttribute("onclick", "return 42");
 		assertEqual(element.onclick(), 42, "the author handler remains executable");
 		await assertConsistent("inline-handler-source", element.onclick.toString());
-	`
+	`,
 	);
 
 	// Finding 8: document.all == null, but optional chaining must not treat it
@@ -197,7 +197,7 @@ for (const mode of modes) {
 		try { document.all?.postMessage(); }
 		catch (error) { threw = error instanceof TypeError; }
 		assertEqual(threw, true, "the non-optional missing method call must throw");
-	`
+	`,
 	);
 
 	// Finding 9: an HTML-close comment is permitted at the start of a classic
@@ -208,7 +208,7 @@ for (const mode of modes) {
 		"leading-html-close-comment",
 		`
 		assertEqual(eval("--> legacy comment\\n42"), 42);
-	`
+	`,
 	);
 
 	// Remaining compliance gaps from the review: receiver validation must run
@@ -228,7 +228,7 @@ for (const mode of modes) {
 		} catch (error) { thrown = error; }
 		assertEqual(reads, 0, "an invalid receiver must not read options");
 		assertEqual(thrown instanceof TypeError, true, "the receiver check throws TypeError");
-	`
+	`,
 	);
 
 	// https://html.spec.whatwg.org/multipage/web-messaging.html#window-post-message-steps
@@ -280,7 +280,7 @@ for (const mode of modes) {
 					res.end('<!doctype html><iframe src="/inner"></iframe>');
 				} else if (pathname === "/inner") {
 					res.end(
-						'<!doctype html><script>parent.parent.postMessage("nested-sandbox", "*");</script>'
+						'<!doctype html><script>parent.parent.postMessage("nested-sandbox", "*");</script>',
 					);
 				} else {
 					res.statusCode = 404;

@@ -31,7 +31,7 @@ export default [
 						"Content-Type": "application/javascript",
 					});
 					res.end(
-						"window.__rx.push('ext:' + document.currentScript.getAttribute('data-x') + ':' + location.host)"
+						"window.__rx.push('ext:' + document.currentScript.getAttribute('data-x') + ':' + location.host)",
 					);
 				}
 			});

@@ -22,7 +22,7 @@ export default [
 				if (u === "/vendor/sver.js") return js("export default 'sver';");
 				res.writeHead(200, { "content-type": "text/html" });
 				res.end(
-					`<!doctype html><script type="importmap">${JSON.stringify({ imports: { app: "./src/app.js" }, scopes: { "./": { sver: `http://127.0.0.1:${port}/vendor/sver.js` } } })}</script><script type="module">import { v } from "app"; document.title = v;</script>`
+					`<!doctype html><script type="importmap">${JSON.stringify({ imports: { app: "./src/app.js" }, scopes: { "./": { sver: `http://127.0.0.1:${port}/vendor/sver.js` } } })}</script><script type="module">import { v } from "app"; document.title = v;</script>`,
 				);
 			});
 			await new Promise<void>((r) => server.listen(0, r));
@@ -54,7 +54,9 @@ export default [
 						"\nREQUESTS " +
 						JSON.stringify(seen) +
 						"\nCONSOLE " +
-						JSON.stringify(errors.filter((e) => /sver|resolve|import/i.test(e)))
+						JSON.stringify(
+							errors.filter((e) => /sver|resolve|import/i.test(e)),
+						),
 				);
 			} finally {
 				server.close();

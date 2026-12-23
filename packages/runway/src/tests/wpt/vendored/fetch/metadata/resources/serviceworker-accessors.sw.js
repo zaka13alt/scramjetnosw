@@ -11,6 +11,6 @@ addEventListener("fetch", (event) => {
 				site: event.request.headers.get("sec-fetch-site"),
 				user: event.request.headers.get("sec-fetch-user"),
 			});
-		})()
+		})(),
 	);
 });

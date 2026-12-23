@@ -28,7 +28,7 @@ export class CatchEscapedLinksPlugin extends ManagedPlugin {
 					]),
 				};
 			},
-			{ after: ["scramjet-http-cache"] }
+			{ after: ["scramjet-http-cache"] },
 		);
 	}
 }

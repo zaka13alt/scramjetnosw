@@ -55,7 +55,7 @@ export async function ensureInstalled(root: string): Promise<boolean> {
 
 	if (!which("pnpm")) {
 		throw new CvError(
-			"pnpm is required: run `corepack enable` (bundled with node) or `npm i -g pnpm`"
+			"pnpm is required: run `corepack enable` (bundled with node) or `npm i -g pnpm`",
 		);
 	}
 	log.info(`${c.magenta("pnpm install")} ${c.dim(`(${reason})`)}`);

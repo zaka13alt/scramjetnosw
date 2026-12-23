@@ -60,7 +60,7 @@ export default [
 					res.end(
 						`window.F = {\n${Object.entries(SRC)
 							.map(([k, v]) => `${k}: ${v}`)
-							.join(",\n")},\nw: () => postMessage(location.protocol)\n};`
+							.join(",\n")},\nw: () => postMessage(location.protocol)\n};`,
 					);
 				} else {
 					res.writeHead(404);

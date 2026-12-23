@@ -88,7 +88,7 @@ export default [
 						"Content-Type": "text/html",
 					});
 					res.end(
-						`<!doctype html><script>parent.postMessage({ frame: true, cookie: document.cookie, ls: localStorage.getItem("pkce") }, "*");</script>`
+						`<!doctype html><script>parent.postMessage({ frame: true, cookie: document.cookie, ls: localStorage.getItem("pkce") }, "*");</script>`,
 					);
 					return;
 				}

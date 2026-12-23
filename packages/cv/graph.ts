@@ -96,7 +96,7 @@ export class Runner {
 						node.id,
 						this.execute(node)
 							.then(() => ({ id: node.id }))
-							.catch((err) => ({ id: node.id, err }))
+							.catch((err) => ({ id: node.id, err })),
 					);
 					if (exclusive) break;
 				}
@@ -134,7 +134,7 @@ export class Runner {
 				});
 			}),
 			output: makeSh((cmd, args, opts) =>
-				output(cmd, args, { cwd: node.dir, ...opts })
+				output(cmd, args, { cwd: node.dir, ...opts }),
 			),
 			log: (msg) => log.task(node.id, msg),
 			warn: (msg) => log.task(node.id, c.yellow(msg)),
@@ -147,7 +147,7 @@ export class Runner {
 
 	private async outputsManifest(
 		node: TaskNode,
-		strict: boolean
+		strict: boolean,
 	): Promise<Manifest> {
 		const all: Manifest = {};
 		for (const glob of node.def.outputs ?? []) {
@@ -158,11 +158,11 @@ export class Runner {
 				if (this.isPrebuilt(node)) {
 					log.task(
 						node.id,
-						c.yellow(`prebuilt, but nothing matched declared output "${glob}"`)
+						c.yellow(`prebuilt, but nothing matched declared output "${glob}"`),
 					);
 				} else if (strict) {
 					throw new CvError(
-						`${node.id} declared output "${glob}" but nothing matched it`
+						`${node.id} declared output "${glob}" but nothing matched it`,
 					);
 				}
 			}
@@ -177,10 +177,10 @@ export class Runner {
 		if (this.identities.has(id)) return;
 		const deps = depsOf(this.loaded, node);
 		const depIds = Object.fromEntries(
-			deps.map((d) => [d, this.identities.get(d) ?? "unknown"])
+			deps.map((d) => [d, this.identities.get(d) ?? "unknown"]),
 		);
 		const env = Object.fromEntries(
-			(def.env ?? []).map((k) => [k, process.env[k]])
+			(def.env ?? []).map((k) => [k, process.env[k]]),
 		);
 
 		if (this.isPrebuilt(node)) {
@@ -233,7 +233,7 @@ export class Runner {
 		log.task(
 			id,
 			c.bold(def.persistent ? "starting" : "running") +
-				(def.desc ? c.dim(`  ${def.desc}`) : "")
+				(def.desc ? c.dim(`  ${def.desc}`) : ""),
 		);
 		try {
 			await def.run(this.context(node));
@@ -261,7 +261,7 @@ export class Runner {
 
 function envDiff(
 	a: Record<string, string | undefined>,
-	b: Record<string, string | undefined>
+	b: Record<string, string | undefined>,
 ): string | null {
 	for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
 		if (a[k] !== b[k])
@@ -272,7 +272,7 @@ function envDiff(
 
 function depsDiff(
 	a: Record<string, string>,
-	b: Record<string, string>
+	b: Record<string, string>,
 ): string | null {
 	for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
 		if (a[k] !== b[k]) return `dependency ${k} was rebuilt`;

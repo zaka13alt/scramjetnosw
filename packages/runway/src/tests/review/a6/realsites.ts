@@ -42,7 +42,7 @@ const recaptcha = playwrightTest({
 			.count();
 		if (checked !== "true" && bframeVisible === 0)
 			throw new Error(
-				"no reaction to click; errs=" + errs.slice(0, 5).join(" | ")
+				"no reaction to click; errs=" + errs.slice(0, 5).join(" | "),
 			);
 	},
 });
@@ -58,7 +58,7 @@ const ytpw = playwrightTest({
 				errs.push(m.type() + " " + m.text().slice(0, 200));
 		});
 		await navigate(
-			"https://www.w3schools.com/html/tryit.asp?filename=tryhtml_youtubeiframe"
+			"https://www.w3schools.com/html/tryit.asp?filename=tryhtml_youtubeiframe",
 		);
 		await page.waitForTimeout(1000);
 		const log = await frame.locator("body").evaluate(async () => {

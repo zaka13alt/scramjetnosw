@@ -414,7 +414,7 @@ export default [
 					JSON.stringify({
 						origin: req.headers.origin,
 						cookie: req.headers.cookie,
-					})
+					}),
 				);
 			});
 		},
@@ -636,7 +636,7 @@ export default [
 		async start(server) {
 			const wss = new WebSocketServer({ server });
 			wss.on("connection", (socket) =>
-				setTimeout(() => socket.terminate(), 50)
+				setTimeout(() => socket.terminate(), 50),
 			);
 		},
 	}),
@@ -832,7 +832,7 @@ export default [
 						protocol: req.headers["sec-websocket-protocol"],
 						ua: req.headers["user-agent"],
 						cookie: req.headers.cookie,
-					})
+					}),
 				);
 			});
 		},

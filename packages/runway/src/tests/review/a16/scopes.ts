@@ -4,7 +4,7 @@ import { site } from "./lib.ts";
 // a map whose only entries are under a root scope ("./" or "/"), which is what
 // @jspm/generator emits for a page's own local dependencies
 const scopePage = (
-	scope: string
+	scope: string,
 ) => `<!doctype html><html><head><script type="importmap">${JSON.stringify({
 	imports: {
 		app: "./src/app.js",
@@ -71,7 +71,7 @@ const xoScope = (name: string, scope: string) =>
 									sver: `http://127.0.0.1:${port}/vendor/sver.js`,
 								},
 							},
-						}
+						},
 					)}</script></head><body>
 <script type="module">
 import { v } from "app";
@@ -88,7 +88,7 @@ runTest(async () => { for (let i = 0; i < 60 && !window.__v; i++) await new Prom
 	});
 tests.push(
 	xoScope("rv16-root-scope-xo-dot", "./"),
-	xoScope("rv16-root-scope-xo-slash", "/")
+	xoScope("rv16-root-scope-xo-slash", "/"),
 );
 
 export default tests;

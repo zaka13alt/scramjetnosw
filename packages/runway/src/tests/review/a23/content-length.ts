@@ -33,7 +33,7 @@ export default [
 					res.end("ok");
 					if (req.url === "/form") {
 						const bad = Object.entries(seen).filter(([, v]) =>
-							v.startsWith("cl=none")
+							v.startsWith("cl=none"),
 						);
 						if (bad.length) fail("no Content-Length: " + JSON.stringify(seen));
 						else pass(JSON.stringify(seen));

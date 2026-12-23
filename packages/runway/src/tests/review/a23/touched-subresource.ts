@@ -74,8 +74,8 @@ function start() {
 			r({
 				server,
 				log,
-			})
-		)
+			}),
+		),
 	);
 }
 
@@ -88,7 +88,7 @@ const mk = (name: string, path: string) =>
 			const onResp = (r: any) => {
 				if (/s\.js|i\.png/.test(decodeURIComponent(r.url())))
 					statuses.push(
-						`${r.status()} sw=${r.fromServiceWorker()} ${decodeURIComponent(r.url()).slice(-40)}`
+						`${r.status()} sw=${r.fromServiceWorker()} ${decodeURIComponent(r.url()).slice(-40)}`,
 					);
 			};
 			page.on("response", onResp);
@@ -100,7 +100,7 @@ const mk = (name: string, path: string) =>
 					.evaluate(() => document.title);
 				if (title !== "script-ran")
 					throw new Error(
-						`child script never ran; responses: ${statuses.join(" | ")}; origin saw: ${log.join(",")}`
+						`child script never ran; responses: ${statuses.join(" | ")}; origin saw: ${log.join(",")}`,
 					);
 			} finally {
 				page.off("response", onResp);

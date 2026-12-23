@@ -19,19 +19,19 @@ export default [
 	basicTest({
 		name: "rv22-hashtrav-push-push",
 		js: body(
-			`history.pushState(null, "", "#a"); history.pushState(null, "", "#b");`
+			`history.pushState(null, "", "#a"); history.pushState(null, "", "#b");`,
 		),
 	}),
 	basicTest({
 		name: "rv22-hashtrav-hash-push",
 		js: body(
-			`location.hash = "a"; await new Promise(r => setTimeout(r, 100)); history.pushState(null, "", "#b");`
+			`location.hash = "a"; await new Promise(r => setTimeout(r, 100)); history.pushState(null, "", "#b");`,
 		),
 	}),
 	basicTest({
 		name: "rv22-hashtrav-control-hash-hash",
 		js: body(
-			`location.hash = "a"; await new Promise(r => setTimeout(r, 100)); location.hash = "b";`
+			`location.hash = "a"; await new Promise(r => setTimeout(r, 100)); location.hash = "b";`,
 		),
 	}),
 ];

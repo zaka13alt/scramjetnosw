@@ -39,7 +39,7 @@ const BODY_SOURCE = `function bodyOf(path) {
 }`;
 
 const bodyOf: (path: string) => string | null = new Function(
-	`${BODY_SOURCE}; return bodyOf;`
+	`${BODY_SOURCE}; return bodyOf;`,
 )();
 
 const TYPES: Record<string, string> = {
@@ -63,7 +63,7 @@ const WRONG = `sha384-${Buffer.alloc(48).toString("base64")}`;
 function fill(text: string, port: number): string {
 	return text
 		.replace(/@@(sha256|sha384|sha512):([^@]+)@@/g, (_, alg, path) =>
-			digest(alg, bodyOf(path)!)
+			digest(alg, bodyOf(path)!),
 		)
 		.replace(/@@wrong@@/g, WRONG)
 		.replace(/@@xo@@/g, `http://127.0.0.1:${port}`);
@@ -129,7 +129,7 @@ function sriTest(props: {
 				if (props.route && props.route(req, res, port)) return;
 				const test = fill(
 					`runTest(async () => {\n${PRELUDE}\n${props.js}\n}, true);`,
-					port
+					port,
 				);
 				if (path === "/") {
 					const own = props.testIntegrity
@@ -146,8 +146,8 @@ function sriTest(props: {
 					res.end(
 						fill(
 							`<!doctype html><html><head>${props.head ?? ""}</head><body>${props.body ?? ""}<script src="/__test.js"${own}></script></body></html>`,
-							port
-						)
+							port,
+						),
 					);
 				} else if (path === "/__test.js") {
 					res.writeHead(200, {

@@ -50,7 +50,7 @@ export default [
 					"TOUCHED " +
 						JSON.stringify(res, null, 1) +
 						"\nERRS " +
-						JSON.stringify(errs)
+						JSON.stringify(errs),
 				);
 			} finally {
 				sa.closeAllConnections();

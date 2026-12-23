@@ -25,7 +25,7 @@ export default [
 						"Content-Type": "text/javascript",
 					});
 					res.end(
-						`postMessage({ server: ${JSON.stringify(req.url)}, href: location.href, search: location.search, path: location.pathname });`
+						`postMessage({ server: ${JSON.stringify(req.url)}, href: location.href, search: location.search, path: location.pathname });`,
 					);
 					return;
 				}

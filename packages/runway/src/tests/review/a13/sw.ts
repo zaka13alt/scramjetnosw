@@ -9,7 +9,7 @@ const PNG =
 function page(
 	name: string,
 	html: string,
-	extra: Record<string, [string, string]> = {}
+	extra: Record<string, [string, string]> = {},
 ) {
 	const t = serverTest({
 		name,
@@ -68,7 +68,7 @@ runTest(async () => {
 	document.body.click();
 	assertConsistent("body-onclick-ran", T(() => window.BC));
 }, true);
-</script></body></html>`
+</script></body></html>`,
 	),
 
 	page(
@@ -112,6 +112,6 @@ runTest(async () => {
 </script></body></html>`,
 		{
 			"/deferred.css": ["text/css", "#probe { color: rgb(1, 2, 3) }"],
-		}
+		},
 	),
 ];

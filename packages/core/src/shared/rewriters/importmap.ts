@@ -96,7 +96,7 @@ function rewriteModuleURL(
 	url: string,
 	form: URLForm,
 	context: ScramjetContext,
-	meta: URLMeta
+	meta: URLMeta,
 ): string {
 	if (form === "exact") {
 		return rewriteUrl(url, context, meta, { isModule: true });
@@ -131,7 +131,7 @@ export function prefixImportURL(
 	address: _URL,
 	rest: string,
 	context: ScramjetContext,
-	meta: URLMeta
+	meta: URLMeta,
 ): string {
 	return new _URL(rest, rewriteModuleURL(address.href, "prefix", context, meta))
 		.href;
@@ -145,7 +145,7 @@ export function prefixImportURL(
 function rewriteSpecifierMap(
 	map: SpecifierMap,
 	context: ScramjetContext,
-	meta: URLMeta
+	meta: URLMeta,
 ): SpecifierMap {
 	const out: SpecifierMap = {};
 	const keys = Object_keys(map);
@@ -185,7 +185,7 @@ function isOriginRootScope(prefix: string, meta: URLMeta): boolean {
 export function rewriteImportMap(
 	json: string,
 	context: ScramjetContext,
-	meta: URLMeta
+	meta: URLMeta,
 ): string {
 	const map = JSON_parse(json);
 	if (!isValidImportMap(map)) return json;
@@ -208,7 +208,7 @@ export function rewriteImportMap(
 						prefix,
 						String_endsWith(prefix, "/") ? "scope" : "exact",
 						context,
-						meta
+						meta,
 					);
 			const entries = rewriteSpecifierMap(map.scopes[prefix], context, meta);
 			// "./" and "/" are the same scope
@@ -286,7 +286,7 @@ function sortDescending<T>(items: T[], key: (item: T) => string): T[] {
 function normalizeSpecifierMap(
 	map: Record<string, unknown>,
 	base: string | _URL,
-	into: NormalizedSpecifierMap
+	into: NormalizedSpecifierMap,
 ) {
 	const keys = Object_keys(map);
 	for (let i = 0; i < keys.length; i++) {
@@ -323,7 +323,7 @@ function normalizeSpecifierMap(
  */
 export function parseImportMaps(
 	sources: string[],
-	base: string | _URL
+	base: string | _URL,
 ): ImportMapState {
 	const state: ImportMapState = { imports: [], scopes: [] };
 
@@ -377,7 +377,7 @@ export function parseImportMaps(
 function matchSpecifierMap(
 	normalized: string,
 	asURL: _URL | null,
-	map: NormalizedSpecifierMap
+	map: NormalizedSpecifierMap,
 ): ImportMapResolution {
 	for (let i = 0; i < map.length; i++) {
 		const { key, address } = map[i];
@@ -417,7 +417,7 @@ function matchSpecifierMap(
 export function resolveWithImportMaps(
 	state: ImportMapState,
 	specifier: string,
-	referrer: string
+	referrer: string,
 ): ImportMapResolution {
 	const asURL = urlLike(specifier, referrer);
 	const normalized = asURL ? asURL.href : specifier;

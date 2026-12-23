@@ -40,29 +40,29 @@ export default [
 	mk(
 		"static",
 		`{"imports": {"lib": "/lib.js"}}`,
-		`const m = await import("/static.js"); assertEqual(m.st, "static:lib1");`
+		`const m = await import("/static.js"); assertEqual(m.st, "static:lib1");`,
 	),
 	mk(
 		"dynamic-bare",
 		`{"imports": {"lib": "/lib.js"}}`,
-		`const m = await import("lib"); assertEqual(m.v, "lib1");`
+		`const m = await import("lib"); assertEqual(m.v, "lib1");`,
 	),
 	mk(
 		"dynamic-absolute-map",
 		`{"imports": {"lib": "http://localhost:" + 0 + "/nope"}}`.replace(
 			`"http://localhost:" + 0 + "/nope"`,
-			`"./lib.js"`
+			`"./lib.js"`,
 		),
-		`const m = await import("lib"); assertEqual(m.v, "lib1");`
+		`const m = await import("lib"); assertEqual(m.v, "lib1");`,
 	),
 	mk(
 		"prefix",
 		`{"imports": {"pkg/": "/pkg/"}}`,
-		`const m = await import("pkg/w.js"); assertEqual(m.w, "w");`
+		`const m = await import("pkg/w.js"); assertEqual(m.w, "w");`,
 	),
 	mk(
 		"scopes",
 		`{"imports": {"lib": "/lib.js"}, "scopes": {"/scoped/": {"lib": "/lib2.js"}}}`,
-		`const m = await import("/scoped/s.js"); assertEqual(m.s, "scoped:lib2");`
+		`const m = await import("/scoped/s.js"); assertEqual(m.s, "scoped:lib2");`,
 	),
 ];

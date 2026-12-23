@@ -18,19 +18,19 @@ export default [
 		"async",
 		"Object.getPrototypeOf(async function(){}).constructor",
 		"return a + b",
-		"f(1, 2)"
+		"f(1, 2)",
 	),
 	ctor(
 		"generator",
 		"Object.getPrototypeOf(function*(){}).constructor",
 		"yield a + b",
-		"f(1, 2).next().value"
+		"f(1, 2).next().value",
 	),
 	ctor(
 		"asyncgenerator",
 		"Object.getPrototypeOf(async function*(){}).constructor",
 		"yield a + b",
-		"f(1, 2).next().then((r) => r.value)"
+		"f(1, 2).next().then((r) => r.value)",
 	),
 	basicTest({
 		name: "rv0-fnctor-async-rewrites-globals",

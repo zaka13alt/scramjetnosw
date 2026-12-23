@@ -16,7 +16,7 @@ export default [
 				if (req.url === "/inner-frame") return res.end(inner("frame"));
 				if (req.url === "/frameset")
 					return res.end(
-						`<!doctype html><frameset cols="50%,50%"><frame src="/inner-frame"><frame src="about:blank"></frameset>`
+						`<!doctype html><frameset cols="50%,50%"><frame src="/inner-frame"><frame src="about:blank"></frameset>`,
 					);
 				res.end(`<!doctype html><body>
 <object data="/inner-object" type="text/html" width=10 height=10></object>

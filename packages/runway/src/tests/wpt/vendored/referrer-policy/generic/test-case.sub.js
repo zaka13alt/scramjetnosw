@@ -29,7 +29,7 @@ function invokeScenario(scenario) {
 	const urls = getRequestURLs(
 		scenario.subresource,
 		scenario.origin,
-		scenario.redirection
+		scenario.redirection,
 	);
 	/** @type {Subresource} */
 	const subresource = {
@@ -86,7 +86,7 @@ function checkResult(scenario, expectation, result) {
 	assert_in_array(
 		result.headers.referer,
 		possibleReferrerUrls,
-		"HTTP Referer header"
+		"HTTP Referer header",
 	);
 }
 
@@ -98,7 +98,7 @@ function runLengthTest(scenario, urlLength, expectation, testDescription) {
 	history.replaceState(
 		null,
 		null,
-		"A".repeat(urlLength - location.href.length)
+		"A".repeat(urlLength - location.href.length),
 	);
 
 	promise_test((t) => {
@@ -107,7 +107,7 @@ function runLengthTest(scenario, urlLength, expectation, testDescription) {
 		assert_equals(scenario.source_context_list.length, 0);
 
 		return invokeScenario(scenario).then((result) =>
-			checkResult(scenario, expectation, result)
+			checkResult(scenario, expectation, result),
 		);
 	}, testDescription);
 }
@@ -130,7 +130,7 @@ function TestCase(scenarios, sanityChecker) {
 
 		promise_test((_) => {
 			return invokeScenario(scenario).then((result) =>
-				checkResult(scenario, scenario.expectation, result)
+				checkResult(scenario, scenario.expectation, result),
 			);
 		}, scenario.test_description);
 	}

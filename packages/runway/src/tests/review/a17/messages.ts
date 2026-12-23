@@ -56,7 +56,7 @@ function server(serverObj: any) {
 				"content-type": "text/javascript",
 			});
 			res.end(
-				`registerProcessor("rvp", class extends AudioWorkletProcessor { constructor() { super(); this.port.onmessage = (e) => this.port.postMessage({ back: e.data, keys: e.data && typeof e.data === "object" ? Object.keys(e.data).join() : "" }); } process() { return true; } });`
+				`registerProcessor("rvp", class extends AudioWorkletProcessor { constructor() { super(); this.port.onmessage = (e) => this.port.postMessage({ back: e.data, keys: e.data && typeof e.data === "object" ? Object.keys(e.data).join() : "" }); } process() { return true; } });`,
 			);
 			return;
 		}
@@ -65,7 +65,7 @@ function server(serverObj: any) {
 				"content-type": "text/javascript",
 			});
 			res.end(
-				`onconnect = (e) => { const p = e.ports[0]; p.onmessage = (m) => p.postMessage({ back: m.data, keys: m.data && typeof m.data === "object" ? Object.keys(m.data).join() : "" }); };`
+				`onconnect = (e) => { const p = e.ports[0]; p.onmessage = (m) => p.postMessage({ back: m.data, keys: m.data && typeof m.data === "object" ? Object.keys(m.data).join() : "" }); };`,
 			);
 			return;
 		}
@@ -74,7 +74,7 @@ function server(serverObj: any) {
 				"content-type": "text/javascript",
 			});
 			res.end(
-				`onmessage = (e) => { if (e.ports.length) { const p = e.ports[0]; p.onmessage = (m) => p.postMessage({ back: m.data, keys: m.data && typeof m.data === "object" ? Object.keys(m.data).join() : "" }); p.postMessage("hi-from-worker"); return; } postMessage({ back: e.data, keys: e.data && typeof e.data === "object" ? Object.keys(e.data).join() : "" }); };`
+				`onmessage = (e) => { if (e.ports.length) { const p = e.ports[0]; p.onmessage = (m) => p.postMessage({ back: m.data, keys: m.data && typeof m.data === "object" ? Object.keys(m.data).join() : "" }); p.postMessage("hi-from-worker"); return; } postMessage({ back: e.data, keys: e.data && typeof e.data === "object" ? Object.keys(e.data).join() : "" }); };`,
 			);
 			return;
 		}
@@ -94,7 +94,7 @@ function server(serverObj: any) {
 						.toString()
 						.replace(/-{2,}[-\w]+/g, "B")
 						.slice(0, 100),
-				})
+				}),
 			);
 		});
 	});

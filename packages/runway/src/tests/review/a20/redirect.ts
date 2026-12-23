@@ -42,11 +42,11 @@ export default [
 				}
 				if (p === "/v2/w.js")
 					return js(
-						`fetch("rel.txt").then((r) => r.text()).then((t) => { importScripts("lib.js"); postMessage([location.href, t, self.libwhere]); }, (e) => postMessage("fetch failed " + e));`
+						`fetch("rel.txt").then((r) => r.text()).then((t) => { importScripts("lib.js"); postMessage([location.href, t, self.libwhere]); }, (e) => postMessage("fetch failed " + e));`,
 					);
 				if (p === "/v2/s.js")
 					return js(
-						`onconnect = (e) => fetch("rel.txt").then((r) => r.text()).then((t) => e.ports[0].postMessage([location.href, t]));`
+						`onconnect = (e) => fetch("rel.txt").then((r) => r.text()).then((t) => e.ports[0].postMessage([location.href, t]));`,
 					);
 				if (p === "/v2/rel.txt") {
 					res.writeHead(200);
@@ -62,7 +62,7 @@ export default [
 				if (p === "/old/lib.js") return js(`self.libwhere = "old";`);
 				if (p === "/v2/imp.js")
 					return js(
-						`importScripts("/moved.js"); postMessage([self.moved, self.movedHref]);`
+						`importScripts("/moved.js"); postMessage([self.moved, self.movedHref]);`,
 					);
 				if (p === "/moved.js") {
 					res.writeHead(301, {
@@ -73,7 +73,7 @@ export default [
 				}
 				if (p === "/v3/moved.js")
 					return js(
-						`self.moved = "v3"; try { null.x } catch (e) { self.movedHref = /v3\/moved\.js/.test(e.stack); }`
+						`self.moved = "v3"; try { null.x } catch (e) { self.movedHref = /v3\/moved\.js/.test(e.stack); }`,
 					);
 				res.writeHead(404);
 				res.end();

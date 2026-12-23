@@ -19,7 +19,7 @@ export default [
 		const r = await Promise.race([w.fetch("/text"), new Promise((_, rej) => setTimeout(() => rej(new Error("iframe fetch hung")), 5000))]);
 		assertEqual(r.url, location.origin + "/text", "iframe fetch url");
 		assertEqual(r.headers.get("x-custom"), "abc", "iframe headers");
-	`
+	`,
 	),
 	t(
 		"rv4-c-iframe-fetch-call",
@@ -27,7 +27,7 @@ export default [
 			`
 		const r2 = await Promise.race([fetch.call(w, "/text"), new Promise((_, rej) => setTimeout(() => rej(new Error("hung")), 5000))]);
 		assert(r2.ok, "cross-realm this");
-	`
+	`,
 	),
 	t(
 		"rv4-c-iframe-request",
@@ -38,7 +38,7 @@ export default [
 		const r3 = await Promise.race([fetch(req), new Promise((_, rej) => setTimeout(() => rej(new Error("hung")), 5000))]);
 		assert(r3.ok, "fetch foreign Request");
 		assertEqual(r3.url, location.origin + "/echo?x", "foreign request url");
-	`
+	`,
 	),
 	t(
 		"rv4-c-srcdoc-fetch",
@@ -51,7 +51,7 @@ export default [
 		const r = await Promise.race([w.fetch("/text"), new Promise((_, rej) => setTimeout(() => rej(new Error("hung")), 5000))]);
 		assertEqual(await r.text(), "hello", "srcdoc fetch");
 		assertEqual(r.headers.get("x-custom"), "abc", "hdr");
-	`
+	`,
 	),
 	t(
 		"rv4-c-aboutblank-fetch",
@@ -70,6 +70,6 @@ export default [
 		assertEqual(x.responseURL, location.origin + "/text", "xhr url");
 		w.document.cookie = "fr=1";
 		assert(document.cookie.includes("fr=1"), "about:blank cookie shared: " + document.cookie);
-	`
+	`,
 	),
 ];

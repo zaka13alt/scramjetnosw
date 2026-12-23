@@ -30,10 +30,10 @@ export default sites.map(([name, url]) =>
 										.map((a: any) =>
 											a
 												.evaluate((v: any) =>
-													v && v.stack ? v.stack : String(v)
+													v && v.stack ? v.stack : String(v),
 												)
-												.catch(() => "?")
-										)
+												.catch(() => "?"),
+										),
 								)
 							).join(" | ");
 						} catch {}
@@ -45,7 +45,7 @@ export default sites.map(([name, url]) =>
 								" ARGS " +
 								args.slice(0, 1500) +
 								" LOC " +
-								JSON.stringify(m.location())
+								JSON.stringify(m.location()),
 						);
 					}
 				};
@@ -62,7 +62,7 @@ export default sites.map(([name, url]) =>
 								" " +
 								ct +
 								" " +
-								r.url().slice(0, 300)
+								r.url().slice(0, 300),
 						);
 				};
 				page.on("pageerror", onErr);
@@ -86,8 +86,8 @@ export default sites.map(([name, url]) =>
 									out: out.slice(0, 40),
 								},
 								null,
-								1
-							)
+								1,
+							),
 					);
 				} finally {
 					page.off("pageerror", onErr);
@@ -99,6 +99,6 @@ export default sites.map(([name, url]) =>
 		{
 			timeoutMs: 90000,
 			reloadHarness: true,
-		}
-	)
+		},
+	),
 );

@@ -10,7 +10,7 @@ export default [
 				if (req.url === "/w.js") {
 					res.writeHead(200, { "Content-Type": "text/javascript" });
 					res.end(
-						`if (self.postMessage) postMessage("w:" + typeof fetch); self.onconnect = (e) => e.ports[0].postMessage("sw");`
+						`if (self.postMessage) postMessage("w:" + typeof fetch); self.onconnect = (e) => e.ports[0].postMessage("sw");`,
 					);
 					return;
 				}

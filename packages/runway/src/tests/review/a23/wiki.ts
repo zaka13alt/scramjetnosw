@@ -26,20 +26,20 @@ const mk = (name: string, how: "navigate" | "click" | "reload") =>
 						.evaluate(() =>
 							(
 								document.querySelector(
-									"#mw-content-text p a[href*='/wiki/']"
+									"#mw-content-text p a[href*='/wiki/']",
 								) as HTMLAnchorElement
-							).click()
+							).click(),
 						);
 				await sleep(8000);
 				const store = await frame.locator("body").evaluate(() => {
 					const k = Object.keys(localStorage).filter((x) =>
-						/ModuleStore/.test(x)
+						/ModuleStore/.test(x),
 					);
 					return k.map((x) => x + ":" + (localStorage.getItem(x)?.length ?? 0));
 				});
 				if (errs.length)
 					throw new Error(
-						`first load ${first} errors, after ${how} ${errs.length - first}: ${[...new Set(errs)].slice(0, 4).join(" | ")}; store=${store}`
+						`first load ${first} errors, after ${how} ${errs.length - first}: ${[...new Set(errs)].slice(0, 4).join(" | ")}; store=${store}`,
 					);
 			} finally {
 				page.off("pageerror", on);

@@ -20,7 +20,7 @@ export default [
 		assert(!d.err, "err: " + d.err);
 		assertEqual(d.txt, "wk", "blob roundtrip in worker");
 		assert(d.u.startsWith("blob:" + location.origin), "origin " + d.u);
-	`
+	`,
 	),
 	t(
 		"rv4-m-sharedworker-blob",
@@ -30,6 +30,6 @@ export default [
 		const d = await new Promise((res, rej) => { w.port.onmessage = (e) => res(e.data); w.onerror = (e) => rej(new Error("worker error")); setTimeout(() => rej(new Error("timeout")), 5000); });
 		assert(!d.err, "err: " + d.err);
 		assertEqual(d.txt, "wk", "blob roundtrip in sharedworker");
-	`
+	`,
 	),
 ];

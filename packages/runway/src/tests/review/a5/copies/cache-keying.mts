@@ -194,7 +194,7 @@ export default [
 			const c = await caches.open("ck-206");
 			try { await c.put("/p", new Response("x", { status: 206 })); return "no throw"; }
 			finally { await caches.delete("ck-206"); }
-		})()`
+		})()`,
 	),
 	differential(
 		"put-vary-star-rejects",
@@ -202,7 +202,7 @@ export default [
 			const c = await caches.open("ck-varystar");
 			try { await c.put("/p", new Response("x", { headers: { Vary: "*" } })); return "no throw"; }
 			finally { await caches.delete("ck-varystar"); }
-		})()`
+		})()`,
 	),
 	differential(
 		"put-non-get-rejects",
@@ -210,7 +210,7 @@ export default [
 			const c = await caches.open("ck-post");
 			try { await c.put(new Request("/p", { method: "POST", body: "b" }), new Response("x")); return "no throw"; }
 			finally { await caches.delete("ck-post"); }
-		})()`
+		})()`,
 	),
 	differential(
 		"put-used-body-rejects",
@@ -222,7 +222,7 @@ export default [
 				await c.put("/p", r);
 				return "no throw";
 			} finally { await caches.delete("ck-used"); }
-		})()`
+		})()`,
 	),
 	differential(
 		"put-non-http-scheme-rejects",
@@ -230,7 +230,7 @@ export default [
 			const c = await caches.open("ck-scheme");
 			try { await c.put("data:text/plain,x", new Response("x")); return "no throw"; }
 			finally { await caches.delete("ck-scheme"); }
-		})()`
+		})()`,
 	),
 
 	basicTest({
@@ -504,12 +504,12 @@ export default [
 
 	differential(
 		"caches-match-unknown-cachename",
-		`caches.match("/x", { cacheName: "definitely-not-open" })`
+		`caches.match("/x", { cacheName: "definitely-not-open" })`,
 	),
 	differential("caches-open-empty-name", `caches.open("").then(() => "ok")`),
 	differential(
 		"caches-match-options-not-a-dictionary",
-		`caches.match("/x", 5)`
+		`caches.match("/x", 5)`,
 	),
 	differential("caches-delete-unknown", `caches.delete("definitely-not-open")`),
 

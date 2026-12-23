@@ -11,7 +11,7 @@ const deps = {
 const lit = "https://ga.jspm.io/npm:lit@3.1.0/index.js";
 
 const litPage = (
-	map: object
+	map: object,
 ) => `<!doctype html><html><head><script type="importmap">${JSON.stringify(map)}</script></head><body><x-el></x-el>
 <script type="module">
 window.__err = [];
@@ -27,7 +27,7 @@ runTest(async () => {
 
 // static-import variant, so #7 (import() of a parser-map specifier) is not in the way
 const litStaticPage = (
-	map: object
+	map: object,
 ) => `<!doctype html><html><head><script type="importmap">${JSON.stringify(map)}</script></head><body><x-el></x-el>
 <script type="module">
 import { LitElement, html } from "lit";

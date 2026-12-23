@@ -28,7 +28,7 @@ export default Object.entries(SHAPES).map(([k, pre]) =>
 					});
 					res.end(
 						pre +
-							`<div>x</div><script>runTest(async () => { assertConsistent("compatMode", document.compatMode); }, true);</script>`
+							`<div>x</div><script>runTest(async () => { assertConsistent("compatMode", document.compatMode); }, true);</script>`,
 					);
 				} else {
 					res.writeHead(404);
@@ -36,5 +36,5 @@ export default Object.entries(SHAPES).map(([k, pre]) =>
 				}
 			});
 		},
-	})
+	}),
 );

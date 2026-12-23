@@ -153,7 +153,7 @@ const urlSweep = (name: string, value: string) =>
 				];
 			}
 			return out;
-		`
+		`,
 	);
 
 export default [
@@ -183,7 +183,7 @@ export default [
 			a.setAttribute("href", "https://example.test/1");
 			a.setAttribute("href", "");
 			return { img: [probe(img, "src"), state(img)], a: [probe(a, "href"), state(a)] };
-		`
+		`,
 	),
 
 	// the IDL attributes read the page's value back, resolved
@@ -210,7 +210,7 @@ export default [
 				poster: video.poster,
 				object: object.data,
 			};
-		`
+		`,
 	),
 
 	// --- stripped and blanked attributes ------------------------------------
@@ -224,7 +224,7 @@ export default [
 				out[el.namespaceURI + " " + el.localName] = [probe(el, "nonce"), state(el), el.nonce];
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"integrity-blanked",
@@ -236,7 +236,7 @@ export default [
 				out[tag] = [probe(el, "integrity"), state(el), el.integrity === undefined ? "none" : el.integrity];
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"iframe-stripped-attributes",
@@ -253,7 +253,7 @@ export default [
 				state: state(f),
 				idl: [f.sandbox.value, f.csp, f.credentialless],
 			};
-		`
+		`,
 	),
 	// the same names on an element the rules do not cover are ordinary
 	differential(
@@ -266,7 +266,7 @@ export default [
 			d.setAttribute("srcdoc", "<p>");
 			d.setAttribute("target", "_top");
 			return state(d);
-		`
+		`,
 	),
 	differential(
 		"srcdoc",
@@ -277,7 +277,7 @@ export default [
 			const before = [probe(f, "srcdoc"), state(f), f.srcdoc];
 			f.setAttribute("srcdoc", "");
 			return { before, empty: [probe(f, "srcdoc"), f.srcdoc] };
-		`
+		`,
 	),
 	differential(
 		"target",
@@ -294,7 +294,7 @@ export default [
 			s.setAttribute("target", "_top");
 			out.svg = [s.getAttribute("target"), s.target.baseVal, s.outerHTML];
 			return out;
-		`
+		`,
 	),
 	differential(
 		"meta-refresh-orders",
@@ -324,7 +324,7 @@ export default [
 				out["refresh " + v] = [d.getAttribute("content"), d.content];
 			}
 			return out;
-		`
+		`,
 	),
 
 	// --- names: case folding ------------------------------------------------
@@ -344,7 +344,7 @@ export default [
 			img.removeAttribute("NoNcE");
 			out.nonceRemoved = [probe(img, "nonce"), img.nonce, state(img)];
 			return out;
-		`
+		`,
 	),
 	differential(
 		"svg-case-preserved",
@@ -361,7 +361,7 @@ export default [
 				a: [probe(a, "HREF"), probe(a, "href"), state(a), a.href.baseVal],
 				use: [probe(use, "Href"), probe(use, "href"), state(use)],
 			};
-		`
+		`,
 	),
 	// the NS methods never fold case, and a namespace-less lookup is by
 	// *local* name, exactly
@@ -386,7 +386,7 @@ export default [
 			out.removeNamedNS = attempt(() => d.attributes.removeNamedItemNS(null, "ID").name);
 			out.after = state(d);
 			return out;
-		`
+		`,
 	),
 	// setAttributeNS never lowercases: "SRC" on an img is not its src
 	differential(
@@ -400,7 +400,7 @@ export default [
 			img.removeAttributeNS(null, "SRC");
 			out.removed = [probe(img, "src"), state(img)];
 			return out;
-		`
+		`,
 	),
 	// a namespace-less lookup must not match a prefixed attribute by its
 	// qualified name
@@ -422,7 +422,7 @@ export default [
 				};
 			}
 			return out;
-		`
+		`,
 	),
 	// a foreign-namespace attribute that happens to be called `src` is not the
 	// img's src, and must not stand in for it
@@ -445,7 +445,7 @@ export default [
 			img.setAttributeNS("urn:x", "q:src", "foreign2.png");
 			out.prefixed = [probe(img, "src"), probe(img, "q:src"), state(img)];
 			return out;
-		`
+		`,
 	),
 
 	// --- the NS variants ----------------------------------------------------
@@ -470,7 +470,7 @@ export default [
 				}
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"xlink-and-plain-href-together",
@@ -489,7 +489,7 @@ export default [
 			use.removeAttribute("xlink:href");
 			out.allRemoved = [state(use), use.href.baseVal];
 			return out;
-		`
+		`,
 	),
 	differential(
 		"setattributens-errors",
@@ -523,7 +523,7 @@ export default [
 				}
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"attr-prefix-and-localname",
@@ -541,7 +541,7 @@ export default [
 				img: Array.from(img.attributes, attrInfo),
 				html: [use.outerHTML, img.outerHTML],
 			};
-		`
+		`,
 	),
 	differential(
 		"removeattributens-variants",
@@ -560,7 +560,7 @@ export default [
 				out[ns + " " + name] = [r, state(el)];
 			}
 			return out;
-		`
+		`,
 	),
 
 	// --- invalid names ------------------------------------------------------
@@ -589,7 +589,7 @@ export default [
 				}
 			}
 			return out;
-		`
+		`,
 	),
 	// names the older XML rules rejected and the current spec allows
 	differential(
@@ -603,7 +603,7 @@ export default [
 				out[JSON.stringify(n)] = [set, attempt(() => el.getAttribute(n)), el.getAttributeNames(), attempt(() => el.outerHTML)];
 			}
 			return out;
-		`
+		`,
 	),
 
 	// --- the internal prefix: invariants, not differentials -----------------
@@ -638,7 +638,7 @@ export default [
 				assertEqual(use.getAttribute("href"), "#own", route + ": svg use href");
 				assertEqual(use.href.baseVal, "#own", route + ": svg use href.baseVal");
 			}
-		`
+		`,
 	),
 	// a page cannot make an attribute appear by writing its mirror
 	invariant(
@@ -655,7 +655,7 @@ export default [
 				assertEqual(img.nonce, "", n + ": img.nonce");
 				assert(!img.getAttributeNames().includes("src"), n + ": not listed as src");
 			}
-		`
+		`,
 	),
 	// removing, toggling or deleting a mirror's name must leave the real
 	// attribute exactly as it was
@@ -676,7 +676,7 @@ export default [
 				assertEqual(img.getAttribute("nonce"), "own", n + ": nonce");
 				assertEqual(img.nonce, "own", n + ": img.nonce");
 			}
-		`
+		`,
 	),
 	// no read path ever shows the page a mirror
 	invariant(
@@ -711,7 +711,7 @@ export default [
 				assertEqual(el.attributes.length, el.getAttributeNames().length, el.localName + " length");
 			}
 			assert(!s.hasAttributes(), "a script with only a source has no attributes");
-		`
+		`,
 	),
 	// a mirror is not reachable by its own name, by any read
 	invariant(
@@ -736,7 +736,7 @@ export default [
 				try { img.attributes.removeNamedItem(n); } catch (e) { threw = e.name; }
 				assertEqual(threw, "NotFoundError", n + " removeNamedItem");
 			}
-		`
+		`,
 	),
 	// selectors run natively against the live document, mirrors and all
 	invariant(
@@ -751,7 +751,7 @@ export default [
 			assert(!img.matches("[scramjet-attr-nonce]"), "matches [scramjet-attr-nonce]");
 			assertEqual(host.querySelector("[scramjet-attr-src]"), null, "querySelector [scramjet-attr-src]");
 			assertEqual(host.querySelectorAll("[scramjet-attr-nonce='n']").length, 0, "querySelectorAll by mirror value");
-		`
+		`,
 	),
 	// the script source record is not a page-writable attribute either
 	invariant(
@@ -768,7 +768,7 @@ export default [
 				assertEqual(s.textContent, "", route + ": script.textContent");
 				assertEqual(s.getAttribute("src"), null, route + ": no src appears");
 			}
-		`
+		`,
 	),
 	// names that merely contain the prefix belong to the page
 	differential(
@@ -783,7 +783,7 @@ export default [
 			s.setAttribute("SCRAMJET-ATTR-href", "#upper");
 			s.setAttribute("Scramjet-Attr-x", "y");
 			return { div: [state(d), d.dataset.scramjetAttrSrc, d.matches(".scramjet-attr-src")], svg: [state(s), probe(s, "SCRAMJET-ATTR-href"), s.getAttribute("href")] };
-		`
+		`,
 	),
 
 	// --- order, and hasAttributes -------------------------------------------
@@ -814,7 +814,7 @@ export default [
 			step("style-cssom", () => { el.style.color = "green"; });
 			step("title", () => el.setAttribute("title", "t"));
 			return steps;
-		`
+		`,
 	),
 	differential(
 		"names-order-iframe-and-script",
@@ -829,7 +829,7 @@ export default [
 			s.removeAttribute("integrity");
 			s.setAttribute("integrity", "sha384-y");
 			return { before, after: [state(f), state(s)] };
-		`
+		`,
 	),
 	differential(
 		"has-attributes-only-stripped",
@@ -844,7 +844,7 @@ export default [
 				out[tag + "@" + attr] = [empty, set, el.hasAttributes(), state(el)];
 			}
 			return out;
-		`
+		`,
 	),
 
 	// --- el.attributes -------------------------------------------------------
@@ -866,7 +866,7 @@ export default [
 				has: ["0", "3", "4", "src", "nonce", "SRC", "length", "item", "missing"].map((k) => k in m),
 				proto: [m instanceof NamedNodeMap, Object.prototype.toString.call(m), Object.getPrototypeOf(m) === NamedNodeMap.prototype, m.constructor === NamedNodeMap, typeof m[Symbol.iterator]],
 			};
-		`
+		`,
 	),
 	differential(
 		"map-enumeration",
@@ -892,7 +892,7 @@ export default [
 				assign: Object.keys(Object.assign({}, m)),
 				json: JSON.stringify(m),
 			};
-		`
+		`,
 	),
 	differential(
 		"map-descriptors",
@@ -913,7 +913,7 @@ export default [
 				lengthGetter: typeof Object.getOwnPropertyDescriptor(NamedNodeMap.prototype, "length").get,
 				extensible: Object.isExtensible(m),
 			};
-		`
+		`,
 	),
 	differential(
 		"map-sameobject-and-liveness",
@@ -932,7 +932,7 @@ export default [
 			const clone = img.cloneNode();
 			out.push(clone.attributes === m, clone.attributes === clone.attributes);
 			return out;
-		`
+		`,
 	),
 	differential(
 		"map-method-borrowing",
@@ -955,7 +955,7 @@ export default [
 				badLength: [{}, img].map((r) => attempt(() => lengthGet.call(r))),
 				fnNames: [P.item.name, P.item.length, P.getNamedItemNS.length, P.setNamedItem.length, lengthGet.name],
 			};
-		`
+		`,
 	),
 	differential(
 		"map-attributes-named-like-members",
@@ -979,7 +979,7 @@ export default [
 				keys: Object.keys(m),
 				has: ["length", "item", "01", "1e0", "__proto__", "nonce"].map((k) => [k, Object.prototype.hasOwnProperty.call(m, k)]),
 			};
-		`
+		`,
 	),
 	// named access is exact: an HTML element's lowercased names are its
 	// supported property names, and a differently-cased key is not one
@@ -998,7 +998,7 @@ export default [
 			}
 			out.names = [Object.getOwnPropertyNames(d.attributes), Object.getOwnPropertyNames(s.attributes)];
 			return out;
-		`
+		`,
 	),
 	differential(
 		"map-strict-writes-and-deletes",
@@ -1025,7 +1025,7 @@ export default [
 				after: [m.length, attrInfo(m[0]), attrInfo(m.src), attrInfo(m.nonce), Object.keys(m)],
 			};
 			})();
-		`
+		`,
 	),
 	differential(
 		"map-named-item-methods",
@@ -1057,7 +1057,7 @@ export default [
 			out.missing = [attempt(() => m.removeNamedItem("src")), attempt(() => m.removeNamedItemNS(null, "nonce")), attempt(() => m.removeNamedItem("")), attempt(() => m.removeNamedItemNS("urn:x", "src"))];
 			out.badArgs = [attempt(() => m.setNamedItem(null)), attempt(() => m.setNamedItem("src")), attempt(() => m.setNamedItem(html("div")))];
 			return out;
-		`
+		`,
 	),
 	differential(
 		"map-empty-element",
@@ -1073,7 +1073,7 @@ export default [
 				remove: attempt(() => m.removeNamedItem("x")),
 				setThenRead: (() => { const a = document.createAttribute("nonce"); a.value = "v"; m.setNamedItem(a); return [m.length, attrInfo(m[0]), d.nonce, state(d)]; })(),
 			};
-		`
+		`,
 	),
 
 	// --- Attr nodes -----------------------------------------------------------
@@ -1119,7 +1119,7 @@ export default [
 				host.remove();
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"attr-node-identity",
@@ -1142,7 +1142,7 @@ export default [
 				out[n].push(a === img.getAttributeNode(n), a.value, a.ownerElement === img);
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"attr-value-writes-attached",
@@ -1158,7 +1158,7 @@ export default [
 				}
 			}
 			return out;
-		`
+		`,
 	),
 	// a stripped attribute is represented by its mirror's node; writing that
 	// node is writing the attribute, change steps and all
@@ -1180,7 +1180,7 @@ export default [
 			g.setAttribute("sandbox", "");
 			g.getAttributeNode("sandbox").textContent = "allow-modals";
 			return { nonce, sandbox, textContent: [probe(g, "sandbox"), g.sandbox.value] };
-		`
+		`,
 	),
 	differential(
 		"attr-detached-created",
@@ -1197,7 +1197,7 @@ export default [
 				out[tag + "@" + n] = { before, after, rewritten: [attrInfo(a), probe(el, n)] };
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"attr-createattribute-names",
@@ -1218,7 +1218,7 @@ export default [
 			const x = xdoc.createAttribute("SRC");
 			out.xml = attrInfo(x);
 			return out;
-		`
+		`,
 	),
 	differential(
 		"attr-createattributens",
@@ -1243,7 +1243,7 @@ export default [
 			out.img = [attrInfo(c), attrInfo(d), probe(img, "src"), state(img), img.src];
 			out.errors = [attempt(() => document.createAttributeNS(null, "a:b")), attempt(() => document.createAttributeNS(XMLNS, "x")), attempt(() => document.createAttributeNS("urn:x", "xmlns:y"))];
 			return out;
-		`
+		`,
 	),
 	// the node a replacement hands back is detached, and carries the value it
 	// had - the page's
@@ -1267,7 +1267,7 @@ export default [
 				};
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"attr-removeattributenode",
@@ -1290,7 +1290,7 @@ export default [
 			const d = html("div");
 			out.badArgs = [attempt(() => d.removeAttributeNode(null)), attempt(() => d.removeAttributeNode({})), attempt(() => d.removeAttributeNode(document.createAttribute("x")))];
 			return out;
-		`
+		`,
 	),
 	// an Attr the page is still holding when the attribute goes away by name
 	differential(
@@ -1310,7 +1310,7 @@ export default [
 				}
 			}
 			return out;
-		`
+		`,
 	),
 	// moved from one element to another, the value is still the page's -
 	// including onto an element the rule does not cover
@@ -1327,7 +1327,7 @@ export default [
 				out[from + ">" + to + "@" + n] = [ret, attrInfo(node), node === b.getAttributeNode(n), probe(b, n), state(b), state(a)];
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"attr-clone-and-equality",
@@ -1353,7 +1353,7 @@ export default [
 				};
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"attr-other-document",
@@ -1373,7 +1373,7 @@ export default [
 			img.setAttributeNode(moved);
 			out.moved = [attrInfo(moved), probe(img, "src"), state(img)];
 			return out;
-		`
+		`,
 	),
 
 	// --- toggleAttribute ----------------------------------------------------
@@ -1398,7 +1398,7 @@ export default [
 			out.coercion = [d.toggleAttribute("x", 0), d.toggleAttribute("x", 1), d.toggleAttribute("x", "") , d.toggleAttribute("x", null), d.toggleAttribute("x", undefined), d.getAttributeNames()];
 			out.caseFold = [d.toggleAttribute("NONCE"), d.getAttributeNames(), d.nonce, d.toggleAttribute("Nonce"), d.getAttributeNames()];
 			return out;
-		`
+		`,
 	),
 
 	// --- MutationObserver -----------------------------------------------------
@@ -1428,7 +1428,7 @@ export default [
 				out[tag + "@" + n] = steps;
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"mutation-records-filtered",
@@ -1453,7 +1453,7 @@ export default [
 			steps.push(records(mo));
 			mo.disconnect();
 			return steps;
-		`
+		`,
 	),
 	differential(
 		"mutation-records-other-routes",
@@ -1482,7 +1482,7 @@ export default [
 			steps.push(records(mo));
 			mo.disconnect();
 			return steps;
-		`
+		`,
 	),
 	differential(
 		"mutation-records-subtree-innerhtml",
@@ -1495,7 +1495,7 @@ export default [
 			host.firstChild.setAttribute("src", "b.png");
 			host.lastChild.setAttribute("target", "_parent");
 			return [first, records(mo)];
-		`
+		`,
 	),
 
 	// --- custom elements ------------------------------------------------------
@@ -1522,7 +1522,7 @@ export default [
 			el.removeAttribute("style");
 			el.toggleAttribute("onclick");
 			return calls;
-		`
+		`,
 	),
 	differential(
 		"custom-element-builtin-img",
@@ -1545,7 +1545,7 @@ export default [
 			img.setAttributeNode(a);
 			img.removeAttribute("src");
 			return [calls, img instanceof Img, state(img)];
-		`
+		`,
 	),
 	differential(
 		"custom-element-parsed-upgrade",
@@ -1559,7 +1559,7 @@ export default [
 			});
 			customElements.upgrade(host);
 			return [calls, state(host.firstChild)];
-		`
+		`,
 	),
 
 	// --- selectors ------------------------------------------------------------
@@ -1588,7 +1588,7 @@ export default [
 			for (const sel of sels) out[sel] = [host.querySelectorAll(sel).length, Array.from(host.children, (c) => c.matches(sel))];
 			out.closest = a.closest('[href="https://example.test/x"]') === a;
 			return out;
-		`
+		`,
 	),
 
 	// --- cloning and adoption -------------------------------------------------
@@ -1628,7 +1628,7 @@ export default [
 				equal: [src.isEqualNode(src.cloneNode(true)), src.isEqualNode(imported), src.isEqualNode(make())],
 				nonces: [src.cloneNode().nonce, imported.nonce, adopted.nonce],
 			};
-		`
+		`,
 	),
 
 	// --- serialization --------------------------------------------------------
@@ -1671,7 +1671,7 @@ export default [
 				getHTML: host.getHTML(),
 				xml: els.map((e) => new XMLSerializer().serializeToString(e)),
 			};
-		`
+		`,
 	),
 
 	// --- dataset, classList, id, className ------------------------------------
@@ -1692,7 +1692,7 @@ export default [
 			d.removeAttribute("data-src");
 			out.push(state(d), d.className, d.classList.length, d.id, Object.keys(d.dataset));
 			return out;
-		`
+		`,
 	),
 
 	// --- event handler attributes ---------------------------------------------
@@ -1716,7 +1716,7 @@ export default [
 				out[tag].ranAfterRemove = window.__elattrClicks - before;
 			}
 			return out;
-		`
+		`,
 	),
 	differential(
 		"onclick-attribute-sees-site",
@@ -1725,7 +1725,7 @@ export default [
 			d.setAttribute("onclick", "window.__elattrSeen = [location.href, document.URL, origin, top === window, document.domain]");
 			d.click();
 			return window.__elattrSeen;
-		`
+		`,
 	),
 	differential(
 		"onclick-idl-and-attribute-interplay",
@@ -1758,7 +1758,7 @@ export default [
 			d.setAttributeNS(null, "onclick", "__elattrLog.push('ns')");
 			d.click();
 			return { log: __elattrLog, attrAfterIdl, replaced, nulled, toggled, final: [d.getAttribute("onclick"), String(d.onclick)] };
-		`
+		`,
 	),
 	differential(
 		"event-handler-names-and-errors",
@@ -1779,7 +1779,7 @@ export default [
 				errs: errs.length,
 				vals: ["onmouseover", "onfoo", "onerror", "onblur"].map((n) => d.getAttribute(n)),
 			};
-		`
+		`,
 	),
 
 	// --- style ----------------------------------------------------------------
@@ -1813,7 +1813,7 @@ export default [
 			d.setAttribute("style", "not css at all {");
 			snap("garbage");
 			return steps;
-		`
+		`,
 	),
 	differential(
 		"style-other-routes",
@@ -1842,7 +1842,7 @@ export default [
 			f.toggleAttribute("style");
 			out.toggle = [f.getAttribute("style"), f.style.cssText];
 			return out;
-		`
+		`,
 	),
 
 	// --- iframe sandbox ---------------------------------------------------------
@@ -1882,7 +1882,7 @@ export default [
 			snap("errors", [attempt(() => list.add("")), attempt(() => list.add("a b")), attempt(() => list.replace("", "x")), attempt(() => list.toggle(" "))]);
 			snap("identity", [f.sandbox === list, list instanceof DOMTokenList, Object.prototype.toString.call(list)]);
 			return steps;
-		`
+		`,
 	),
 	differential(
 		"sandbox-clone-and-parse",
@@ -1899,7 +1899,7 @@ export default [
 				clone: [c.getAttribute("sandbox"), c.sandbox.value, state(c)],
 				parsed: [p.getAttribute("sandbox"), p.sandbox.value, state(p)],
 			};
-		`
+		`,
 	),
 
 	// --- nonce ----------------------------------------------------------------
@@ -1940,7 +1940,7 @@ export default [
 			g.nonce = "svg-idl";
 			steps.push(["svg", g.nonce, g.getAttribute("nonce"), g.cloneNode().nonce]);
 			return steps;
-		`
+		`,
 	),
 
 	// --- other documents --------------------------------------------------------
@@ -1966,7 +1966,7 @@ export default [
 			d.setAttribute("Style", "color: red");
 			out.caseKept = [state(d), d.getAttribute("onclick"), typeof d.onclick];
 			return out;
-		`
+		`,
 	),
 	differential(
 		"html-document-from-createhtmldocument",
@@ -1985,7 +1985,7 @@ export default [
 				body: doc.body.innerHTML,
 				selector: [doc.querySelectorAll('[src="d.png"]').length, doc.querySelectorAll('[href="rel"]').length],
 			};
-		`
+		`,
 	),
 	differential(
 		"mathml-elements",
@@ -1995,7 +1995,7 @@ export default [
 			m.append(mi);
 			for (const [n, v] of [["href", "https://example.test/m"], ["src", "x.png"], ["nonce", "n"], ["style", "background: url(m.png)"], ["onclick", "void 0"], ["mathvariant", "bold"], ["displaystyle", "true"], ["DisplayStyle", "false"]]) mi.setAttribute(n, v);
 			return { state: state(mi), nonce: mi.nonce, onclick: typeof mi.onclick, probes: ["href", "src", "nonce", "style", "displaystyle", "DisplayStyle"].map((n) => probe(mi, n)), outer: m.outerHTML };
-		`
+		`,
 	),
 
 	// --- the IDL wrappers themselves -------------------------------------------
@@ -2014,7 +2014,7 @@ export default [
 				coercion: [attempt(() => { d.setAttribute(123, 456); return d.getAttribute("123"); }), attempt(() => { d.setAttribute("src", null); return d.getAttribute("src"); }), attempt(() => { d.setAttribute("x", { toString: () => "obj" }); return d.getAttribute("x"); }), attempt(() => { d.setAttribute(Symbol(), "v"); }), attempt(() => { d.setAttribute("x", Symbol()); })],
 				receivers: [attempt(() => P.getAttribute.call({}, "x")), attempt(() => P.setAttribute.call(document, "x", "y")), attempt(() => P.getAttributeNames.call(null)), attempt(() => Object.getOwnPropertyDescriptor(Attr.prototype, "value").get.call(d)), attempt(() => Object.getOwnPropertyDescriptor(P, "attributes").get.call({}))],
 			};
-		`
+		`,
 	),
 	// the conversion is done once, before anything is written: a value whose
 	// toString has side effects runs exactly once, and a throwing one leaves
@@ -2032,7 +2032,7 @@ export default [
 			attempt(() => img.setAttribute({ toString() { order.push("name"); return "alt"; } }, { toString() { order.push("value"); return "v"; } }));
 			out.order = order;
 			return out;
-		`
+		`,
 	),
 	// an attribute written while a fetch is being started reads back as the
 	// page's value from inside the resulting event
@@ -2047,6 +2047,6 @@ export default [
 				img.setAttribute("src", "/elattr-missing.png?x=1");
 			});
 			return got;
-		`
+		`,
 	),
 ];

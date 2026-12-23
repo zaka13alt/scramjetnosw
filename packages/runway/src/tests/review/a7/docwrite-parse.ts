@@ -42,8 +42,8 @@ runTest(async () => {
 					res.end(
 						Buffer.from(
 							"R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
-							"base64"
-						)
+							"base64",
+						),
 					);
 				} else if (req.url && req.url !== "/script.js") {
 					res.writeHead(404);

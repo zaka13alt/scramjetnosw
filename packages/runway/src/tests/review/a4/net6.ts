@@ -13,7 +13,7 @@ export default [
 		socket.onclose = (e) => seen.push("close:" + e.code);
 		await new Promise(r => setTimeout(r, 8000));
 		assert(seen.some(s => s.startsWith("close")) || seen.some(s => s.startsWith("error")), "some failure event fired: " + seen.join());
-	`
+	`,
 	),
 	t(
 		"rv4-f-ws-bad-host-events",
@@ -24,7 +24,7 @@ export default [
 		socket.onclose = (e) => seen.push("close:" + e.code);
 		await new Promise(r => setTimeout(r, 8000));
 		assert(seen.length > 0, "failure events: " + seen.join());
-	`
+	`,
 	),
 	serverTest({
 		name: "rv4-f-ws-terminate-events",

@@ -36,11 +36,11 @@ const carried = nav({
 	name: "rv22-hash-carried-stale-top",
 	routes: {
 		"/": page(
-			`<script>setTimeout(() => { location.href = "/start"; }, 50);</script>`
+			`<script>setTimeout(() => { location.href = "/start"; }, 50);</script>`,
 		),
 		// an SPA page: route change, then an ordinary (script-created) link to the next page
 		"/start": page(
-			`<script>setTimeout(() => { history.pushState(null, "", "/start/route"); const l = document.createElement("a"); l.href = "/p2"; document.body.appendChild(l); l.click(); }, 50);</script>`
+			`<script>setTimeout(() => { history.pushState(null, "", "/start/route"); const l = document.createElement("a"); l.href = "/p2"; document.body.appendChild(l); l.click(); }, 50);</script>`,
 		),
 		"/p2": page(`<script>
 			const k = "rv22loads";
@@ -57,9 +57,9 @@ const carried = nav({
 			expect(
 				!re,
 				"fragment navigation on the next page reloaded it: " +
-					JSON.stringify(re)
+					JSON.stringify(re),
 			);
-		}
+		},
 	),
 });
 
@@ -70,7 +70,7 @@ export default [
 			name: "rv22-hash-" + n,
 			routes: {
 				"/": page(
-					`<script>setTimeout(() => { location.href = "/p2"; }, 50);</script>`
+					`<script>setTimeout(() => { location.href = "/p2"; }, 50);</script>`,
 				),
 				"/p2": page(`<script>
 				const k = "rv22loads";
@@ -89,7 +89,7 @@ export default [
 				}
 			</script>`),
 				"/p2/deep": page(
-					`<script>rep({ reloaded: true, at: location.href, deep: true });</script>`
+					`<script>rep({ reloaded: true, at: location.href, deep: true });</script>`,
 				),
 			},
 			check: chk(
@@ -98,12 +98,12 @@ export default [
 					const re = find(r, (x) => x.reloaded);
 					expect(
 						!re,
-						"fragment navigation reloaded the document: " + JSON.stringify(re)
+						"fragment navigation reloaded the document: " + JSON.stringify(re),
 					);
 					const d = find(r, (x) => x.done);
 					expect(/#b$/.test(d.at), "ended at " + d.at);
-				}
+				},
 			),
-		})
+		}),
 	),
 ];

@@ -10,13 +10,13 @@ const load = (setup: string) =>
 	`const s=document.createElement('script'); ${setup}; const p=new Promise(r=>{s.onload=()=>r('load'); s.onerror=()=>r('error'); setTimeout(()=>r('none'),2000)}); document.head.appendChild(s); return [await p, s.integrity, s.getAttribute('integrity')===${JSON.stringify(h(js))}];`;
 const probes: Record<string, string> = {
 	script_prop: load(
-		`s.src='/sri.js?1'; s.crossOrigin='anonymous'; s.integrity=${JSON.stringify(h(js))}`
+		`s.src='/sri.js?1'; s.crossOrigin='anonymous'; s.integrity=${JSON.stringify(h(js))}`,
 	),
 	script_setattr: load(
-		`s.setAttribute('integrity', ${JSON.stringify(h(js))}); s.src='/sri.js?2'`
+		`s.setAttribute('integrity', ${JSON.stringify(h(js))}); s.src='/sri.js?2'`,
 	),
 	script_prop_before_src: load(
-		`s.integrity=${JSON.stringify(h(js))}; s.src='/sri.js?3'`
+		`s.integrity=${JSON.stringify(h(js))}; s.src='/sri.js?3'`,
 	),
 	link_css_prop: `const l=document.createElement('link'); l.rel='stylesheet'; l.href='/sri.css'; l.integrity=${JSON.stringify(h(css))}; const p=new Promise(r=>{l.onload=()=>r('load'); l.onerror=()=>r('error'); setTimeout(()=>r('none'),2000)}); document.head.appendChild(l); return [await p, l.integrity];`,
 	parsed_script: `return [window.__sriParsed||0, document.getElementById('ps').integrity];`,

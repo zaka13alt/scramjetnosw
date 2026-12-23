@@ -72,7 +72,7 @@ export default function (client: ScramjetClient, _self: Self) {
 					// splitting on the url rather than replaceAll, which a page can
 					// replace on String.prototype
 					frame = String_split(frame, shown).join(
-						unrewriteUrl(shown, client.context)
+						unrewriteUrl(shown, client.context),
 					);
 				} catch {
 					// not one of ours; leave the frame alone

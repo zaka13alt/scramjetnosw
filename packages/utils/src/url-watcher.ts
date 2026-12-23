@@ -11,7 +11,7 @@ export type UrlWatcherOptions = {};
 export class UrlWatcherPlugin extends ManagedPlugin {
 	constructor(
 		private onUrlChange: (url: string) => void,
-		private options: UrlWatcherOptions = {}
+		private options: UrlWatcherOptions = {},
 	) {
 		super("url-watcher", []);
 	}

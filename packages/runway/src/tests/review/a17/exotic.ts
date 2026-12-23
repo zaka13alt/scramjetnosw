@@ -28,7 +28,7 @@ function echoServer(server: any) {
 					xa: req.headers["x-a"] || null,
 					mode: req.headers["sec-fetch-mode"] || null,
 					body: body.replace(/-{2,}[-\w]+/g, "B").slice(0, 200),
-				})
+				}),
 			);
 		});
 	});

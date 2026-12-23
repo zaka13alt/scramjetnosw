@@ -758,7 +758,7 @@ export function Constructor<const A extends readonly string[]>(
 	A,
 	<This, Value extends (...args: IDLArguments<A>) => any>(
 		value: Value,
-		context: ClassMethodDecoratorContext<This, Value>
+		context: ClassMethodDecoratorContext<This, Value>,
 	) => void
 > {
 	return ((value: AnyFunction) => {
@@ -792,7 +792,7 @@ export function Arguments<const A extends readonly string[]>(
 	A,
 	<This, Value extends (...args: IDLArguments<A>) => any>(
 		value: Value,
-		context: ClassMethodDecoratorContext<This, Value>
+		context: ClassMethodDecoratorContext<This, Value>,
 	) => void
 > {
 	return ((value: AnyFunction) => {
@@ -812,12 +812,12 @@ export function Arguments<const A extends readonly string[]>(
  * resolved in the `"out"` direction — see {@link IDLDirection}.
  */
 export function Returns<const S extends string>(
-	type: S
+	type: S,
 ): Checked<
 	S,
 	<This, Value extends (...args: never) => FromIDL<S, "out">>(
 		value: Value,
-		context: ClassMethodDecoratorContext<This, Value>
+		context: ClassMethodDecoratorContext<This, Value>,
 	) => void
 > {
 	return ((value: AnyFunction) => {
@@ -834,17 +834,17 @@ export function Returns<const S extends string>(
  * ```
  */
 export function Type<const S extends string>(
-	type: S
+	type: S,
 ): Checked<
 	S,
 	{
 		<This, Value extends FromIDL<S>>(
 			value: (this: This) => Value,
-			context: ClassGetterDecoratorContext<This, Value>
+			context: ClassGetterDecoratorContext<This, Value>,
 		): void;
 		<This, Value extends FromIDL<S>>(
 			value: (this: This, value: Value) => void,
-			context: ClassSetterDecoratorContext<This, Value>
+			context: ClassSetterDecoratorContext<This, Value>,
 		): void;
 	}
 > {
@@ -980,7 +980,7 @@ const idlPassthrough: IDLCoerce = (value) => value;
  */
 export function compileIDLValidator(
 	box: IDLBrandChecker,
-	idl: readonly string[]
+	idl: readonly string[],
 ): IDLValidator {
 	const params: IDLParameter[] = [];
 	// WebIDL forbids a required argument after an optional one, so the required
@@ -1057,7 +1057,7 @@ export function compileIDLValidator(
 export function memberValidator(
 	box: IDLBrandChecker,
 	fn: AnyFunction | undefined,
-	setter?: boolean
+	setter?: boolean,
 ): IDLValidator | undefined {
 	if (!fn) return undefined;
 
@@ -1301,7 +1301,7 @@ function stripIDLArgumentName(s: string): string {
 
 function parseIDLArgument(
 	box: IDLBrandChecker,
-	declaration: string
+	declaration: string,
 ): IDLParameter {
 	const raw = declaration.trim();
 	// the attribute has to be read before it is stripped. it can't be left on
@@ -1317,7 +1317,7 @@ function parseIDLArgument(
 		optional = true;
 		nullToEmpty ||= hasIDLExtendedAttribute(
 			s.slice(9).trim(),
-			"LegacyNullToEmptyString"
+			"LegacyNullToEmptyString",
 		);
 		enforceRange ||= hasIDLExtendedAttribute(s.slice(9).trim(), "EnforceRange");
 		clamp ||= hasIDLExtendedAttribute(s.slice(9).trim(), "Clamp");
@@ -1350,7 +1350,7 @@ function compileIDLType(
 	idl: string,
 	inheritedNullToEmpty?: boolean,
 	enforceRange?: boolean,
-	inheritedClamp?: boolean
+	inheritedClamp?: boolean,
 ): IDLCoerce {
 	const raw = idl.trim();
 	// https://webidl.spec.whatwg.org/#Clamp
@@ -1369,7 +1369,7 @@ function compileIDLType(
 			s.slice(0, -1),
 			nullToEmpty,
 			enforceRange,
-			clamp
+			clamp,
 		);
 
 		return (value) =>
@@ -1540,7 +1540,7 @@ function coerceIDLSequence(value: unknown, item: IDLCoerce): unknown[] {
 function coerceIDLSequenceFrom(
 	value: unknown,
 	method: unknown,
-	item: IDLCoerce
+	item: IDLCoerce,
 ): unknown[] {
 	try {
 		if (typeof method !== "function") idlReject();
@@ -1577,7 +1577,7 @@ function coerceIDLSequenceFrom(
 function coerceIDLRecord(
 	value: unknown,
 	key: IDLCoerce,
-	item: IDLCoerce
+	item: IDLCoerce,
 ): Record<string, unknown> {
 	try {
 		if (!idlIsObject(value)) idlReject();
@@ -1639,7 +1639,7 @@ const IDL_CLAMP_BOUNDS: Record<string, [number, number]> = {
  */
 export function clampToIDLInteger(
 	value: unknown,
-	bounds: [number, number]
+	bounds: [number, number],
 ): number {
 	let x = +(value as number);
 	if (Number_isNaN(x)) return 0;
@@ -1824,7 +1824,7 @@ export function idlDouble(value: unknown): number {
 export function idlEnum<T extends string>(
 	value: unknown,
 	values: readonly T[],
-	name: string
+	name: string,
 ): T {
 	const s = idlDOMString(value);
 	for (let i = 0; i < values.length; i++) {
@@ -1832,7 +1832,7 @@ export function idlEnum<T extends string>(
 	}
 
 	throw new TypeError(
-		`The provided value '${s}' is not a valid enum value of type ${name}.`
+		`The provided value '${s}' is not a valid enum value of type ${name}.`,
 	);
 }
 
@@ -1843,7 +1843,7 @@ export function idlEnum<T extends string>(
  */
 export function idlDictionary(
 	value: unknown,
-	name: string
+	name: string,
 ): Record<string, unknown> {
 	// every member of an undefined or null dictionary is absent, and is not
 	// looked up on Object.prototype either
@@ -1904,7 +1904,7 @@ type CompiledMember = {
 function compileIDLDefault(
 	name: string,
 	key: string,
-	raw: string
+	raw: string,
 ): () => unknown {
 	const s = String_trim(raw);
 
@@ -1963,7 +1963,7 @@ export function dictionaryReader<
 >(
 	name: string,
 	members: M,
-	inherited?: P
+	inherited?: P,
 ): (value: unknown) => IDLDictionaryOf<P & M> {
 	return compileDictionaryReader(name, members, inherited ?? {}, {
 		ctors: {},
@@ -1992,7 +1992,7 @@ export type IDLMember = string | ((value: unknown) => unknown);
 export function dictionaryReaderOf(
 	name: string,
 	members: Record<string, IDLMember>,
-	box: IDLBrandChecker
+	box: IDLBrandChecker,
 ): (value: unknown) => Record<string, unknown> {
 	return compileDictionaryReader(name, members, {}, box);
 }
@@ -2001,7 +2001,7 @@ function compileDictionaryReader(
 	name: string,
 	members: Record<string, IDLMember>,
 	inherited: Record<string, IDLMember>,
-	box: IDLBrandChecker
+	box: IDLBrandChecker,
 ): (value: unknown) => Record<string, unknown> {
 	const keys = sortedIDLMemberNames(inherited);
 	const own = sortedIDLMemberNames(members);
@@ -2034,7 +2034,7 @@ function compileDictionaryReader(
 		if (defaulted !== -1) {
 			if (required) {
 				throw new Error(
-					`${name}.${key}: a required member cannot have a default`
+					`${name}.${key}: a required member cannot have a default`,
 				);
 			}
 			fallback = compileIDLDefault(name, key, declaration.slice(defaulted + 3));
@@ -2064,7 +2064,7 @@ function compileDictionaryReader(
 				} catch (err) {
 					if (err === IDL_REJECTED) {
 						throw new TypeError(
-							`Failed to read the '${key}' property from '${name}': the provided value is not of type '${type}'.`
+							`Failed to read the '${key}' property from '${name}': the provided value is not of type '${type}'.`,
 						);
 					}
 
@@ -2109,7 +2109,7 @@ function compileDictionaryReader(
  */
 export function idlConverter(
 	type: string,
-	message: string
+	message: string,
 ): (value: unknown) => unknown {
 	const compile = compileIDLType({ ctors: {}, instanceof: () => false }, type);
 

@@ -5,13 +5,13 @@ export const Function_prototype_call = globalThis.Function.prototype.call;
 export const Function_prototype_apply = globalThis.Function.prototype.apply;
 export const Function_prototype_bind = globalThis.Function.prototype.bind;
 export const Function_call = Function_prototype_call.bind(
-	Function_prototype_call
+	Function_prototype_call,
 );
 export const Function_apply = Function_prototype_call.bind(
-	Function_prototype_apply
+	Function_prototype_apply,
 );
 export const Function_bind = Function_prototype_call.bind(
-	Function_prototype_bind
+	Function_prototype_bind,
 );
 
 export const String = globalThis.String;
@@ -28,37 +28,37 @@ export const String_prototype_substring = globalThis.String.prototype.substring;
 export const String_prototype_charCodeAt =
 	globalThis.String.prototype.charCodeAt;
 export const String_toLowerCase = Function_prototype_call.bind(
-	String_prototype_toLowerCase
+	String_prototype_toLowerCase,
 );
 export const String_charCodeAt = Function_prototype_call.bind(
-	String_prototype_charCodeAt
+	String_prototype_charCodeAt,
 );
 export const String_split = Function_prototype_call.bind(
-	String_prototype_split
+	String_prototype_split,
 );
 export const String_trim = Function_prototype_call.bind(String_prototype_trim);
 export const String_startsWith = Function_prototype_call.bind(
-	String_prototype_startsWith
+	String_prototype_startsWith,
 );
 export const String_prototype_endsWith = globalThis.String.prototype.endsWith;
 export const String_endsWith = Function_prototype_call.bind(
-	String_prototype_endsWith
+	String_prototype_endsWith,
 ) as (s: string, search: string) => boolean;
 export const String_indexOf = Function_prototype_call.bind(
-	String_prototype_indexOf
+	String_prototype_indexOf,
 );
 export const String_substring = Function_prototype_call.bind(
-	String_prototype_substring
+	String_prototype_substring,
 );
 export const String_prototype_replace = globalThis.String.prototype.replace;
 export const String_replace = Function_prototype_call.bind(
-	String_prototype_replace
+	String_prototype_replace,
 );
 export const String_slice = Function_prototype_call.bind(
-	globalThis.String.prototype.slice
+	globalThis.String.prototype.slice,
 ) as (s: string, start?: number, end?: number) => string;
 export const String_codePointAt = Function_prototype_call.bind(
-	globalThis.String.prototype.codePointAt
+	globalThis.String.prototype.codePointAt,
 ) as (s: string, index: number) => number | undefined;
 
 /**
@@ -70,7 +70,7 @@ export const String_codePointAt = Function_prototype_call.bind(
  */
 export const RegExp_prototype_exec = globalThis.RegExp.prototype.exec;
 export const RegExp_exec = Function_prototype_call.bind(
-	RegExp_prototype_exec
+	RegExp_prototype_exec,
 ) as (regex: RegExp, s: string) => RegExpExecArray | null;
 
 export const Number = globalThis.Number;
@@ -80,7 +80,7 @@ export const Number_isFinite = globalThis.Number.isFinite;
 export const Number_isNaN = globalThis.Number.isNaN;
 export const Number_isInteger = globalThis.Number.isInteger;
 export const Number_toString = Function_prototype_call.bind(
-	globalThis.Number.prototype.toString
+	globalThis.Number.prototype.toString,
 ) as (n: number, radix?: number) => string;
 
 export const BigInt = globalThis.BigInt;
@@ -101,7 +101,7 @@ export const Symbol_iterator: typeof Symbol.iterator =
  * on any interface object it likes.
  */
 export const Function_hasInstance = Function_prototype_call.bind(
-	globalThis.Function.prototype[globalThis.Symbol.hasInstance]
+	globalThis.Function.prototype[globalThis.Symbol.hasInstance],
 ) as (ctor: object, value: unknown) => boolean;
 
 export const Object_keys = globalThis.Object.keys;
@@ -139,7 +139,7 @@ export const Reflect_getOwnPropertyDescriptor =
 // the bundle's jsc.target to stay at es2017 or later: lower it and swc lowers
 // async functions to generators, and every async member silently stops matching
 export const AsyncFunction_prototype = globalThis.Object.getPrototypeOf(
-	async function () {}
+	async function () {},
 );
 export const ArrayBuffer_isView = globalThis.ArrayBuffer.isView;
 /**
@@ -164,7 +164,7 @@ export const selfLocation: Location | WorkerLocation | undefined =
 // are realm-independent and cannot be forged with a Symbol.toStringTag
 export const ArrayBuffer_prototype_byteLength = Object_getOwnPropertyDescriptor(
 	globalThis.ArrayBuffer.prototype,
-	"byteLength"
+	"byteLength",
 )!.get!;
 /**
  * %TypedArray%.prototype's `byteLength` getter, taken through `Uint8Array`'s
@@ -173,14 +173,14 @@ export const ArrayBuffer_prototype_byteLength = Object_getOwnPropertyDescriptor(
  */
 export const TypedArray_prototype_byteLength = Object_getOwnPropertyDescriptor(
 	Object_getPrototypeOf(globalThis.Uint8Array.prototype),
-	"byteLength"
+	"byteLength",
 )!.get!;
 // absent unless the page is cross-origin isolated
 export const SharedArrayBuffer_prototype_byteLength =
 	typeof globalThis.SharedArrayBuffer === "function"
 		? Object_getOwnPropertyDescriptor(
 				globalThis.SharedArrayBuffer.prototype,
-				"byteLength"
+				"byteLength",
 			)?.get
 		: undefined;
 /**
@@ -191,19 +191,19 @@ export const SharedArrayBuffer_prototype_byteLength =
  */
 type ArrayOf<T> = { length: number; [index: number]: T };
 export const Array_push = Function_prototype_call.bind(
-	globalThis.Array.prototype.push
+	globalThis.Array.prototype.push,
 ) as <T>(array: ArrayOf<T>, ...items: T[]) => number;
 export const Array_pop = Function_prototype_call.bind(
-	globalThis.Array.prototype.pop
+	globalThis.Array.prototype.pop,
 ) as <T>(array: ArrayOf<T>) => T | undefined;
 export const Array_shift = Function_prototype_call.bind(
-	globalThis.Array.prototype.shift
+	globalThis.Array.prototype.shift,
 ) as <T>(array: ArrayOf<T>) => T | undefined;
 export const Array_unshift = Function_prototype_call.bind(
-	globalThis.Array.prototype.unshift
+	globalThis.Array.prototype.unshift,
 ) as <T>(array: ArrayOf<T>, ...items: T[]) => number;
 export const Array_splice = Function_prototype_call.bind(
-	globalThis.Array.prototype.splice
+	globalThis.Array.prototype.splice,
 ) as <T>(
 	array: ArrayOf<T>,
 	start: number,
@@ -211,24 +211,24 @@ export const Array_splice = Function_prototype_call.bind(
 	...items: T[]
 ) => T[];
 export const Array_includes = Function_prototype_call.bind(
-	globalThis.Array.prototype.includes
+	globalThis.Array.prototype.includes,
 ) as <T>(array: ArrayOf<T>, search: unknown, from?: number) => boolean;
 export const Uint16Array = globalThis.Uint16Array;
 export const Array_from = globalThis.Array.from;
 export const Array_isArray = globalThis.Array.isArray;
 export const Array_of = globalThis.Array.of;
 export const Array_sort = Function_prototype_call.bind(
-	globalThis.Array.prototype.sort
+	globalThis.Array.prototype.sort,
 ) as <T>(array: T[], compare?: (a: T, b: T) => number) => T[];
 export const Array_join = Function_prototype_call.bind(
-	globalThis.Array.prototype.join
+	globalThis.Array.prototype.join,
 ) as (array: unknown[], separator?: string) => string;
 export const Array_indexOf = Function_prototype_call.bind(
-	globalThis.Array.prototype.indexOf
+	globalThis.Array.prototype.indexOf,
 ) as <T>(
 	array: readonly T[] | { length: number; [index: number]: T },
 	search: unknown,
-	from?: number
+	from?: number,
 ) => number;
 
 /**
@@ -240,10 +240,10 @@ export const Array_indexOf = Function_prototype_call.bind(
  * which are writable and configurable. See `no-unsafe-iteration`.
  */
 export const Array_filter = Function_prototype_call.bind(
-	globalThis.Array.prototype.filter
+	globalThis.Array.prototype.filter,
 ) as <T>(array: T[], predicate: (value: T, index: number) => unknown) => T[];
 export const Array_map = Function_prototype_call.bind(
-	globalThis.Array.prototype.map
+	globalThis.Array.prototype.map,
 ) as <T, U>(array: T[], transform: (value: T, index: number) => U) => U[];
 
 /**
@@ -313,10 +313,10 @@ export const Crypto_getRandomValues = crypto.getRandomValues.bind(crypto);
 export const btoa = globalThis.btoa;
 export const atob = globalThis.atob;
 export const URL_createObjectURL = globalThis.URL.createObjectURL.bind(
-	globalThis.URL
+	globalThis.URL,
 );
 export const URL_revokeObjectURL = globalThis.URL.revokeObjectURL.bind(
-	globalThis.URL
+	globalThis.URL,
 );
 
 export const Error = globalThis.Error;
@@ -333,13 +333,13 @@ export const Math_fround = globalThis.Math.fround;
 
 const _Promise = globalThis.Promise;
 export const Promise_resolve = globalThis.Promise.resolve.bind(
-	globalThis.Promise
+	globalThis.Promise,
 );
 export const Promise_reject = globalThis.Promise.reject.bind(
-	globalThis.Promise
+	globalThis.Promise,
 );
 export const Promise_then = Function_prototype_call.bind(
-	globalThis.Promise.prototype.then
+	globalThis.Promise.prototype.then,
 );
 
 /**
@@ -355,7 +355,7 @@ export const Promise_then = Function_prototype_call.bind(
  * `items` has to be safe to index, as for `drain`.
  */
 export function Promise_all<T>(
-	items: ArrayLike<T | PromiseLike<T>>
+	items: ArrayLike<T | PromiseLike<T>>,
 ): Promise<Awaited<T>[]> {
 	return new _Promise((resolve, reject) => {
 		const results: Awaited<T>[] = [];
@@ -370,7 +370,7 @@ export function Promise_all<T>(
 					results[index] = value;
 					if (--remaining === 0) resolve(results);
 				},
-				reject
+				reject,
 			);
 		}
 	});
@@ -443,7 +443,7 @@ type WrappedConstructor<T> =
 						entries?:
 							| readonly (readonly [K, V])[]
 							| Iterable<readonly [K, V]>
-							| null
+							| null,
 					): Wrapped<Map<K, V>>;
 				}
 			>
@@ -453,7 +453,7 @@ type WrappedConstructor<T> =
 					[unknown],
 					{
 						new <U = any>(
-							values?: readonly U[] | Iterable<U> | null
+							values?: readonly U[] | Iterable<U> | null,
 						): Wrapped<Set<U>>;
 					}
 				>
@@ -463,7 +463,7 @@ type WrappedConstructor<T> =
 						[WeakKey, unknown],
 						{
 							new <K extends WeakKey = WeakKey, V = any>(
-								entries?: readonly (readonly [K, V])[] | null
+								entries?: readonly (readonly [K, V])[] | null,
 							): Wrapped<WeakMap<K, V>>;
 						}
 					>
@@ -473,7 +473,7 @@ type WrappedConstructor<T> =
 							[WeakKey],
 							{
 								new <U extends WeakKey = WeakKey>(
-									values?: readonly U[] | null
+									values?: readonly U[] | null,
 								): Wrapped<WeakSet<U>>;
 							}
 						>
@@ -484,12 +484,12 @@ type WrappedConstructor<T> =
 								{
 									new (length?: number): Wrapped<Uint8Array>;
 									new (
-										source: ArrayLike<number> | Iterable<number>
+										source: ArrayLike<number> | Iterable<number>,
 									): Wrapped<Uint8Array>;
 									new (
 										buffer: ArrayBufferLike,
 										byteOffset?: number,
-										length?: number
+										length?: number,
 									): Wrapped<Uint8Array>;
 								}
 							>
@@ -566,7 +566,7 @@ export function makeWrap<T extends object>(source: T): Wrapped<T> {
 	// Actually clone the source itself (including own properties)
 	const wrapped = Object.create(
 		clonePrototypeChain(Object.getPrototypeOf(source)),
-		getAllPropertyDescriptors(source)
+		getAllPropertyDescriptors(source),
 	);
 
 	return wrapped as Wrapped<T>;
@@ -610,7 +610,7 @@ export function makeWrap<T extends object>(source: T): Wrapped<T> {
 		Object.defineProperties(wrapper, statics);
 		Object.setPrototypeOf(
 			wrapper,
-			clonePrototypeChain(Object.getPrototypeOf(ctor))
+			clonePrototypeChain(Object.getPrototypeOf(ctor)),
 		);
 
 		return wrapper;

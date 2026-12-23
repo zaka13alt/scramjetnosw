@@ -47,8 +47,8 @@ const orderProbes = INTERFACES.map((iface) =>
 	probe(
 		`proto-order-${iface.toLowerCase()}`,
 		`(() => typeof ${iface} === "undefined" ? "absent"
-			: Object.getOwnPropertyNames(${iface}.prototype).join(","))()`
-	)
+			: Object.getOwnPropertyNames(${iface}.prototype).join(","))()`,
+	),
 );
 
 // Symbol-keyed members are dropped by an Object.entries-based walk, so they
@@ -57,8 +57,8 @@ const symbolProbes = INTERFACES.map((iface) =>
 	probe(
 		`proto-symbols-${iface.toLowerCase()}`,
 		`(() => typeof ${iface} === "undefined" ? "absent"
-			: Object.getOwnPropertySymbols(${iface}.prototype).map(String).join(","))()`
-	)
+			: Object.getOwnPropertySymbols(${iface}.prototype).map(String).join(","))()`,
+	),
 );
 
 const MEMBERS: [string, string][] = [
@@ -111,8 +111,8 @@ const memberProbes = MEMBERS.map(([iface, member]) =>
 				configurable: d.configurable,
 				tag: Object.prototype.toString.call(fn),
 			};
-		})()`
-	)
+		})()`,
+	),
 );
 
 const ACCESSORS: [string, string][] = [
@@ -151,8 +151,8 @@ const accessorProbes = ACCESSORS.map(([iface, member]) =>
 				enumerable: d.enumerable,
 				configurable: d.configurable,
 			};
-		})()`
-	)
+		})()`,
+	),
 );
 
 export default [
@@ -166,7 +166,7 @@ export default [
 	probe(
 		"iterator-identity",
 		`(() => ["Headers", "URLSearchParams", "FormData"].map((n) =>
-			n + "=" + (self[n].prototype[Symbol.iterator] === self[n].prototype.entries)).join(","))()`
+			n + "=" + (self[n].prototype[Symbol.iterator] === self[n].prototype.entries)).join(","))()`,
 	),
 
 	probe(
@@ -185,7 +185,7 @@ export default [
 				nextStr: Function.prototype.toString.call(proto.next),
 				nextName: proto.next.name,
 			};
-		})()`
+		})()`,
 	),
 
 	// A method read off an instance must be the very same function object as the
@@ -203,7 +203,7 @@ export default [
 				responseClone: r.clone === Response.prototype.clone,
 				sameHeadersTwice: r.headers === r.headers,
 			};
-		})()`
+		})()`,
 	),
 
 	// Detached methods must still work on a real receiver, and must still brand
@@ -220,7 +220,7 @@ export default [
 			try { get.call(null, "x"); out.onNull = "no throw"; }
 			catch (e) { out.onNull = e.name; }
 			return out;
-		})()`
+		})()`,
 	),
 
 	probe(
@@ -239,7 +239,7 @@ export default [
 				catch (e) { out[label] = e.name; }
 			}
 			return out;
-		})()`
+		})()`,
 	),
 
 	// instanceof and Symbol.toStringTag on the objects themselves
@@ -263,7 +263,7 @@ export default [
 				reqOwn: Object.getOwnPropertyNames(req).join(","),
 				hdrOwn: Object.getOwnPropertyNames(r.headers).join(","),
 			};
-		})()`
+		})()`,
 	),
 
 	// Constructor shape: arity and the prototype property's descriptor.
@@ -281,7 +281,7 @@ export default [
 				"w" + d.writable + "e" + d.enumerable + "c" + d.configurable,
 				Object.getOwnPropertyNames(C).join("|"),
 			].join("=");
-		}).join(" ~ "))()`
+		}).join(" ~ "))()`,
 	),
 
 	// Errors thrown by intercepted members: the constructor, the name, and
@@ -314,7 +314,7 @@ export default [
 				}
 			}
 			return out;
-		})()`
+		})()`,
 	),
 
 	// A stack captured inside a callback the interceptor invokes must not name

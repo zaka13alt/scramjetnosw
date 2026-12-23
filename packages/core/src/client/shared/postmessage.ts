@@ -21,15 +21,15 @@ import { incumbentFor, interceptDepth } from "./incumbency";
 const readWindowPostMessageOptions = dictionaryReader(
 	"WindowPostMessageOptions",
 	{ targetOrigin: 'USVString = "/"' },
-	{ transfer: "sequence<object> = []" }
+	{ transfer: "sequence<object> = []" },
 );
 const toTargetOrigin = idlConverter(
 	"USVString",
-	"Failed to execute 'postMessage' on 'Window': The provided value cannot be converted to a string."
+	"Failed to execute 'postMessage' on 'Window': The provided value cannot be converted to a string.",
 );
 const toTransfer = idlConverter(
 	"sequence<object>",
-	"Failed to execute 'postMessage' on 'Window': The provided value cannot be converted to a sequence."
+	"Failed to execute 'postMessage' on 'Window': The provided value cannot be converted to a sequence.",
 );
 
 /**
@@ -122,78 +122,80 @@ export default function (client: ScramjetClient, self: Self) {
 	};
 
 	if (iswindow) {
-		client.Intercept(class extends GlobalScope {
-			// https://html.spec.whatwg.org/multipage/web-messaging.html#window-post-message-steps
-			static postMessage(...args: any[]) {
-				// https://webidl.spec.whatwg.org/#dfn-create-operation-function
-				// the receiver is checked before any argument is converted, and
-				// converting the options runs getters. A global member gets no
-				// `checkReceiver` from `Intercept`, so the brand check is a side
-				// effect free native getter on the page's own receiver. `super` is
-				// no use on a GlobalScope static - see `GlobalScope` in client.ts
-				const native = new client.native.window(this);
-				void native.closed;
+		client.Intercept(
+			class extends GlobalScope {
+				// https://html.spec.whatwg.org/multipage/web-messaging.html#window-post-message-steps
+				static postMessage(...args: any[]) {
+					// https://webidl.spec.whatwg.org/#dfn-create-operation-function
+					// the receiver is checked before any argument is converted, and
+					// converting the options runs getters. A global member gets no
+					// `checkReceiver` from `Intercept`, so the brand check is a side
+					// effect free native getter on the page's own receiver. `super` is
+					// no use on a GlobalScope static - see `GlobalScope` in client.ts
+					const native = new client.native.window(this);
+					void native.closed;
 
-				// too few arguments: the native throws the arity error itself
-				if (args.length === 0) return (native.postMessage as () => void)();
+					// too few arguments: the native throws the arity error itself
+					if (args.length === 0) return (native.postMessage as () => void)();
 
-				// the incumbent is whoever called in, which has to be asked
-				// before anything below can run page code: converting the
-				// options runs getters, and a getter that posts a message of
-				// its own is not the caller of this one
-				let sender: ScramjetClient | null | undefined = incumbentFor(
-					client,
-					interceptDepth(client)
-				);
-				if (incumbencyMode(client.context) === "none") {
-					// `none` records no evidence. The payload's prototype is not
-					// evidence of the caller either, but it is all this mode has
-					sender = getLegacyRealm(args);
-				}
-				// no script on the stack and no bound sink running: nothing to
-				// answer with but the realm being called
-				sender ??= client;
-
-				const message = args[0];
-				const { targetOrigin, transfer } = resolveWindowPostMessage(args);
-
-				let target: string | null;
-				if (targetOrigin === "*") {
-					target = null;
-				} else if (targetOrigin === "/") {
-					target = sender.originKey;
-				} else {
-					let origin: string;
-					try {
-						origin = new _URL(targetOrigin).origin;
-					} catch {
-						throw client.errors.domException("SyntaxError", {
-							execute: "postMessage",
-							on: "Window",
-							detail: `Invalid target origin '${targetOrigin}' in a call to 'postMessage'.`,
-						});
+					// the incumbent is whoever called in, which has to be asked
+					// before anything below can run page code: converting the
+					// options runs getters, and a getter that posts a message of
+					// its own is not the caller of this one
+					let sender: ScramjetClient | null | undefined = incumbentFor(
+						client,
+						interceptDepth(client),
+					);
+					if (incumbencyMode(client.context) === "none") {
+						// `none` records no evidence. The payload's prototype is not
+						// evidence of the caller either, but it is all this mode has
+						sender = getLegacyRealm(args);
 					}
-					// a URL with an opaque origin gets a fresh one, equal to no
-					// document's
-					target =
-						origin === "null" ? `about-opaque://${Math_random()}` : origin;
+					// no script on the stack and no bound sink running: nothing to
+					// answer with but the realm being called
+					sender ??= client;
+
+					const message = args[0];
+					const { targetOrigin, transfer } = resolveWindowPostMessage(args);
+
+					let target: string | null;
+					if (targetOrigin === "*") {
+						target = null;
+					} else if (targetOrigin === "/") {
+						target = sender.originKey;
+					} else {
+						let origin: string;
+						try {
+							origin = new _URL(targetOrigin).origin;
+						} catch {
+							throw client.errors.domException("SyntaxError", {
+								execute: "postMessage",
+								on: "Window",
+								detail: `Invalid target origin '${targetOrigin}' in a call to 'postMessage'.`,
+							});
+						}
+						// a URL with an opaque origin gets a fresh one, equal to no
+						// document's
+						target =
+							origin === "null" ? `about-opaque://${Math_random()}` : origin;
+					}
+
+					const envelope: WindowMessageEnvelope = {
+						$scramjet$messagetype: "window",
+						$scramjet$origin: serializeOriginKey(sender.originKey),
+						$scramjet$data: message,
+						$scramjet$clientid: sender.id,
+						$scramjet$target: target,
+					};
+
+					// serialization, transfer and its errors, and the queued task
+					// are all the native's. Every document here shares the proxy's
+					// real origin, so the native's own origin check is left at "/",
+					// and the page's is made by the recipient - see `event.ts`
+					native.postMessage(envelope, "/", transfer);
 				}
-
-				const envelope: WindowMessageEnvelope = {
-					$scramjet$messagetype: "window",
-					$scramjet$origin: serializeOriginKey(sender.originKey),
-					$scramjet$data: message,
-					$scramjet$clientid: sender.id,
-					$scramjet$target: target,
-				};
-
-				// serialization, transfer and its errors, and the queued task
-				// are all the native's. Every document here shares the proxy's
-				// real origin, so the native's own origin check is left at "/",
-				// and the page's is made by the recipient - see `event.ts`
-				native.postMessage(envelope, "/", transfer);
-			}
-		});
+			},
+		);
 
 		// a bound `postMessage` carries its binder's incumbent
 		client.box.incumbentSinks.add(Reflect_get(self, "postMessage"));
@@ -246,39 +248,45 @@ export default function (client: ScramjetClient, self: Self) {
 	};
 
 	if (isworker) {
-		client.Intercept(class extends GlobalScope {
-			@Arguments(
-				"any",
-				"optional (sequence<object> or StructuredSerializeOptions) = {}"
-			)
-			static postMessage(message: any, transferoptions: any) {
-				// not `super`: in a worker the global's members live on
-				// `WorkerGlobalScope.prototype`, where `super` never looks
-				new client.native.window(this).postMessage(
-					makeWorkerPostMessageBody(message),
-					transferoptions
-				);
-			}
-		});
+		client.Intercept(
+			class extends GlobalScope {
+				@Arguments(
+					"any",
+					"optional (sequence<object> or StructuredSerializeOptions) = {}",
+				)
+				static postMessage(message: any, transferoptions: any) {
+					// not `super`: in a worker the global's members live on
+					// `WorkerGlobalScope.prototype`, where `super` never looks
+					new client.native.window(this).postMessage(
+						makeWorkerPostMessageBody(message),
+						transferoptions,
+					);
+				}
+			},
+		);
 	}
 
-	client.Intercept(class extends MessagePort {
-		@Arguments(
-			"any",
-			"optional (sequence<object> or StructuredSerializeOptions) = {}"
-		)
-		postMessage(message: any, transferoptions: any) {
-			super.postMessage(makeWorkerPostMessageBody(message), transferoptions);
-		}
-	});
+	client.Intercept(
+		class extends MessagePort {
+			@Arguments(
+				"any",
+				"optional (sequence<object> or StructuredSerializeOptions) = {}",
+			)
+			postMessage(message: any, transferoptions: any) {
+				super.postMessage(makeWorkerPostMessageBody(message), transferoptions);
+			}
+		},
+	);
 
-	client.Intercept(class extends Worker {
-		@Arguments(
-			"any",
-			"optional (sequence<object> or StructuredSerializeOptions) = {}"
-		)
-		postMessage(message: any, transferoptions: any) {
-			super.postMessage(makeWorkerPostMessageBody(message), transferoptions);
-		}
-	});
+	client.Intercept(
+		class extends Worker {
+			@Arguments(
+				"any",
+				"optional (sequence<object> or StructuredSerializeOptions) = {}",
+			)
+			postMessage(message: any, transferoptions: any) {
+				super.postMessage(makeWorkerPostMessageBody(message), transferoptions);
+			}
+		},
+	);
 }

@@ -19,7 +19,7 @@ export default [
 		eval("var rv6sloppyvar = 1");
 		assertEqual(typeof rv6sloppyvar, "number", "sloppy eval var leaks");
 		assertEqual(new Function("'use strict'; return this")(), undefined, "strict new Function");
-	`
+	`,
 	),
 	t(
 		"fn-tostring",
@@ -28,7 +28,7 @@ export default [
 		assertEqual(eval("(function f(){ return 1 })").toString(), "function f(){ return 1 }");
 		function g(x) { return x; }
 		assertEqual(g.toString(), "function g(x) { return x; }");
-	`
+	`,
 	),
 	htmlTest({
 		name: "rv6-pre-inline-strict-and-lineno",
@@ -67,6 +67,6 @@ runTest(async () => {
 		assertEqual(s.textContent, "window.__cs = document.currentScript === s0;", "script text not showing prelude");
 		assertEqual(s.text, s.textContent);
 		assertEqual(s.innerHTML, s.textContent);
-	`
+	`,
 	),
 ] as Test[];

@@ -13,7 +13,7 @@ export default scen.map(([n, first]) =>
 		name: "rv22-selfnav-" + n,
 		routes: {
 			"/": page(
-				`<script>setTimeout(() => { location.href = "/p2"; }, 50);</script>`
+				`<script>setTimeout(() => { location.href = "/p2"; }, 50);</script>`,
 			),
 			"/p2": page(`<script>
 				const k = "rv22self";
@@ -37,9 +37,9 @@ export default scen.map(([n, first]) =>
 				const d = find(r, (x) => x.done);
 				expect(
 					d.before === d.after,
-					"history.length " + d.before + " -> " + d.after + " at " + d.at
+					"history.length " + d.before + " -> " + d.after + " at " + d.at,
 				);
-			}
+			},
 		),
-	})
+	}),
 );

@@ -86,13 +86,13 @@ export default [
 						.find(
 							(f: any) =>
 								f.url().includes("localhost%3A" + port) &&
-								!f.url().includes("icon")
+								!f.url().includes("icon"),
 						);
 				console.log(
 					"RV14SVG " +
 						(await collect(async (s) => fr()!.evaluate(s))) +
 						"\nERRS " +
-						JSON.stringify(errs)
+						JSON.stringify(errs),
 				);
 			} finally {
 				server.closeAllConnections();

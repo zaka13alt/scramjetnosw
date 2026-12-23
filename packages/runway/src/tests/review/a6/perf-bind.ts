@@ -29,8 +29,8 @@ for (const mode of [undefined, "lazystamp"]) {
 		document.title = JSON.stringify(out);
 		throw new Error("RV6PERF " + JSON.stringify(Object.fromEntries(Object.entries(out).map(([k,v])=>[k,Math.round(v)]))));
 	`,
-			mode
-		)
+			mode,
+		),
 	);
 }
 tests.push(
@@ -70,8 +70,8 @@ tests.push(
 	assertEqual(qs("body"), document.body);
 	assertEqual(Object.getPrototypeOf(pm), Function.prototype);
 	assert(!Object.prototype.hasOwnProperty.call(pm, "prototype"), "bound has no prototype");
-`
-	)
+`,
+	),
 );
 tests.push(
 	t(
@@ -85,8 +85,8 @@ tests.push(
 	window.postMessage("y", "*");
 	await ms;
 	assertEqual(reads + ":" + writes, "0:0", "page accessor untouched");
-`
-	)
+`,
+	),
 );
 tests.push(
 	t(
@@ -99,8 +99,8 @@ tests.push(
 	await ms;
 	assertEqual(calls, 0, "page prepareStackTrace invoked by postMessage");
 	delete Error.prepareStackTrace;
-`
-	)
+`,
+	),
 );
 tests.push(
 	t(
@@ -110,8 +110,8 @@ tests.push(
 	const ms = new Promise(r => addEventListener("message", (e) => r(e.origin), { once: true }));
 	window.postMessage("y", "*");
 	assertEqual(await ms, location.origin);
-`
-	)
+`,
+	),
 );
 tests.push(
 	t(
@@ -124,7 +124,7 @@ tests.push(
 	assertEqual(r[0], location.origin); assert(r[1]);
 	assertEqual(Error.stackTraceLimit, 0);
 	Error.stackTraceLimit = 10;
-`
-	)
+`,
+	),
 );
 export default tests;

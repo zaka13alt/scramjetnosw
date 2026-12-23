@@ -40,11 +40,11 @@ function expectedRange(expected: string): string {
 function assertVersionCompatible(
 	packageName: string,
 	expected: string,
-	actual: string
+	actual: string,
 ) {
 	if (!isCompatible(expected, actual)) {
 		throw new Error(
-			`${packageName} version mismatch: this build expects ${expectedRange(expected)}, but the loaded runtime is ${actual}`
+			`${packageName} version mismatch: this build expects ${expectedRange(expected)}, but the loaded runtime is ${actual}`,
 		);
 	}
 }
@@ -52,13 +52,13 @@ function assertVersionCompatible(
 export function assertRuntimeScramjetVersion() {
 	if (typeof scramjetVersionInfo === "undefined") {
 		throw new Error(
-			"@mercuryworkshop/scramjet is not loaded. Load scramjet before the controller."
+			"@mercuryworkshop/scramjet is not loaded. Load scramjet before the controller.",
 		);
 	}
 
 	assertVersionCompatible(
 		"@mercuryworkshop/scramjet",
 		SCRAMJET_EXPECTED_VERSION,
-		scramjetVersionInfo.version
+		scramjetVersionInfo.version,
 	);
 }

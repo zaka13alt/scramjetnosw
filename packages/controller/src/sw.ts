@@ -45,7 +45,7 @@ class ControllerReference {
 	constructor(
 		public prefix: string,
 		public id: string,
-		port: MessagePort
+		port: MessagePort,
 	) {
 		this.rpc = new RpcHelper(
 			{
@@ -77,7 +77,7 @@ class ControllerReference {
 								new Promise<string>((resolve) => {
 									// Resolve with the id so we know which client replied.
 									cookieResolvers[id] = () => resolve(id);
-								})
+								}),
 							);
 						}
 					}
@@ -92,13 +92,13 @@ class ControllerReference {
 							timeoutId = setTimeout(() => {
 								if (!responded) {
 									const pending = ids.filter(
-										(id) => cookieResolvers[id] !== undefined
+										(id) => cookieResolvers[id] !== undefined,
 									);
 									console.error(
 										"timed out waiting for set cookie response (deadlock?): " +
 											`cookies=${cookies.length} clients=${clients.length} ` +
 											`pending=${pending.length}/${ids.length} ` +
-											`clientUrls=${clients.map((c) => c.url).join(",")}`
+											`clientUrls=${clients.map((c) => c.url).join(",")}`,
 									);
 								}
 								resolve();
@@ -130,7 +130,7 @@ class ControllerReference {
 			"tabchannel-" + id,
 			(data, transfer) => {
 				port.postMessage(data, transfer);
-			}
+			},
 		);
 		port.onmessage = (e: MessageEvent) => {
 			this.rpc.recieve(e.data);
@@ -195,7 +195,7 @@ async function rememberPrefix(prefix: string) {
 			PREFIX_KEY,
 			new Response(JSON.stringify(knownPrefixes), {
 				headers: { "content-type": "application/json" },
-			})
+			}),
 		);
 	} catch (e) {
 		console.error("failed to store controller prefix", e);
@@ -244,7 +244,7 @@ function tabIdFromPath(pathname: string): string | null {
 }
 
 async function findTabForPath(
-	pathname: string
+	pathname: string,
 ): Promise<ControllerReference | undefined> {
 	const tab = tabs.find((tab) => pathname.startsWith(tab.prefix));
 	if (tab) return tab;
@@ -311,7 +311,7 @@ export async function route(event: FetchEvent): Promise<Response> {
 		if (!tab) {
 			return new Response(
 				"Proxy controller for this page is gone; reload the proxy page.",
-				{ status: 503, headers: { "content-type": "text/plain" } }
+				{ status: 503, headers: { "content-type": "text/plain" } },
 			);
 		}
 		const client = await clients.get(event.clientId);
@@ -370,7 +370,7 @@ export async function route(event: FetchEvent): Promise<Response> {
 			requestBody instanceof ReadableStream ||
 				requestBody instanceof ArrayBuffer
 				? [requestBody]
-				: undefined
+				: undefined,
 		);
 
 		return new Response(response.body, {

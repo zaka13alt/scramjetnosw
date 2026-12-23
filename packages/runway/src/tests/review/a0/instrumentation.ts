@@ -56,7 +56,7 @@ export default [
 		`
 		assert(window.Sentry, "Sentry loaded");
 		Sentry.init({ dsn: "https://public@o0.ingest.sentry.io/0", integrations: [Sentry.browserTracingIntegration()], tracesSampleRate: 1.0, transport: () => ({ send: () => Promise.resolve({}), flush: () => Promise.resolve(true) }) });
-		`
+		`,
 	),
 	page(
 		"datadog-rum",
@@ -64,37 +64,37 @@ export default [
 		`
 		assert(window.DD_RUM, "DD_RUM loaded");
 		DD_RUM.init({ clientToken: "pub00000000000000000000000000000000", applicationId: "00000000-0000-0000-0000-000000000000", site: "datadoghq.com", service: "rv0", sessionSampleRate: 100, trackResources: true, trackLongTasks: true, trackUserInteractions: true, allowFallbackToLocalStorage: true });
-		`
+		`,
 	),
 	page(
 		"corejs-full",
 		`<script src="https://cdn.jsdelivr.net/npm/core-js-bundle@3.38.1/minified.js"></script>`,
-		`assert(typeof structuredClone === "function", "core-js loaded");`
+		`assert(typeof structuredClone === "function", "core-js loaded");`,
 	),
 	page(
 		"zonejs",
 		`<script src="https://cdn.jsdelivr.net/npm/zone.js@0.14.10/fesm2015/zone.min.js"></script>`,
-		`assert(window.Zone, "zone.js loaded"); await Zone.current.fork({ name: "rv0" }).run(async () => {});`
+		`assert(window.Zone, "zone.js loaded"); await Zone.current.fork({ name: "rv0" }).run(async () => {});`,
 	),
 	page(
 		"gtag",
 		`<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 		 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-XXXXXXXXXX");</script>`,
-		`await new Promise((r) => setTimeout(r, 1500));`
+		`await new Promise((r) => setTimeout(r, 1500));`,
 	),
 	page(
 		"posthog",
 		`<script src="https://cdn.jsdelivr.net/npm/posthog-js@1.166.0/dist/array.full.js"></script>`,
-		`assert(window.posthog, "posthog loaded"); posthog.init("phc_test", { api_host: "https://us.i.posthog.com", autocapture: true, capture_pageview: true, disable_session_recording: false });`
+		`assert(window.posthog, "posthog loaded"); posthog.init("phc_test", { api_host: "https://us.i.posthog.com", autocapture: true, capture_pageview: true, disable_session_recording: false });`,
 	),
 	page(
 		"logrocket-like-rrweb",
 		`<script src="https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.4/dist/rrweb.min.js"></script>`,
-		`assert(window.rrweb, "rrweb loaded"); const events = []; window.__stop = rrweb.record({ emit: (e) => events.push(e) }); await new Promise((r) => setTimeout(r, 200)); assert(events.length > 0, "rrweb recorded events: " + events.length);`
+		`assert(window.rrweb, "rrweb loaded"); const events = []; window.__stop = rrweb.record({ emit: (e) => events.push(e) }); await new Promise((r) => setTimeout(r, 200)); assert(events.length > 0, "rrweb recorded events: " + events.length);`,
 	),
 	page(
 		"polyfill-whatwg-fetch",
 		`<script src="https://cdn.jsdelivr.net/npm/whatwg-fetch@3.6.20/dist/fetch.umd.js"></script>`,
-		`window.fetch = window.WHATWGFetch.fetch;`
+		`window.fetch = window.WHATWGFetch.fetch;`,
 	),
 ];

@@ -131,7 +131,7 @@ function boundCallbackTest(mode: "pst" | "stamp" | "lazystamp") {
 				`,
 			},
 		}),
-		{ incumbencyMode: mode, timeoutMs: 10000 }
+		{ incumbencyMode: mode, timeoutMs: 10000 },
 	);
 }
 
@@ -150,7 +150,7 @@ const strictAfterComment = Object.assign(
 			}, true);
 		</script></body></html>`,
 	}),
-	{ incumbencyMode: "pst" as const, timeoutMs: 10000 }
+	{ incumbencyMode: "pst" as const, timeoutMs: 10000 },
 );
 
 const noneArrayPayload = Object.assign(
@@ -164,7 +164,7 @@ const noneArrayPayload = Object.assign(
 			window.postMessage(["array-payload"], "*");
 		`,
 	}),
-	{ incumbencyMode: "none" as const, timeoutMs: 10000 }
+	{ incumbencyMode: "none" as const, timeoutMs: 10000 },
 );
 
 export default [

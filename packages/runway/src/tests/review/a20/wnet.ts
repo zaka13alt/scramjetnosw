@@ -49,8 +49,8 @@ export default [
 					s.on("message", (m, bin) =>
 						s.send(m, {
 							binary: bin,
-						})
-					)
+						}),
+					),
 				);
 				server.on("request", (req: any, res: any) => {
 					if (res.headersSent) return;
@@ -135,6 +135,6 @@ export default [
 		}),
 		{
 			timeoutMs: 60000,
-		}
+		},
 	),
 ];

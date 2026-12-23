@@ -52,11 +52,11 @@ function makeRequestURL(key, origins, params) {
 
 function retrieve(key, options) {
 	return fetch(
-		"/fetch/metadata/resources/record-headers.py?retrieve&key=" + key
+		"/fetch/metadata/resources/record-headers.py?retrieve&key=" + key,
 	).then((response) => {
 		if (response.status === 204 && options && options.poll) {
 			return new Promise((resolve) => setTimeout(resolve, 300)).then(() =>
-				retrieve(key, options)
+				retrieve(key, options),
 			);
 		}
 

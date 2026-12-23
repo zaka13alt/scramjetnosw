@@ -17,8 +17,8 @@ export default [
 		check: chk(L, (r, ctx) =>
 			expect(
 				find(r, (x) => x.landed).href === ctx.A + "/ih?x=1",
-				"innerHTML link"
-			)
+				"innerHTML link",
+			),
 		),
 	}),
 	nav({
@@ -50,7 +50,7 @@ export default [
 			"/tpl": land,
 		},
 		check: chk(L, (r, ctx) =>
-			expect(find(r, (x) => x.landed).href === ctx.A + "/tpl", "template link")
+			expect(find(r, (x) => x.landed).href === ctx.A + "/tpl", "template link"),
 		),
 	}),
 	nav({
@@ -71,7 +71,7 @@ export default [
 			const l = req(ctx, (l) => l.url === "/clob")!;
 			expect(
 				l && l.method === "POST" && l.body === "action=av&submit=sv&method=mv",
-				"posted " + (l && l.body)
+				"posted " + (l && l.body),
 			);
 		}),
 	}),
@@ -91,7 +91,7 @@ export default [
 			expect(d.ifa === ctx.A + "/img", "input formAction " + d.ifa);
 			expect(
 				d.enctype === "application/x-www-form-urlencoded",
-				"enctype " + d.enctype
+				"enctype " + d.enctype,
 			);
 		}),
 	}),
@@ -106,7 +106,7 @@ export default [
 					setTimeout(() => rep({ done: true }), 1200);
 				}, 50);</script>`),
 			"/mod": page(
-				`<script>rep({ modLanded: true, isPopup: !!window.opener || history.length === 1 });</script>`
+				`<script>rep({ modLanded: true, isPopup: !!window.opener || history.length === 1 });</script>`,
 			),
 		},
 		check: chk(
@@ -114,9 +114,9 @@ export default [
 			(r, ctx) => {
 				expect(
 					!find(r, (x) => x.selfNavigated),
-					"ctrl-click navigated the current page instead of a new tab"
+					"ctrl-click navigated the current page instead of a new tab",
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -126,7 +126,7 @@ export default [
 				window.addEventListener("message", (e) => rep(Object.assign({ fromFrame: true }, e.data)));
 				setTimeout(() => { const w = window.open("/inf", "fr1"); rep({ sameAsFrame: w === frames[0] }); }, 100);</script>`),
 			"/inf": page(
-				`<script>parent.postMessage({ landed: true, name: window.name, framed: window !== parent }, "*");</script>`
+				`<script>parent.postMessage({ landed: true, name: window.name, framed: window !== parent }, "*");</script>`,
 			),
 		},
 		check: chk(
@@ -135,13 +135,13 @@ export default [
 				const f = find(r, (x) => x.fromFrame);
 				expect(
 					f.framed && f.name === "fr1",
-					"opened in iframe " + JSON.stringify(f)
+					"opened in iframe " + JSON.stringify(f),
 				);
 				expect(
 					find(r, (x) => x.sameAsFrame !== undefined).sameAsFrame,
-					"returned frame proxy"
+					"returned frame proxy",
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -152,7 +152,7 @@ export default [
 				f.onload = () => { f.onload = null; setTimeout(() => f.contentDocument.getElementById("l").click(), 50); };
 				window.addEventListener("message", (e) => rep(Object.assign({ fromFrame: true }, e.data)));</script>`),
 			"/fromsrcdoc": page(
-				`<script>parent.postMessage({ landed: true, href: location.href, ref: document.referrer }, "*");</script>`
+				`<script>parent.postMessage({ landed: true, href: location.href, ref: document.referrer }, "*");</script>`,
 			),
 		},
 		check: chk(
@@ -161,9 +161,9 @@ export default [
 				const f = find(r, (x) => x.fromFrame);
 				expect(
 					f.href === ctx.A + "/fromsrcdoc",
-					"srcdoc link resolves against parent " + f.href
+					"srcdoc link resolves against parent " + f.href,
 				);
-			}
+			},
 		),
 	}),
 ];

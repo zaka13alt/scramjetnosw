@@ -17,7 +17,7 @@ export default [
 				if (p === "/landed.html") res.end("<body>landed</body>");
 				else if (p === "/child.html")
 					res.end(
-						`<body><a id=l target=_top href="/landed.html?via=child">go</a></body>`
+						`<body><a id=l target=_top href="/landed.html?via=child">go</a></body>`,
 					);
 				else
 					res.end(`<body><div id=out></div><script>const NOTOUCH = ${process.env.RV14_NOTOUCH ? "true" : "false"};
@@ -48,7 +48,7 @@ export default [
 				const urls = page
 					.frames()
 					.map((f: any) =>
-						decodeURIComponent(f.url()).replace(/localhost:\d+/g, "H")
+						decodeURIComponent(f.url()).replace(/localhost:\d+/g, "H"),
 					)
 					.filter((u: string) => u.includes("landed"));
 				console.log(
@@ -61,7 +61,7 @@ export default [
 						" newPages=" +
 						pages.length +
 						" allPages=" +
-						page.context().pages().length
+						page.context().pages().length,
 				);
 			} finally {
 				server.closeAllConnections();

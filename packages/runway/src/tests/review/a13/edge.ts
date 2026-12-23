@@ -161,7 +161,7 @@ function page(section: string) {
 			if (section !== "parsed" && section !== "parsed-" + tag) return;
 			const val = v.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 			parsed += `<${tag} data-e="${e}" data-i="${i}" ${tag === "script" ? 'type="text/x-none"' : ""} ${n}="${val}">${["img", "link"].includes(tag) ? "" : `</${tag}>`}\n`;
-		})
+		}),
 	);
 	return `<!DOCTYPE html><html><head><meta charset=utf-8></head><body><div id=host></div>${section.startsWith("parsed") ? `<div id=parsed hidden>${parsed}</div>` : ""}<script>window.SECTION=${JSON.stringify(section)}</script><script>${JS}</script></body></html>`;
 }
@@ -176,5 +176,5 @@ export default [
 	htmlTest({
 		name: "rv13-edge-" + sec,
 		html: page(sec),
-	})
+	}),
 );

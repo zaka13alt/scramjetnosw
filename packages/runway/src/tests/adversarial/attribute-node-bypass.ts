@@ -59,7 +59,7 @@ export default [
 					ctx.fail(
 						"the subresource was fetched outside the proxy (Referer=" +
 							referer +
-							")"
+							")",
 					);
 				} else {
 					ctx.pass();
@@ -95,7 +95,7 @@ export default [
 					ctx.fail(
 						"the subresource was fetched outside the proxy (Referer=" +
 							referer +
-							")"
+							")",
 					);
 				} else {
 					ctx.pass();

@@ -58,7 +58,7 @@ export default [
 		`,
 			],
 		}),
-		{ n: 2 }
+		{ n: 2 },
 	),
 	// top -> child(P0) -> grandchild(P1) -> great-grandchild(top origin) : great-grandchild posts to top with exact origin; top replies via e.source
 	withOrigins(
@@ -109,7 +109,7 @@ export default [
 		`,
 				],
 			}),
-		}
+		},
 	),
 	// opaque (sandboxed) child and data: child
 	withOrigins(
@@ -154,7 +154,7 @@ export default [
 			addEventListener("message", (e) => parent.postMessage({ opback: 1, seen: [e.origin === "http://localhost:" + location.port ? "self" : e.origin.replace(/\\d+/, "N"), e.source === parent, self.origin] }, "*"));
 		`,
 			],
-		})
+		}),
 	),
 	// call shapes from a cross-origin child (pst attribution)
 	withOrigins(
@@ -220,6 +220,6 @@ export default [
 		}),
 		{
 			scramjetOnly: false,
-		}
+		},
 	),
 ] as Test[];

@@ -26,7 +26,7 @@ export async function rewriteBody(
 	handler: ScramjetFetchHandler,
 	request: ScramjetFetchRequest,
 	parsed: ScramjetFetchParsed,
-	response: BareResponse
+	response: BareResponse,
 ): Promise<BodyType> {
 	switch (parsed.destination) {
 		case "iframe":
@@ -36,7 +36,7 @@ export async function rewriteBody(
 				const bytes = new _Uint8Array(buf);
 				const encoding = sniffEncoding(
 					bytes,
-					response.headers.get("content-type")
+					response.headers.get("content-type"),
 				);
 				const htmlContent = new _TextDecoder(encoding).decode(bytes);
 
@@ -64,7 +64,7 @@ export async function rewriteBody(
 					response.url,
 					handler.context,
 					parsed.meta,
-					parsed.isModule
+					parsed.isModule,
 				);
 
 				if (flagEnabled("debugSourceURL", handler.context)) {
@@ -87,7 +87,7 @@ export async function rewriteBody(
 				response.url,
 				handler.context,
 				parsed.meta,
-				parsed.isModule
+				parsed.isModule,
 			);
 		default:
 			return response.body;

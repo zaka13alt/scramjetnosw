@@ -7,7 +7,7 @@ const t = (name: string, js: string) =>
 		}),
 		{
 			timeoutMs: 20000,
-		}
+		},
 	);
 export default [
 	t(
@@ -20,7 +20,7 @@ export default [
 		assert(d.getElementById("x"), "second document.open starts fresh: " + d.body.innerHTML);
 		d.open(); d.write('<scr'); d.write('ipt>parent.__w = location.href<\/script>'); d.close();
 		assertEqual(window.__w, location.href, "split script after reopen runs with proxied location");
-	`
+	`,
 	),
 	t(
 		"docopen-self-after-load",
@@ -38,7 +38,7 @@ export default [
 		assert(!window.__r[2].includes("/~/"), "document.URL: " + window.__r[2]);
 		const r = await w.fetch("/nothing2").then((x) => x.status, (e) => "err " + e);
 		assertEqual(r, 404, "fetch still rewritten after document.open");
-	`
+	`,
 	),
 	t(
 		"many-frames-then-postmessage",
@@ -53,7 +53,7 @@ export default [
 		for (let i = 0; i < 2000; i++) { const a = document.createElement("a"); a.href = "/x" + i; void a.href; }
 		const dt = performance.now() - s;
 		assert(dt < 2000, "attribute ops after 150 frames took " + dt);
-	`
+	`,
 	),
 	t(
 		"iframe-init-cost",
@@ -62,7 +62,7 @@ export default [
 		for (let i = 0; i < 60; i++) { const s = performance.now(); const f = document.createElement("iframe"); document.body.appendChild(f); void f.contentWindow.document; times.push(performance.now() - s); f.remove(); }
 		const med = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
 		throw new Error("RESULT first10med=" + med(times.slice(0, 10)).toFixed(1) + "ms last10med=" + med(times.slice(-10)).toFixed(1) + "ms");
-	`
+	`,
 	),
 	t(
 		"worker-init-cost",
@@ -77,6 +77,6 @@ export default [
 		}
 		const med = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
 		throw new Error("RESULT worker-first-message-median=" + med(times).toFixed(1) + "ms");
-	`
+	`,
 	),
 ] as Test[];

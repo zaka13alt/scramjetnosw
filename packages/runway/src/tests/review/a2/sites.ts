@@ -24,7 +24,7 @@ export default sites.map(([name, url]) =>
 		fn: async ({ page, frame, navigate }) => {
 			const errors: string[] = [];
 			page.on("pageerror", (e) =>
-				errors.push("PAGEERROR " + String(e.message).slice(0, 200))
+				errors.push("PAGEERROR " + String(e.message).slice(0, 200)),
 			);
 			page.on("console", (m) => {
 				if (m.type() === "error")
@@ -43,8 +43,8 @@ export default sites.map(([name, url]) =>
 			}
 			const uniq = [...new Set(errors)];
 			throw new Error(
-				"SITEREPORT " + info + "\n" + uniq.slice(0, 40).join("\n")
+				"SITEREPORT " + info + "\n" + uniq.slice(0, 40).join("\n"),
 			);
 		},
-	})
+	}),
 );

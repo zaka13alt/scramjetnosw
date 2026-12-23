@@ -50,7 +50,7 @@ runTest(async () => {
 							"Content-Type": "text/javascript",
 						});
 						res.end(
-							`import { v } from "/dep.js"; window.RES[${JSON.stringify("")} + (${JSON.stringify(Object.fromEntries(Object.keys(ORDERS).map((k, i) => [String(i + 1), k])))})[new URL(import.meta.url).searchParams.get("o")] ] = "module ran " + v;`
+							`import { v } from "/dep.js"; window.RES[${JSON.stringify("")} + (${JSON.stringify(Object.fromEntries(Object.keys(ORDERS).map((k, i) => [String(i + 1), k])))})[new URL(import.meta.url).searchParams.get("o")] ] = "module ran " + v;`,
 						);
 					} else if (u.pathname === "/dep.js") {
 						res.writeHead(200, {
@@ -62,7 +62,7 @@ runTest(async () => {
 							"Content-Type": "text/javascript",
 						});
 						res.end(
-							`window.RES["module-then-classic"] = "classic ran " + (typeof document.currentScript);`
+							`window.RES["module-then-classic"] = "classic ran " + (typeof document.currentScript);`,
 						);
 					} else {
 						res.writeHead(404);

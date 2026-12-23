@@ -42,7 +42,7 @@ export default [
 					"Content-Type": "image/svg+xml",
 				});
 				res.end(
-					'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><symbol id="ic" viewBox="0 0 10 10"><rect width="10" height="10"/></symbol><rect width="10" height="10"/></svg>'
+					'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><symbol id="ic" viewBox="0 0 10 10"><rect width="10" height="10"/></symbol><rect width="10" height="10"/></svg>',
 				);
 				return true;
 			}

@@ -24,7 +24,7 @@ export default [
 					res.end(
 						"<!DOCTYPE html><html><body><script>window.__ck = " +
 							JSON.stringify(req.headers.cookie || "(none)") +
-							";</script></body></html>"
+							";</script></body></html>",
 					);
 					return;
 				}

@@ -143,7 +143,7 @@ export default function (client: ScramjetClient, self: Self) {
 
 	const convertHeadersInit = idlConverter(
 		"(sequence<sequence<ByteString>> or record<ByteString, ByteString>)",
-		"Failed to read the 'headers' property from 'RequestInit': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'."
+		"Failed to read the 'headers' property from 'RequestInit': The provided value is not of type '(record<ByteString, ByteString> or sequence<sequence<ByteString>>)'.",
 	);
 
 	/**
@@ -231,7 +231,7 @@ export default function (client: ScramjetClient, self: Self) {
 					eventSourceEligible: "required boolean",
 					triggerEligible: "required boolean",
 				},
-				client.box
+				client.box,
 			),
 			// Chrome's is `any`, converted by the constructor steps rather
 			// than here: a string's `toString` runs after every member is read
@@ -253,17 +253,17 @@ export default function (client: ScramjetClient, self: Self) {
 			sharedStorageWritable: "boolean",
 			signal: "AbortSignal?",
 			targetAddressSpace: "DOMString",
-		}
+		},
 	);
 
 	const requestInitReader = dictionaryReaderOf(
 		"RequestInit",
 		REQUEST_INIT,
-		client.box
+		client.box,
 	);
 	const readRequestInit = (
 		value: unknown,
-		site: NativeErrorSite
+		site: NativeErrorSite,
 	): Record<string, unknown> => {
 		const init = requestInitReader(value);
 		// resolved once the whole dictionary has been converted, as the
@@ -321,7 +321,7 @@ export default function (client: ScramjetClient, self: Self) {
 		request: Request,
 		n: Request,
 		url: string,
-		signalReplaced: boolean
+		signalReplaced: boolean,
 	): Promise<Request> => {
 		if (!signalReplaced && new client.native.AbortSignal(n.signal).aborted) {
 			return request;
@@ -369,7 +369,7 @@ export default function (client: ScramjetClient, self: Self) {
 	 */
 	const isOpaqueWithIntegrity = (
 		request: RequestInfo,
-		init: Record<string, unknown>
+		init: Record<string, unknown>,
 	): boolean => {
 		let mode = init.mode as string | undefined;
 		let integrity = init.integrity as string | undefined;
@@ -394,115 +394,121 @@ export default function (client: ScramjetClient, self: Self) {
 		return target.origin !== client.url.origin;
 	};
 
-	client.Intercept(class extends GlobalScope {
-		// RequestInfo is the Fetch typedef `(Request or USVString)`.
-		// https://fetch.spec.whatwg.org/#requestinfo
-		@Arguments("(Request or USVString)", "optional RequestInit")
-		@Returns("Promise<Response>")
-		static async fetch(input: RequestInfo, requestInit?: RequestInit) {
-			const init = readRequestInit(requestInit, {
-				execute: "fetch",
-				on: iswindow ? "Window" : "WorkerGlobalScope",
-			});
-			// through `this` rather than a saved global, so the native's own
-			// receiver check still sees what the page called it on
-			const nativeThis = new client.native.window(this);
+	client.Intercept(
+		class extends GlobalScope {
+			// RequestInfo is the Fetch typedef `(Request or USVString)`.
+			// https://fetch.spec.whatwg.org/#requestinfo
+			@Arguments("(Request or USVString)", "optional RequestInit")
+			@Returns("Promise<Response>")
+			static async fetch(input: RequestInfo, requestInit?: RequestInit) {
+				const init = readRequestInit(requestInit, {
+					execute: "fetch",
+					on: iswindow ? "Window" : "WorkerGlobalScope",
+				});
+				// through `this` rather than a saved global, so the native's own
+				// receiver check still sees what the page called it on
+				const nativeThis = new client.native.window(this);
 
-			let request: RequestInfo;
-			if (typeof input === "string") {
-				request = client.rewriteUrl(input, rewriteUrlOptionsForFetch(init));
-			} else {
-				const n = new client.native.Request(input);
-				const url = proxyUrlFor(n);
-				request =
-					url === null
-						? input
-						: await copyRequest(input, n, url, init.signal !== undefined);
+				let request: RequestInfo;
+				if (typeof input === "string") {
+					request = client.rewriteUrl(input, rewriteUrlOptionsForFetch(init));
+				} else {
+					const n = new client.native.Request(input);
+					const url = proxyUrlFor(n);
+					request =
+						url === null
+							? input
+							: await copyRequest(input, n, url, init.signal !== undefined);
+				}
+
+				const response: Response = await nativeThis.fetch(request, init);
+
+				if (isOpaqueWithIntegrity(request, init)) {
+					throw client.errors.typeError({ detail: "Failed to fetch" });
+				}
+				client.box.taggedResponses.add(response);
+
+				return response;
+			}
+		},
+	);
+
+	client.Intercept(
+		class extends Request {
+			@Constructor("(Request or USVString)", "optional RequestInit")
+			static konstructor(input: RequestInfo, requestInit?: RequestInit) {
+				const init = readRequestInit(requestInit, { construct: "Request" });
+				if (typeof input === "string") {
+					input = client.rewriteUrl(input, rewriteUrlOptionsForFetch(init));
+				}
+
+				// converted already, so the native reads nothing of the page's
+				return new this(input, init);
 			}
 
-			const response: Response = await nativeThis.fetch(request, init);
+			@Type("USVString")
+			get url() {
+				const url = super.url;
+				// in almost every case, the URL is already rewritten
+				// the exception is the request coming off a cache.keys()
+				// worth looking into tagging this instead of the string match/
 
-			if (isOpaqueWithIntegrity(request, init)) {
-				throw client.errors.typeError({ detail: "Failed to fetch" });
-			}
-			client.box.taggedResponses.add(response);
-
-			return response;
-		}
-	});
-
-	client.Intercept(class extends Request {
-		@Constructor("(Request or USVString)", "optional RequestInit")
-		static konstructor(input: RequestInfo, requestInit?: RequestInit) {
-			const init = readRequestInit(requestInit, { construct: "Request" });
-			if (typeof input === "string") {
-				input = client.rewriteUrl(input, rewriteUrlOptionsForFetch(init));
+				return String_startsWith(url, client.context.prefix.href)
+					? client.unrewriteUrl(url)
+					: url;
 			}
 
-			// converted already, so the native reads nothing of the page's
-			return new this(input, init);
-		}
+			// the referrer init was handed to the native as a proxy URL, and one
+			// that is not (`about:client`, or none) is the same for the site
+			@Type("USVString")
+			get referrer() {
+				const referrer = super.referrer;
 
-		@Type("USVString")
-		get url() {
-			const url = super.url;
-			// in almost every case, the URL is already rewritten
-			// the exception is the request coming off a cache.keys()
-			// worth looking into tagging this instead of the string match/
-
-			return String_startsWith(url, client.context.prefix.href)
-				? client.unrewriteUrl(url)
-				: url;
-		}
-
-		// the referrer init was handed to the native as a proxy URL, and one
-		// that is not (`about:client`, or none) is the same for the site
-		@Type("USVString")
-		get referrer() {
-			const referrer = super.referrer;
-
-			return String_startsWith(referrer, client.context.prefix.href)
-				? client.unrewriteUrl(referrer)
-				: referrer;
-		}
-	});
-	client.Intercept(class extends Response {
-		@Constructor("optional BodyInit?", "optional ResponseInit")
-		static konstructor(body?: BodyInit | null, responseInit?: ResponseInit) {
-			return new this(body, readResponseInit(responseInit));
-		}
-
-		@Type("USVString")
-		get url(): string {
-			if (client.box.taggedResponses.has(this)) {
-				return client.unrewriteUrl(super.url);
+				return String_startsWith(referrer, client.context.prefix.href)
+					? client.unrewriteUrl(referrer)
+					: referrer;
 			}
-			return super.url;
-		}
-		@Type("Headers")
-		get headers(): Headers {
-			const headers = super.headers;
-			if (client.box.taggedResponses.has(this)) {
-				// this is a response object that came from a network request. tag it so that the headers can be replaced later
-				client.box.taggedHeaders.add(headers);
-			}
-			return headers;
-		}
-
-		// the clone is a separate Response object, and an untagged one reads
-		// back the *proxy's* URL and the wire's stripped header list. the tag
-		// has to travel with it
-		@Returns("Response")
-		@Arguments()
-		clone(): Response {
-			const cloned = super.clone();
-			if (client.box.taggedResponses.has(this)) {
-				client.box.taggedResponses.add(cloned);
+		},
+	);
+	client.Intercept(
+		class extends Response {
+			@Constructor("optional BodyInit?", "optional ResponseInit")
+			static konstructor(body?: BodyInit | null, responseInit?: ResponseInit) {
+				return new this(body, readResponseInit(responseInit));
 			}
 
-			return cloned;
-		}
-	});
+			@Type("USVString")
+			get url(): string {
+				if (client.box.taggedResponses.has(this)) {
+					return client.unrewriteUrl(super.url);
+				}
+				return super.url;
+			}
+			@Type("Headers")
+			get headers(): Headers {
+				const headers = super.headers;
+				if (client.box.taggedResponses.has(this)) {
+					// this is a response object that came from a network request. tag it so that the headers can be replaced later
+					client.box.taggedHeaders.add(headers);
+				}
+				return headers;
+			}
+
+			// the clone is a separate Response object, and an untagged one reads
+			// back the *proxy's* URL and the wire's stripped header list. the tag
+			// has to travel with it
+			@Returns("Response")
+			@Arguments()
+			clone(): Response {
+				const cloned = super.clone();
+				if (client.box.taggedResponses.has(this)) {
+					client.box.taggedResponses.add(cloned);
+				}
+
+				return cloned;
+			}
+		},
+	);
 
 	/**
 	 * Make the native reject a name the carrier prefix would otherwise rescue.
@@ -524,63 +530,65 @@ export default function (client: ScramjetClient, self: Self) {
 	   `toNativeHeaders`, which calls `new client.native.Headers(this).forEach`.
 	   The rule does not follow the helper call, so it sees a return that skips
 	   `super` and reports it. */
-	client.Intercept(class extends Headers {
-		@Constructor("optional HeadersInit")
-		static konstructor(init?: HeadersInit) {
-			return new this(restoreHeadersInit(init) as HeadersInit);
-		}
-
-		@Arguments("ByteString")
-		@Returns("ByteString?")
-		get(name: string): string | null {
-			if (!client.box.taggedHeaders.has(this)) return super.get(name);
-
-			validateHeaderName(this, name);
-
-			return super.get(carriedHeaderName(name));
-		}
-		@Arguments("ByteString")
-		@Returns("boolean")
-		has(name: string): boolean {
-			if (!client.box.taggedHeaders.has(this)) return super.has(name);
-
-			validateHeaderName(this, name);
-
-			return super.has(carriedHeaderName(name));
-		}
-		keys(): HeadersIterator<string> {
-			if (client.box.taggedHeaders.has(this)) {
-				return toNativeHeaders(this).keys();
-			}
-			return super.keys();
-		}
-		values(): HeadersIterator<string> {
-			if (client.box.taggedHeaders.has(this)) {
-				return toNativeHeaders(this).values();
-			}
-			return super.values();
-		}
-		entries(): HeadersIterator<[string, string]> {
-			if (client.box.taggedHeaders.has(this)) {
-				return toNativeHeaders(this).entries();
-			}
-			return super.entries();
-		}
-		forEach(callbackfn: any, thisArg?: any): void {
-			// a non-callable is the native's TypeError to raise, before any pair
-			if (
-				!client.box.taggedHeaders.has(this) ||
-				typeof callbackfn !== "function"
-			) {
-				return super.forEach(callbackfn, thisArg);
+	client.Intercept(
+		class extends Headers {
+			@Constructor("optional HeadersInit")
+			static konstructor(init?: HeadersInit) {
+				return new this(restoreHeadersInit(init) as HeadersInit);
 			}
 
-			// the callback's third argument is the Headers being iterated, so it
-			// has to be the page's object and not the corrected copy
-			toNativeHeaders(this).forEach((value, key) => {
-				Reflect_apply(callbackfn, thisArg, [value, key, this]);
-			});
-		}
-	});
+			@Arguments("ByteString")
+			@Returns("ByteString?")
+			get(name: string): string | null {
+				if (!client.box.taggedHeaders.has(this)) return super.get(name);
+
+				validateHeaderName(this, name);
+
+				return super.get(carriedHeaderName(name));
+			}
+			@Arguments("ByteString")
+			@Returns("boolean")
+			has(name: string): boolean {
+				if (!client.box.taggedHeaders.has(this)) return super.has(name);
+
+				validateHeaderName(this, name);
+
+				return super.has(carriedHeaderName(name));
+			}
+			keys(): HeadersIterator<string> {
+				if (client.box.taggedHeaders.has(this)) {
+					return toNativeHeaders(this).keys();
+				}
+				return super.keys();
+			}
+			values(): HeadersIterator<string> {
+				if (client.box.taggedHeaders.has(this)) {
+					return toNativeHeaders(this).values();
+				}
+				return super.values();
+			}
+			entries(): HeadersIterator<[string, string]> {
+				if (client.box.taggedHeaders.has(this)) {
+					return toNativeHeaders(this).entries();
+				}
+				return super.entries();
+			}
+			forEach(callbackfn: any, thisArg?: any): void {
+				// a non-callable is the native's TypeError to raise, before any pair
+				if (
+					!client.box.taggedHeaders.has(this) ||
+					typeof callbackfn !== "function"
+				) {
+					return super.forEach(callbackfn, thisArg);
+				}
+
+				// the callback's third argument is the Headers being iterated, so it
+				// has to be the page's object and not the corrected copy
+				toNativeHeaders(this).forEach((value, key) => {
+					Reflect_apply(callbackfn, thisArg, [value, key, this]);
+				});
+			}
+		},
+	);
 	self.Headers.prototype[self.Symbol.iterator] = self.Headers.prototype.entries;
 }

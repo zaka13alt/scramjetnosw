@@ -62,6 +62,6 @@ export default [
 		}),
 		{
 			timeoutMs: 120000,
-		}
+		},
 	),
 ];

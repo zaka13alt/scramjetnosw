@@ -50,7 +50,7 @@ async function run(frameOrPage: any, page: any) {
 				(window as any).pasted
 					.replace(
 						/<!--StartFragment-->|<!--EndFragment-->|<html>|<\/html>|<body>|<\/body>/g,
-						""
+						"",
 					)
 					.replace(/localhost:\d+/g, "HOST")
 					.slice(0, 900),
@@ -70,7 +70,7 @@ async function run(frameOrPage: any, page: any) {
 			],
 			b: b && [b.getAttribute("onclick"), b.outerHTML],
 			attrNames: Array.from(el.querySelectorAll("*")).map(
-				(e: any) => e.tagName + ":" + e.getAttributeNames().join(",")
+				(e: any) => e.tagName + ":" + e.getAttributeNames().join(","),
 			),
 		};
 	});
@@ -98,7 +98,7 @@ export default [
 					" | bare: RV11PROBE " +
 					JSON.stringify({
 						"rv11-clipboard-copy-paste": bare,
-					})
+					}),
 			);
 			throw new Error("probe");
 		},

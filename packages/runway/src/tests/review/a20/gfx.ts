@@ -4,7 +4,7 @@ import { serverTest } from "../../../testcommon.ts";
 
 const PNG = Buffer.from(
 	"iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEklEQVR42mP8z8DwnwEIGBkYAAAhAwP/1pFZjQAAAABJRU5ErkJggg==",
-	"base64"
+	"base64",
 );
 
 const W = String.raw`

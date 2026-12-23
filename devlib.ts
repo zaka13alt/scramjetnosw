@@ -78,7 +78,7 @@ export async function printBanner(image: Buffer, lines: string[]) {
 						contentWidth -
 						PAD_LEFT -
 						textpad -
-						stripAnsi(text).length
+						stripAnsi(text).length,
 				);
 		} else {
 			out +=
@@ -147,7 +147,7 @@ export function warnOnUrlEscape(server: ViteDevServer) {
 	const handle = (
 		req: { url?: string; method?: string },
 		_res: unknown,
-		next: (err?: unknown) => void
+		next: (err?: unknown) => void,
 	) => {
 		const pathname = (req.url ?? "").split("?")[0] ?? "";
 		if (pathname.startsWith("/~/sj") && !pathname.endsWith(".map")) {

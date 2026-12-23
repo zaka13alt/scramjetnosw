@@ -60,7 +60,7 @@ export default cases.map(([name, url, p1, p2]) =>
 										if (a) a.click();
 										return !!a;
 									},
-									[FIND, p]
+									[FIND, p],
 								);
 							} catch {}
 						}
@@ -98,7 +98,7 @@ export default cases.map(([name, url, p1, p2]) =>
 								" " +
 								[...s]
 									.map((q) => decodeURIComponent(q).slice(0, 120))
-									.join(" | ")
+									.join(" | "),
 						);
 					console.log(
 						"RV22RELOAD " +
@@ -108,7 +108,7 @@ export default cases.map(([name, url, p1, p2]) =>
 								n: reqs.length,
 								dup: dup.slice(0, 6),
 								errs: errs.slice(0, 5),
-							})
+							}),
 					);
 					if (dup.length)
 						throw new Error(
@@ -116,7 +116,7 @@ export default cases.map(([name, url, p1, p2]) =>
 								" JS files fetched under two proxy URLs after reload: " +
 								dup.slice(0, 3).join(" ;; ") +
 								" errors: " +
-								JSON.stringify(errs.slice(0, 3))
+								JSON.stringify(errs.slice(0, 3)),
 						);
 				} finally {
 					page.off("request", onReq);
@@ -126,6 +126,6 @@ export default cases.map(([name, url, p1, p2]) =>
 		}),
 		{
 			timeoutMs: 150000,
-		}
-	)
+		},
+	),
 );

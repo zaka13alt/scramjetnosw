@@ -15,7 +15,7 @@ const T = (p, ms, label) =>
 	Promise.race([
 		p,
 		new Promise((_, r) =>
-			setTimeout(() => r(new Error("timeout " + label)), ms)
+			setTimeout(() => r(new Error("timeout " + label)), ms),
 		),
 	]);
 
@@ -67,7 +67,7 @@ export default [
 		}),
 		{
 			timeoutMs: 60000,
-		}
+		},
 	),
 	withOrigins(
 		"rv21-lib-comlink",
@@ -104,7 +104,7 @@ export default [
 		}),
 		{
 			timeoutMs: 60000,
-		}
+		},
 	),
 	withOrigins(
 		"rv21-lib-penpal",
@@ -132,7 +132,7 @@ export default [
 		}),
 		{
 			timeoutMs: 60000,
-		}
+		},
 	),
 	withOrigins(
 		"rv21-lib-iframeresizer",
@@ -156,6 +156,6 @@ export default [
 		}),
 		{
 			timeoutMs: 60000,
-		}
+		},
 	),
 ] as Test[];

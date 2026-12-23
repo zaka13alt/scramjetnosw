@@ -31,9 +31,9 @@ export default [
 				expect(d.origin === ctx.A, "popup origin inherits " + d.origin);
 				expect(
 					d.ahref === ctx.A + "/rel",
-					"relative link in about:blank popup " + d.ahref
+					"relative link in about:blank popup " + d.ahref,
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -53,7 +53,7 @@ export default [
 				})();
 				</script>`),
 			"/p": page(
-				`<script>rep({ pop: new URLSearchParams(location.search).get("k"), hasOpener: !!window.opener, wname: window.name });</script>`
+				`<script>rep({ pop: new URLSearchParams(location.search).get("k"), hasOpener: !!window.opener, wname: window.name });</script>`,
 			),
 		},
 		check: chk(
@@ -68,22 +68,22 @@ export default [
 				const two = find(r, (x) => x.pop === "two");
 				expect(
 					two && two.wname === "same",
-					"window.name in popup " + (two && two.wname)
+					"window.name in popup " + (two && two.wname),
 				);
-			}
+			},
 		),
 	}),
 	nav({
 		name: "rv4-pop-opener-navigates-parent",
 		routes: {
 			"/": page(
-				`<script>if (!sessionStorage.rv4op) { sessionStorage.rv4op = 1; window.open("/child"); } else { sessionStorage.rv4op = ""; }</script>`
+				`<script>if (!sessionStorage.rv4op) { sessionStorage.rv4op = 1; window.open("/child"); } else { sessionStorage.rv4op = ""; }</script>`,
 			),
 			"/child": page(
-				`<script>setTimeout(() => { window.opener.location = "/parentnew?z=1"; setTimeout(() => window.close(), 500); }, 200);</script>`
+				`<script>setTimeout(() => { window.opener.location = "/parentnew?z=1"; setTimeout(() => window.close(), 500); }, 200);</script>`,
 			),
 			"/parentnew": page(
-				`<script>rep({ landed: true, isTop: window === top });</script>`
+				`<script>rep({ landed: true, isTop: window === top });</script>`,
 			),
 		},
 		check: chk(
@@ -92,16 +92,16 @@ export default [
 				const p = find(r, (x) => x.landed);
 				expect(
 					p.href === ctx.A + "/parentnew?z=1",
-					"opener navigated " + p.href
+					"opener navigated " + p.href,
 				);
-			}
+			},
 		),
 	}),
 	nav({
 		name: "rv4-pop-form-target-blank-post",
 		routes: {
 			"/": page(
-				`<form id="f" method="post" action="/fb" target="_blank"><input name="a" value="1"></form><script>setTimeout(() => document.getElementById("f").submit(), 80);</script>`
+				`<form id="f" method="post" action="/fb" target="_blank"><input name="a" value="1"></form><script>setTimeout(() => document.getElementById("f").submit(), 80);</script>`,
 			),
 			"/fb": page(`<script>rep({ landed: true });</script>`),
 		},
@@ -111,9 +111,9 @@ export default [
 				const l = req(ctx, (l) => l.url === "/fb")!;
 				expect(
 					l.method === "POST" && l.body === "a=1",
-					"post body into new window " + l.method + " " + l.body
+					"post body into new window " + l.method + " " + l.body,
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -128,7 +128,7 @@ export default [
 					],
 				},
 				body: page(
-					`<script>document.cookie = "jsck=1"; setTimeout(() => location.href = "/deep/b", 50);</script>`
+					`<script>document.cookie = "jsck=1"; setTimeout(() => location.href = "/deep/b", 50);</script>`,
 				),
 			},
 			"/deep/b": page(`<script>rep({ landed: true });</script>`),
@@ -140,23 +140,23 @@ export default [
 				for (const c of ["srvck=1", "jsck=1", "pathck=1"])
 					expect(
 						p.cookie.includes(c),
-						"doc.cookie on B missing " + c + ": " + p.cookie
+						"doc.cookie on B missing " + c + ": " + p.cookie,
 					);
 				expect(!p.cookie.includes("srvhttp"), "HttpOnly hidden");
 				const l = req(ctx, (l) => l.url === "/deep/b")!;
 				for (const c of ["srvck=1", "jsck=1", "pathck=1", "srvhttp=1"])
 					expect(
 						(l.headers.cookie || "").includes(c),
-						"request cookie missing " + c + ": " + l.headers.cookie
+						"request cookie missing " + c + ": " + l.headers.cookie,
 					);
-			}
+			},
 		),
 	}),
 	nav({
 		name: "rv4-pop-referrer-policy-meta",
 		routes: {
 			"/": page(
-				`<meta name="referrer" content="no-referrer"><a id="l" href="/n?x">x</a><script>setTimeout(() => document.getElementById("l").click(), 50);</script>`
+				`<meta name="referrer" content="no-referrer"><a id="l" href="/n?x">x</a><script>setTimeout(() => document.getElementById("l").click(), 50);</script>`,
 			),
 			"/n": page(`<script>rep({ landed: true });</script>`),
 		},
@@ -167,9 +167,9 @@ export default [
 				expect(p.ref === "", "document.referrer with no-referrer " + p.ref);
 				expect(
 					!req(ctx, (l) => l.url === "/n?x")!.headers.referer,
-					"Referer header sent despite no-referrer"
+					"Referer header sent despite no-referrer",
 				);
-			}
+			},
 		),
 	}),
 	nav({
@@ -182,14 +182,14 @@ export default [
 				</script>`),
 			"/h1": page(`<script>location.href = "/h2";</script>`),
 			"/h2": page(
-				`<script>sessionStorage.rv4go = "b"; setTimeout(() => history.go(-2), 100);</script>`
+				`<script>sessionStorage.rv4go = "b"; setTimeout(() => history.go(-2), 100);</script>`,
 			),
 		},
 		check: chk(
 			(r) => !!find(r, (x) => x.back),
 			(r, ctx) => {
 				expect(find(r, (x) => x.back).path.startsWith("/"), "went back 2");
-			}
+			},
 		),
 	}),
 ];

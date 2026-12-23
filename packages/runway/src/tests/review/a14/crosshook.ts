@@ -52,14 +52,14 @@ export default [
 					.find(
 						(f: any) =>
 							f.url().includes("localhost%3A" + port) &&
-							!f.url().includes("a.html")
+							!f.url().includes("a.html"),
 					);
 				const mode = process.env.RV14_CROSS || "navigate";
 				if (mode === "navigate")
 					await top.evaluate(`document.getElementById("A").src = "/gone.html"`);
 				await new Promise((r) => setTimeout(r, 1500));
 				await top.evaluate(
-					`document.getElementById("F").contentWindow.runTests()`
+					`document.getElementById("F").contentWindow.runTests()`,
 				);
 				await new Promise((r) => setTimeout(r, 2500));
 				console.log(
@@ -67,8 +67,8 @@ export default [
 						mode +
 						" " +
 						(await top.evaluate(
-							`JSON.stringify(document.getElementById("F").contentWindow.__r)`
-						))
+							`JSON.stringify(document.getElementById("F").contentWindow.__r)`,
+						)),
 				);
 			} finally {
 				server.closeAllConnections();

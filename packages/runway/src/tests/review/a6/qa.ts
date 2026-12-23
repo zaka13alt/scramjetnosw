@@ -9,7 +9,7 @@ import {
 
 async function serve(
 	files: Record<string, [string, string]>,
-	onReq?: (url: string) => void
+	onReq?: (url: string) => void,
 ) {
 	const server = http.createServer((req, res) => {
 		onReq?.(req.url || "/");
@@ -69,14 +69,14 @@ tests.push(
 					const p = new Promise((r) =>
 						addEventListener("message", (e) => r(e.data), {
 							once: true,
-						})
+						}),
 					);
 					document.body.appendChild(f);
 					out.push(
 						await Promise.race([
 							p,
 							new Promise((r) => setTimeout(() => r("timeout"), 4000)),
-						])
+						]),
 					);
 					f.remove();
 				}
@@ -89,10 +89,10 @@ tests.push(
 				"RESULT frames=" +
 					JSON.stringify(results) +
 					" newRealKeys=" +
-					JSON.stringify(added)
+					JSON.stringify(added),
 			);
 		},
-	})
+	}),
 );
 
 // ---- #10 fetch.intercept / fetch.response hook carriers
@@ -164,7 +164,7 @@ tests.push(
 			server.close();
 			throw new Error("RESULT " + JSON.stringify(r));
 		},
-	})
+	}),
 );
 
 // ---- #16 import-map URL-like key from a cross-origin (CDN) importer
@@ -242,7 +242,7 @@ tests.push(
 						`<!doctype html><body><script>window.__ready=1</script></body>`,
 					],
 				},
-				(u) => hits.push(u)
+				(u) => hits.push(u),
 			);
 			const reqs: string[] = [];
 			page.on("request", (r: any) => {
@@ -261,7 +261,7 @@ tests.push(
 				await new Promise((r) => setTimeout(r, 500));
 				const dp = new DOMParser().parseFromString(
 					'<noscript><img src="/rv6ns-b.png"></noscript>',
-					"text/html"
+					"text/html",
 				);
 				const dpi = dp.querySelector("img");
 				return {
@@ -277,10 +277,10 @@ tests.push(
 					" browserRequests=" +
 					JSON.stringify(reqs) +
 					" originHits=" +
-					JSON.stringify(hits.filter((h) => h.includes("rv6ns")))
+					JSON.stringify(hits.filter((h) => h.includes("rv6ns"))),
 			);
 		},
-	})
+	}),
 );
 
 // ---- #18 $top fragment
@@ -300,7 +300,7 @@ tests.push(
 						`<!doctype html><body><img src="/rv6img.png"><script>fetch("/rv6fetch")</script></body>`,
 					],
 				},
-				(u) => hits.push(u)
+				(u) => hits.push(u),
 			);
 			const reqs: string[] = [];
 			page.on("request", (r: any) => {
@@ -313,10 +313,10 @@ tests.push(
 				"RESULT proxyUrls=" +
 					JSON.stringify(reqs) +
 					" originSaw=" +
-					JSON.stringify(hits)
+					JSON.stringify(hits),
 			);
 		},
-	})
+	}),
 );
 
 // ---- #24 sync XHR refused in open()
@@ -331,7 +331,7 @@ tests.push(
 	assertConsistent("sync-xhr", where);
 	throw new Error("RESULT " + where);
 `,
-	})
+	}),
 );
 
 // ---- #26 bytesToBase64 with page-replaced Function.prototype.call
@@ -353,7 +353,7 @@ tests.push(
 	Function.prototype.call = orig;
 	throw new Error("RESULT wrappedCallsDuringInsert=" + calls + " ran=" + window.__b64ran + " ran2=" + window.__b64ran2 + " text=" + JSON.stringify(t) + " err=" + err + " stack=" + stack);
 `,
-	})
+	}),
 );
 
 // ---- #27 saveNatives eager global reads: throwing getter on a not-yet-hooked frame
@@ -373,7 +373,7 @@ tests.push(
 	try { loc = f.contentWindow.eval("location.href"); } catch (e) { err = e.name + ": " + e.message; }
 	throw new Error("RESULT defined=" + defined + " frameLocation=" + loc + " err=" + err);
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -388,7 +388,7 @@ tests.push(
 	try { loc = f.contentWindow.eval("location.href"); } catch (e) { err = e.name + ": " + e.message; }
 	throw new Error("RESULT frameLocation=" + loc + " err=" + err);
 `,
-	})
+	}),
 );
 tests.push(
 	basicTest({
@@ -402,7 +402,7 @@ tests.push(
 	try { const cw = f.contentWindow; r = "hooked=" + (typeof cw.$scramjet$wrap) + " fetchIsNative=" + /native code/.test(cw.Function.prototype.toString.call(cw.fetch)); } catch (e) { r = "contentWindow threw " + e.name + ": " + e.message; }
 	throw new Error("RESULT " + r);
 `,
-	})
+	}),
 );
 
 tests.push(
@@ -426,7 +426,7 @@ tests.push(
 	}
 	throw new Error("RESULT " + JSON.stringify(out));
 `,
-	})
+	}),
 );
 
 // ---- CSP <meta> comment breakout
@@ -436,7 +436,7 @@ tests.push(
 		html: `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' --><script>window.__raw = location.href</script><!--"></head><body><script>
 		runTest(async () => { throw new Error("RESULT rawScriptRan=" + (window.__raw !== undefined) + " rawLocation=" + window.__raw); });
 	</script></body></html>`,
-	})
+	}),
 );
 
 // ---- case-insensitive javascript:
@@ -457,7 +457,7 @@ tests.push(
 	}
 	throw new Error("RESULT " + JSON.stringify(out));
 `,
-	})
+	}),
 );
 
 {

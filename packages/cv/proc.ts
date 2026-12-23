@@ -36,7 +36,7 @@ export function which(bin: string): string | null {
 		for (const ext of exts) {
 			const p = join(
 				dir,
-				bin + (bin.toLowerCase().endsWith(ext.toLowerCase()) ? "" : ext)
+				bin + (bin.toLowerCase().endsWith(ext.toLowerCase()) ? "" : ext),
 			);
 			if (exists(p)) return p;
 		}
@@ -66,7 +66,7 @@ function quoteWin(arg: string): string {
 export function exec(
 	cmd: string,
 	args: string[] = [],
-	opts: ShOptions = {}
+	opts: ShOptions = {},
 ): Promise<ShResult> {
 	return new Promise((resolve, reject) => {
 		let file = cmd;
@@ -138,8 +138,8 @@ export function exec(
 				reject(
 					new CvError(
 						`${cmd} ${args.join(" ")} exited with ${signal ?? code}` +
-							(tail && (opts.quiet || opts.capture) ? `\n${tail}` : "")
-					)
+							(tail && (opts.quiet || opts.capture) ? `\n${tail}` : ""),
+					),
 				);
 				return;
 			}
@@ -163,7 +163,7 @@ export interface ShFn<R> {
 	(cmd: string, args?: string[], opts?: ShOptions): Promise<R>;
 	(strings: TemplateStringsArray, ...values: ShValue[]): Promise<R>;
 	(
-		opts: ShOptions
+		opts: ShOptions,
 	): (strings: TemplateStringsArray, ...values: ShValue[]) => Promise<R>;
 }
 
@@ -179,7 +179,7 @@ function flatten(v: ShValue, into: string[] = []): string[] {
 
 export function parseTemplate(
 	strings: TemplateStringsArray,
-	values: ShValue[]
+	values: ShValue[],
 ): string[] {
 	const argv: string[] = [];
 	let token: string | null = null;
@@ -220,12 +220,12 @@ export function parseTemplate(
 }
 
 export function makeSh<R>(
-	base: (cmd: string, args: string[], opts: ShOptions) => Promise<R>
+	base: (cmd: string, args: string[], opts: ShOptions) => Promise<R>,
 ): ShFn<R> {
 	const fromTemplate = (
 		opts: ShOptions,
 		strings: TemplateStringsArray,
-		values: ShValue[]
+		values: ShValue[],
 	) => {
 		const [cmd, ...args] = parseTemplate(strings, values);
 		if (!cmd) throw new CvError("empty command template");
@@ -237,7 +237,7 @@ export function makeSh<R>(
 			return base(
 				first,
 				(rest[0] as string[] | undefined) ?? [],
-				(rest[1] as ShOptions | undefined) ?? {}
+				(rest[1] as ShOptions | undefined) ?? {},
 			);
 		}
 		const opts = first as ShOptions;
@@ -250,7 +250,7 @@ export function makeSh<R>(
 export async function output(
 	cmd: string,
 	args: string[] = [],
-	opts: ShOptions = {}
+	opts: ShOptions = {},
 ): Promise<string> {
 	const r = await exec(cmd, args, { ...opts, capture: true, quiet: true });
 	return r.stdout.trim();

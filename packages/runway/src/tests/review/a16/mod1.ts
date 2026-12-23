@@ -89,7 +89,7 @@ c("ih", await tryImp("ih"));
 					blocked: null,
 					"blk/": null,
 				},
-			})
+			}),
 		)}
 c("scope.pkg", await tryImp("@scope/pkg"));
 c("scope.pkg.sub", await tryImp("@scope/pkg/sub.js"));

@@ -79,7 +79,7 @@ const proxyDepth = (client: ScramjetClient) =>
  */
 export function incumbentFor(
 	client: ScramjetClient,
-	depth: number
+	depth: number,
 ): ScramjetClient | null {
 	const mode = incumbencyMode(client.context);
 
@@ -142,7 +142,7 @@ function installBind(client: ScramjetClient) {
 					return Reflect_construct(
 						fn,
 						args,
-						newTarget === standIn ? fn : newTarget
+						newTarget === standIn ? fn : newTarget,
 					);
 				},
 			});
@@ -164,7 +164,7 @@ function callWithBackupIncumbent(
 	incumbent: ScramjetClient,
 	fn: (...args: any[]) => any,
 	that: any,
-	args: any[]
+	args: any[],
 ) {
 	const box = client.box;
 	const stack = box.backupincumbents;
@@ -226,7 +226,7 @@ export default function (client: ScramjetClient, self: Self) {
  */
 export function realmForFrame(
 	client: ScramjetClient,
-	frame: CallSite
+	frame: CallSite,
 ): ScriptRealm | null {
 	try {
 		const hash = frame.getScriptHash?.();
