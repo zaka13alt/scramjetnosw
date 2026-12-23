@@ -393,6 +393,8 @@ export class ScramjetClient {
 	private readonly sandboxedOrigin: boolean;
 	serviceWorker: ServiceWorkerContainer;
 	bare: BareCompatibleClient;
+	/** present only in the no-service-worker fork: runs handleFetch in-frame */
+	fetchHandler?: import("@/fetch").ScramjetFetchHandler;
 	/** builds errors a page cannot tell from the browser's own */
 	errors: NativeErrors;
 

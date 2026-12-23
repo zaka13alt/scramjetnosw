@@ -17,12 +17,14 @@ import {
 	CookieJar,
 	SCRAMJETCLIENT,
 	ScramjetClient,
+	ScramjetFetchHandler,
 	setWasm,
 	Tap,
 	type CookieSyncOptions,
 	type ScramjetConfig,
 	type ScramjetContext,
 } from "@mercuryworkshop/scramjet";
+import { BareResponse } from "@mercuryworkshop/proxy-transports";
 
 const MessagePort_postMessage = MessagePort.prototype.postMessage;
 const postMessage = (
@@ -217,15 +219,23 @@ class ExecutionContextWrapper {
 	) {
 		const channel = new MessageChannel();
 		this.transport = new RemoteTransport(channel.port1);
-		sw?.postMessage(
-			{
-				$sw$initRemoteTransport: {
-					port: channel.port2,
-					prefix: this.init.prefix.href,
+		if (sw) {
+			sw.postMessage(
+				{
+					$sw$initRemoteTransport: {
+						port: channel.port2,
+						prefix: this.init.prefix.href,
+					},
 				},
-			},
-			[channel.port2],
-		);
+				[channel.port2],
+			);
+		} else {
+			(this.global.top as Window).postMessage(
+				{ $zk$initTransport: { prefix: this.init.prefix.href } },
+				"*",
+				[channel.port2],
+			);
+		}
 
 		this.cookieJar = new CookieJar();
 		this.cookieJar.load(this.init.cookies);
@@ -343,6 +353,22 @@ class ExecutionContextWrapper {
 			},
 			initHeaders: this.init.initHeaders,
 			referrer: this.init.referrer,
+		});
+		(
+			this.client as ScramjetClient & {
+				fetchHandler?: ScramjetFetchHandler;
+			}
+		).fetchHandler = new ScramjetFetchHandler({
+			transport: this.transport,
+			context,
+			crossOriginIsolated: !!self.crossOriginIsolated,
+			sendSetCookie: async (cookies, options) => {
+				await this.transport.sendSetCookie(cookies, options);
+			},
+			fetchBlobUrl: async (url) =>
+				BareResponse.fromNativeResponse(await fetch(url)),
+			fetchDataUrl: async (url) =>
+				BareResponse.fromNativeResponse(await fetch(url)),
 		});
 		const frameInitContext = {
 			window: this.global.window,

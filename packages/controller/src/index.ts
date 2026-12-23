@@ -202,7 +202,7 @@ function makeId(): string {
 const deepMerge = deepmerge();
 
 type ControllerInit = {
-	serviceworker: ServiceWorker;
+	serviceworker?: ServiceWorker;
 	transport: ProxyTransport;
 	config?: Partial<Config>;
 	scramjetConfig?: Partial<ScramjetConfig>;
@@ -224,7 +224,7 @@ export class Controller {
 	prefix: string;
 	cookieJar = new CookieJar();
 	frames: Frame[] = [];
-	serviceWorkerController: ServiceWorker;
+	serviceWorkerController?: ServiceWorker;
 
 	private ready: Promise<void>;
 	private readyResolve!: () => void;
@@ -485,9 +485,17 @@ export class Controller {
 			"message",
 			this.onCookieSyncMessage,
 		);
-		this.setupMessagePort();
+		if (!this.serviceWorkerController) this.readyResolve();
 
-		navigator.serviceWorker.addEventListener("message", (e) => {
+		window.addEventListener("message", (e: MessageEvent) => {
+			if (e.data && e.data.$zk$initTransport && e.ports && e.ports[0]) {
+				this.methods.initRemoteTransport(e.ports[0]);
+			}
+		});
+
+		if (this.serviceWorkerController) this.setupMessagePort();
+
+		navigator.serviceWorker?.addEventListener("message", (e) => {
 			if (
 				e.data?.$controller$setCookie &&
 				typeof e.data.$controller$setCookie === "object"
