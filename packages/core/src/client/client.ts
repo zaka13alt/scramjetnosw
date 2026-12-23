@@ -109,6 +109,11 @@ export type ScramjetClientInit = {
 	initHeaders: RawHeaders;
 	/** document.referrer, for a document the proxy served. */
 	referrer?: string;
+	/**
+	 * no-sw mode: the real URL of the document, since a srcdoc document's own
+	 * location is about:srcdoc and cannot be unrewritten.
+	 */
+	realUrl?: string;
 };
 
 export type ProxyCtx<
@@ -395,6 +400,8 @@ export class ScramjetClient {
 	bare: BareCompatibleClient;
 	/** present only in the no-service-worker fork: runs handleFetch in-frame */
 	fetchHandler?: import("@/fetch").ScramjetFetchHandler;
+	/** no-sw fork: the real URL of this srcdoc document (about:srcdoc has none) */
+	syntheticHref?: string;
 	/** builds errors a page cannot tell from the browser's own */
 	errors: NativeErrors;
 
@@ -583,6 +590,7 @@ export class ScramjetClient {
 		this.sandboxedOrigin = this.captureSandboxedOrigin();
 
 		this.bare = new BareCompatibleClient(init.transport);
+		this.syntheticHref = init.realUrl;
 
 		this.serviceWorker = this.global.navigator.serviceWorker;
 
@@ -764,6 +772,7 @@ export class ScramjetClient {
 	}
 
 	get url(): _URL {
+		if (this.syntheticHref !== undefined) return new _URL(this.syntheticHref);
 		return new _URL(this.unrewriteUrl(this.global.location.href));
 	}
 
@@ -779,6 +788,30 @@ export class ScramjetClient {
 				url,
 			},
 		);
+
+		if (this.syntheticHref !== undefined) {
+			let real: string;
+			try {
+				real = new _URL(url, this.syntheticHref).href;
+			} catch {
+				return;
+			}
+			this.syntheticHref = real;
+			try {
+				(this.global.top as Window).postMessage(
+					{
+						$zk$navigate: {
+							prefix: this.context.prefix.pathname,
+							url: real,
+						},
+					},
+					"*",
+				);
+			} catch {
+				/* ignore */
+			}
+			return;
+		}
 
 		this.global.location.href = this.rewriteUrl(url, {
 			navigateType: "location",

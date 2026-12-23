@@ -97,6 +97,10 @@ export function createLocationProxy(client: ScramjetClient, self: GlobalThis) {
 	if (self.location.assign)
 		fakeLocation.assign = new Proxy(self.location.assign, {
 			apply(target, that, args) {
+				if (client.syntheticHref !== undefined) {
+					client.url = args[0];
+					return;
+				}
 				args[0] = client.rewriteUrl(args[0], { navigateType: "location" });
 				Reflect_apply(target, self.location, args);
 				Tap.dispatch(
@@ -119,6 +123,10 @@ export function createLocationProxy(client: ScramjetClient, self: GlobalThis) {
 	if (self.location.replace)
 		fakeLocation.replace = new Proxy(self.location.replace, {
 			apply(target, that, args) {
+				if (client.syntheticHref !== undefined) {
+					client.url = args[0];
+					return;
+				}
 				args[0] = client.rewriteUrl(args[0], { navigateType: "location" });
 				Reflect_apply(target, self.location, args);
 

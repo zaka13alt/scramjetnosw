@@ -184,6 +184,8 @@ type Init = {
 	initHeaders: RawHeaders;
 	/** document.referrer, for a document the proxy served. */
 	referrer?: string;
+	/** no-sw fork: the real URL of this srcdoc document */
+	realUrl?: string;
 };
 
 export function load(init: Init) {
@@ -353,6 +355,7 @@ class ExecutionContextWrapper {
 			},
 			initHeaders: this.init.initHeaders,
 			referrer: this.init.referrer,
+			realUrl: this.init.realUrl,
 		});
 		(
 			this.client as ScramjetClient & {
@@ -378,7 +381,65 @@ class ExecutionContextWrapper {
 		if (controllerFrame)
 			Tap.dispatch(controllerFrame.hooks.init.pre, frameInitContext, {});
 		this.client.hook();
+		this.installNoSwNavigation();
 		if (controllerFrame)
 			Tap.dispatch(controllerFrame.hooks.init.post, frameInitContext, {});
+	}
+
+	private installNoSwNavigation() {
+		const self2 = this;
+		const doc = this.global.document;
+		if (!doc || !doc.addEventListener) return;
+		doc.addEventListener(
+			"click",
+			function (e: any) {
+				try {
+					if (
+						e.defaultPrevented ||
+						e.button !== 0 ||
+						e.metaKey ||
+						e.ctrlKey ||
+						e.shiftKey ||
+						e.altKey
+					)
+						return;
+					const path = e.composedPath ? e.composedPath() : [e.target];
+					let a: any = null;
+					for (const n of path) {
+						if (
+							n &&
+							n.tagName === "A" &&
+							n.getAttribute &&
+							n.getAttribute("href")
+						) {
+							a = n;
+							break;
+						}
+					}
+					if (!a) return;
+					const target = (a.getAttribute("target") || "").toLowerCase();
+					if (target && target !== "_self") return;
+					const raw = a.getAttribute("href");
+					const base = self2.client.url && self2.client.url.href;
+					let real: string;
+					try {
+						real = new URL(raw, base).href;
+					} catch {
+						return;
+					}
+					if (!/^https?:/i.test(real)) return;
+					// fragment-only navigation on the same document: let the browser scroll
+					if (base && real.split("#")[0] === base.split("#")[0]) return;
+					e.preventDefault();
+					(self2.global.top as Window).postMessage(
+						{ $zk$navigate: { prefix: self2.init.prefix.pathname, url: real } },
+						"*",
+					);
+				} catch {
+					/* ignore */
+				}
+			},
+			true,
+		);
 	}
 }

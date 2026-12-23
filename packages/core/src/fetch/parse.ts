@@ -144,12 +144,8 @@ export function parseRequest(
 	}
 	const url = new _URL(unrewriteUrl(strippedUrl, handler.context));
 
-	if (url.origin === new _URL(request.rawUrl).origin) {
-		// uh oh!
-		throw new Error(
-			"attempted to fetch from same origin - this means the site has obtained a reference to the real origin, aborting",
-		);
-	}
+	// no-sw fork: the same-origin abort guard is removed — navigations are
+	// re-rendered via srcdoc, so a same-origin resolve is not fatal here.
 
 	// a GET form's fields: the browser replaced the action's whole query
 	// with them, which the action's own query (kept in the encoded path) has

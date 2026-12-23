@@ -42,6 +42,8 @@ export type Config = {
 	injectPath: string;
 	wasmPath: string;
 	virtualWasmPath: string;
+	/** no-sw fork: absolute url to a script that sets self.WASM (replaces the sw-served virtualWasmPath) */
+	wasmLoaderPath?: string;
 	codec: Record<"encode" | "decode", (input: string) => string>;
 };
 
@@ -490,6 +492,16 @@ export class Controller {
 		window.addEventListener("message", (e: MessageEvent) => {
 			if (e.data && e.data.$zk$initTransport && e.ports && e.ports[0]) {
 				this.methods.initRemoteTransport(e.ports[0]);
+			} else if (
+				e.data &&
+				e.data.$zk$navigate &&
+				typeof e.data.$zk$navigate.url === "string"
+			) {
+				const pre = e.data.$zk$navigate.prefix;
+				const frame =
+					this.frames.find((f) => f.prefix === pre) ??
+					this.frames[this.frames.length - 1];
+				if (frame) frame.go(e.data.$zk$navigate.url);
 			}
 		});
 
@@ -695,7 +707,7 @@ function yieldGetInjectScripts(
 		}
 		return [
 			script(config.scramjetPath),
-			script(prefix.href + config.virtualWasmPath),
+			script(config.wasmLoaderPath ?? prefix.href + config.virtualWasmPath),
 			script(config.injectPath),
 			script(
 				"data:text/javascript;charset=utf-8;base64," +
@@ -711,6 +723,7 @@ function yieldGetInjectScripts(
 						codecDecode: ${codecDecode.toString()},
 						initHeaders: ${JSON.stringify(htmlcontext.headers ?? [])},
 						referrer: ${JSON.stringify(htmlcontext.referrer)},
+						realUrl: ${JSON.stringify(meta.base?.href)},
 					})
 				`),
 			),
@@ -881,9 +894,14 @@ export class Frame {
 			this.element.src = same;
 			return;
 		}
-		const target = new URL(url, location.href);
+		const encoded = rewriteUrl(url, this.context, {
+			// @ts-expect-error branded types leak into the core api
+			origin: new URL(location.href),
+			// @ts-expect-error branded types leak into the core api
+			base: new URL(location.href),
+		});
 		const resp = await this.fetchHandler.handleFetch({
-			rawUrl: target,
+			rawUrl: new URL(encoded, location.href),
 			rawReferrer: null,
 			rawDestination: "document",
 			mode: "navigate",
